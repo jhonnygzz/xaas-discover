@@ -14,6 +14,7 @@ Entry point
 """
 
 from .probe import generate_report, probe_cpu, probe_gpu, probe_mpi
+from .mpi.detect import check_abi_compatibility
 
-__all__ = ["generate_report", "probe_cpu", "probe_gpu", "probe_mpi"]
+__all__ = ["generate_report", "probe_cpu", "probe_gpu", "probe_mpi", "check_abi_compatibility"]
 __version__ = "0.1.0"
