@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "hostname": "container-cpu-skylake",
+  "os": "Linux 6.8.0-111-generic",
+  "python": "3.12.3",
+  "cpu": {
+    "status": "ok",
+    "vendor": "GenuineIntel",
+    "model_name": "Intel(R) Xeon(R) Gold 6126 CPU @ 2.60GHz",
+    "architecture": "x86_64",
+    "llvm_cpu": "skylake-avx512",
+    "llvm_features": "+64bit,+adx,+aes,+avx,+avx2,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512vl,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+evex512,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdrnd,+rdseed,+rtm,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+xsave,+xsavec,+xsaveopt,+xsaves"
+  },
+  "gpu": {
+    "status": "no_gpu",
+    "note": "Neither nvidia-smi nor rocm-smi found."
+  },
+  "mpi": {
+    "status": "no_mpi",
+    "note": "No MPI launcher or compiler found (mpirun/mpiexec/mpicc).",
+    "fabric_providers": [],
+    "ib_devices": [],
+    "network_interfaces": ["eno4", "eno1np0", "eno2np1", "eno3"]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "hostname": "container-gpu-nvidia",
+  "os": "Linux 6.8.0-111-generic",
+  "python": "3.12.3",
+  "cpu": {
+    "status": "ok",
+    "vendor": "GenuineIntel",
+    "model_name": "Intel(R) Xeon(R) Gold 6126 CPU @ 2.60GHz",
+    "architecture": "x86_64",
+    "llvm_cpu": "skylake-avx512",
+    "llvm_features": "+adx,+avx,+avx2,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512vl,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+cx8,+cx16,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+popcnt,+prfchw,+rdrnd,+rdseed,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves"
+  },
+  "gpu": {
+    "status": "ok",
+    "vendor": "NVIDIA",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "Quadro RTX 6000",
+        "vendor": "NVIDIA",
+        "compute_cap": "7.5",
+        "memory": "24576 MiB",
+        "driver_version": "560.35.05",
+        "architecture": "Turing",
+        "fp64_fp32_ratio": "1:32",
+        "fp64_fp32_ratio_f": 0.03125,
+        "has_tensor_cores": true,
+        "tensor_core_formats": [
+          "fp16",
+          "int8",
+          "int4"
+        ],
+        "fp_recommendation": "WARNING [Turing]: fp64/fp32 ratio is 1:32. fp64 compute is severely throttled on this hardware class. Consider fp32 or mixed precision for compute-bound kernels. Estimated fp64 performance penalty vs fp32: 32x slower."
+      }
+    ]
+  },
+  "mpi": {
+    "status": "no_mpi",
+    "note": "No MPI launcher or compiler found (mpirun/mpiexec/mpicc).",
+    "fabric_providers": [],
+    "ib_devices": [],
+    "network_interfaces": [
+      "eno2np1",
+      "eno3",
+      "eno4",
+      "eno1np0"
+    ]
+  }
+}
