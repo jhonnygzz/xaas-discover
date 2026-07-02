@@ -1,0 +1,129 @@
+]633;E;echo "=== MPI Version ===";519ebb6a-c2d8-478a-a7e3-fccced48654e]633;C=== MPI Version ===
+mpirun (Open MPI) 4.1.6
+
+Report bugs to http://www.open-mpi.org/community/help/
+
+=== Libfabric Providers ===
+
+=== InfiniBand Devices ===
+CA 'irdma0'
+	CA type: 
+	Number of ports: 1
+	Firmware version: 1.74
+	Hardware version: 
+	Node GUID: 0x42a6b7fffe838918
+	System image GUID: 0x42a6b7fffe838918
+	Port 1:
+		State: Down
+		Physical state: Disabled
+		Rate: 25
+		Base lid: 1
+		LMC: 0
+		SM lid: 0
+		Capability mask: 0x00050000
+		Port GUID: 0x42a6b7fffe838918
+		Link layer: Ethernet
+CA 'irdma1'
+	CA type: 
+	Number of ports: 1
+	Firmware version: 1.74
+	Hardware version: 
+	Node GUID: 0x42a6b7fffe838919
+	System image GUID: 0x42a6b7fffe838919
+	Port 1:
+		State: Active
+		Physical state: LinkUp
+		Rate: 25
+		Base lid: 1
+		LMC: 0
+		SM lid: 0
+		Capability mask: 0x00050000
+		Port GUID: 0x42a6b7fffe838919
+		Link layer: Ethernet
+CA 'irdma2'
+	CA type: 
+	Number of ports: 1
+	Firmware version: 1.74
+	Hardware version: 
+	Node GUID: 0x42a6b7fffe83891a
+	System image GUID: 0x42a6b7fffe83891a
+	Port 1:
+		State: Down
+		Physical state: Disabled
+		Rate: 2.5
+		Base lid: 1
+		LMC: 0
+		SM lid: 0
+		Capability mask: 0x00050000
+		Port GUID: 0x42a6b7fffe83891a
+		Link layer: Ethernet
+CA 'irdma3'
+	CA type: 
+	Number of ports: 1
+	Firmware version: 1.74
+	Hardware version: 
+	Node GUID: 0x42a6b7fffe83891b
+	System image GUID: 0x42a6b7fffe83891b
+	Port 1:
+		State: Down
+		Physical state: Disabled
+		Rate: 2.5
+		Base lid: 1
+		LMC: 0
+		SM lid: 0
+		Capability mask: 0x00050000
+		Port GUID: 0x42a6b7fffe83891b
+		Link layer: Ethernet
+CA 'mlx5_0'
+	CA type: MT4123
+	Number of ports: 1
+	Firmware version: 20.35.2000
+	Hardware version: 0
+	Node GUID: 0xe8ebd30300085376
+	System image GUID: 0xe8ebd30300085376
+	Port 1:
+		State: Active
+		Physical state: LinkUp
+		Rate: 100
+		Base lid: 16
+		LMC: 0
+		SM lid: 1
+		Capability mask: 0xa650e848
+		Port GUID: 0xe8ebd30300085376
+		Link layer: InfiniBand
+
+=== IB Device State ===
+irdma0
+irdma1
+irdma2
+irdma3
+mlx5_0
+
+=== IB Port States ===
+1: DOWN
+4: ACTIVE
+1: DOWN
+1: DOWN
+4: ACTIVE
+
+=== Network Interfaces ===
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: eno8303: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/ether 70:b5:e8:d1:30:a0 brd ff:ff:ff:ff:ff:ff
+    altname enp225s0f0
+3: eno8403: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/ether 70:b5:e8:d1:30:a1 brd ff:ff:ff:ff:ff:ff
+    altname enp225s0f1
+4: eno12399np0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/ether 40:a6:b7:83:89:18 brd ff:ff:ff:ff:ff:ff
+    altname enp99s0f0np0
+5: eno12409np1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/ether 40:a6:b7:83:89:19 brd ff:ff:ff:ff:ff:ff
+    altname enp99s0f1np1
+6: eno12419np2: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/ether 40:a6:b7:83:89:1a brd ff:ff:ff:ff:ff:ff
+    altname enp99s0f2np2
+7: eno12429np3: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/ether 40:a6:b7:83:89:1b brd ff:ff:ff:ff:ff:ff
+    altname enp99s0f3np3

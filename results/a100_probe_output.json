@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "hostname": "container-mpi-a100",
+  "os": "Linux 6.8.0-111-generic",
+  "python": "3.12.3",
+  "cpu": {
+    "status": "ok",
+    "vendor": "AuthenticAMD",
+    "model_name": "AMD EPYC 7763 64-Core Processor",
+    "architecture": "x86_64",
+    "llvm_cpu": "znver1",
+    "llvm_features": "+adx,+aes,+avx,+avx2,+bmi,+bmi2,+clflushopt,+clzero,+cmov,+cx8,+cx16,+f16c,+fma,+fsgsbase,+fxsr,+lzcnt,+mmx,+movbe,+mwaitx,+pclmul,+popcnt,+prfchw,+rdrnd,+rdseed,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves"
+  },
+  "gpu": {
+    "status": "ok",
+    "vendor": "NVIDIA",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA A100-SXM4-80GB",
+        "vendor": "NVIDIA",
+        "compute_cap": "8.0",
+        "memory": "81920 MiB",
+        "driver_version": "560.35.05",
+        "architecture": "Ampere (datacenter)",
+        "fp64_fp32_ratio": "1:2",
+        "fp64_fp32_ratio_f": 0.5,
+        "has_tensor_cores": true,
+        "tensor_core_formats": [
+          "fp16",
+          "bf16",
+          "tf32",
+          "fp64",
+          "int8"
+        ],
+        "fp_recommendation": "OK [Ampere (datacenter)]: fp64/fp32 ratio is 1:2. fp64 workloads are well-supported on this hardware."
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA A100-SXM4-80GB",
+        "vendor": "NVIDIA",
+        "compute_cap": "8.0",
+        "memory": "81920 MiB",
+        "driver_version": "560.35.05",
+        "architecture": "Ampere (datacenter)",
+        "fp64_fp32_ratio": "1:2",
+        "fp64_fp32_ratio_f": 0.5,
+        "has_tensor_cores": true,
+        "tensor_core_formats": [
+          "fp16",
+          "bf16",
+          "tf32",
+          "fp64",
+          "int8"
+        ],
+        "fp_recommendation": "OK [Ampere (datacenter)]: fp64/fp32 ratio is 1:2. fp64 workloads are well-supported on this hardware."
+      },
+      {
+        "index": 2,
+        "name": "NVIDIA A100-SXM4-80GB",
+        "vendor": "NVIDIA",
+        "compute_cap": "8.0",
+        "memory": "81920 MiB",
+        "driver_version": "560.35.05",
+        "architecture": "Ampere (datacenter)",
+        "fp64_fp32_ratio": "1:2",
+        "fp64_fp32_ratio_f": 0.5,
+        "has_tensor_cores": true,
+        "tensor_core_formats": [
+          "fp16",
+          "bf16",
+          "tf32",
+          "fp64",
+          "int8"
+        ],
+        "fp_recommendation": "OK [Ampere (datacenter)]: fp64/fp32 ratio is 1:2. fp64 workloads are well-supported on this hardware."
+      },
+      {
+        "index": 3,
+        "name": "NVIDIA A100-SXM4-80GB",
+        "vendor": "NVIDIA",
+        "compute_cap": "8.0",
+        "memory": "81920 MiB",
+        "driver_version": "560.35.05",
+        "architecture": "Ampere (datacenter)",
+        "fp64_fp32_ratio": "1:2",
+        "fp64_fp32_ratio_f": 0.5,
+        "has_tensor_cores": true,
+        "tensor_core_formats": [
+          "fp16",
+          "bf16",
+          "tf32",
+          "fp64",
+          "int8"
+        ],
+        "fp_recommendation": "OK [Ampere (datacenter)]: fp64/fp32 ratio is 1:2. fp64 workloads are well-supported on this hardware."
+      }
+    ]
+  },
+  "mpi": {
+    "status": "ok",
+    "implementation": "openmpi",
+    "version": "4.1.6",
+    "abi_family": "openmpi",
+    "mpirun_path": "/usr/bin/mpirun",
+    "fabric_providers": [],
+    "ib_devices": [
+      "irdma3",
+      "irdma1",
+      "irdma2",
+      "mlx5_0",
+      "irdma0"
+    ],
+    "network_interfaces": [
+      "eno12429np3",
+      "eno8303",
+      "eno12419np2",
+      "eno12409np1",
+      "eno12399np0",
+      "eno8403"
+    ]
+  }
+}
