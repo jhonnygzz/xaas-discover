@@ -1,0 +1,21 @@
+=== xaas-discover Three-Node Comparison ===
+
+Node 1: Skylake CPU (Intel Xeon Gold 6126)
+  CPU: skylake-avx512 → retarget recommended
+  GPU: none
+  MPI: none
+  LULESH: 255 z/s (default) → 465 z/s (retargeted), 1.82x improvement
+
+Node 2: RTX 6000 GPU (Turing SM 7.5)
+  CPU: skylake-avx512 → retarget recommended
+  GPU: WARNING fp64/fp32 ratio 1:32 — avoid fp64 workloads
+  MPI: none
+  lavaMD: 57.0ms (fp64) vs 1.21ms (fp32), 47x measured speedup
+
+Node 3: A100 NVLink (A100 SXM4 80GB, SM 8.0)
+  CPU: AMD EPYC 7763 64-Core (znver1) — no retarget warning
+  GPU: OK [Ampere (datacenter)]: fp64/fp32 ratio is 1:2. fp64 workloads are well-supported on this hardware. (no warning, 4x A100-SXM4-80GB)
+  MPI: OpenMPI 4.1.6, abi_family=openmpi
+  IB: mlx5_0 active at 100 Gbps (Mellanox MT4123, fw 20.35.2000, LID 16)
+  ABI check (mpich-abi vs openmpi): compatible=false — crash prevented
+  ABI check (openmpi vs openmpi): compatible=true — safe to deploy
