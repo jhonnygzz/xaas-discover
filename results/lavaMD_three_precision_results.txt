@@ -1,0 +1,34 @@
+=== lavaMD Three-Precision Benchmark ===
+Host:    container-gpu-nvidia
+GPU:     Quadro RTX 6000 (Turing, sm_75, 24 GB)
+CUDA:    12.6
+Date:    2026-07-09
+Input:   boxes1d=10 (10x10x10), fixed seed=42, 5 runs each
+
+--- Timing (GPU kernel only) ---
+fp64:  30.920 ms  ±0.748 ms
+fp32:   1.295 ms  ±0.069 ms
+DS:     4.365 ms  ±0.246 ms
+
+--- Speedup vs fp64 ---
+fp64 / fp32:  23.9x faster
+fp64 / DS:     7.1x faster
+DS   / fp32:   3.4x slower than pure fp32
+
+--- Accuracy (mean relative error vs fp64 reference) ---
+fp32:  6.06e-07  (81.6% of values within 1e-6)
+DS:    1.11e-07  (97.7% of values within 1e-6)  [5.5x better than fp32]
+
+--- DS Implementation ---
+Two-pass double-single arithmetic:
+  1. r2 distance computed via TwoSum+TwoProd (fixes cancellation)
+  2. Force accumulation via DS addition (fixes compounding error)
+  Source: fp=float + #ifdef DS_ARITHMETIC in kernel_gpu_cuda.cu
+
+--- Full Table ---
+Precision | Runtime  | Stdev   | Mean Rel Err | Speedup vs fp64
+fp64      | 30.92 ms | 0.75 ms | 0 (ref)      | 1.0x
+DS        |  4.37 ms | 0.25 ms | 1.11e-07     | 7.1x faster
+fp32      |  1.30 ms | 0.07 ms | 6.06e-07     | 23.9x faster
+
+xaas-discover probe: ~/results/rtx6000_fresh_probe.json
