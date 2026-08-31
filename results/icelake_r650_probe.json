@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "hostname": "container-cpu-r650",
+  "os": "Linux 5.15.0-185-generic",
+  "python": "3.10.12",
+  "cpu": {
+    "status": "ok",
+    "vendor": "GenuineIntel",
+    "model_name": "Intel(R) Xeon(R) Platinum 8380 CPU @ 2.30GHz",
+    "architecture": "x86_64",
+    "llvm_cpu": "icelake-server",
+    "llvm_features": "+64bit,+adx,+aes,+avx,+avx2,+avx512bitalg,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512ifma,+avx512vbmi,+avx512vbmi2,+avx512vl,+avx512vnni,+avx512vpopcntdq,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+gfni,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pconfig,+pku,+popcnt,+prfchw,+rdpid,+rdrnd,+rdseed,+sahf,+sgx,+sha,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+vaes,+vpclmulqdq,+wbnoinvd,+xsave,+xsavec,+xsaveopt,+xsaves"
+  },
+  "gpu": {
+    "status": "no_gpu",
+    "note": "Neither nvidia-smi nor rocm-smi found."
+  },
+  "mpi": {
+    "status": "no_mpi",
+    "note": "No MPI launcher or compiler found (mpirun/mpiexec/mpicc).",
+    "fabric_providers": [],
+    "ib_devices": [
+      "mlx5_0"
+    ],
+    "network_interfaces": [
+      "eno8403",
+      "eno8303",
+      "eno12409np1",
+      "eno12399np0",
+      "enp152s0np0"
+    ]
+  }
+}
