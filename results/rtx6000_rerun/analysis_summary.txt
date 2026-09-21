@@ -1,0 +1,19 @@
+=== lavaMD RTX 6000 re-run (methodology-consistent) ===
+boxes1d=10, fixed seed=42, 5 runs each, kernel-only timing
+
+fp64: mean=56.213ms std=0.475ms min=55.601ms max=56.911ms
+fp32: mean=1.375ms std=0.017ms min=1.356ms max=1.397ms
+DS: mean=4.963ms std=0.067ms min=4.890ms max=5.033ms
+
+fp64/fp32 speedup: 40.89x
+fp64/DS   speedup: 11.33x
+DS/fp32 (DS overhead): 3.61x
+
+fp32 vs fp64: mean_rel_err=6.07e-07 max_rel_err=5.40e-04
+
+ds vs fp64: mean_rel_err=1.13e-07 max_rel_err=5.96e-04
+
+NOTE: DS kernel source was not preserved in the xaas-discover repo from
+the prior session. This DS variant is a reconstruction of the documented
+algorithm (TwoSum/TwoProd double-single arithmetic on r2 distance + force
+accumulation, kernel_gpu_cuda.cu #ifdef DS_ARITHMETIC), not the original binary.
