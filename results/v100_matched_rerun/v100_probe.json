@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "hostname": "container-gpu-v100",
+  "os": "Linux 6.8.0-124-generic",
+  "python": "3.12.3",
+  "cpu": {
+    "status": "ok",
+    "vendor": "GenuineIntel",
+    "model_name": "Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz",
+    "architecture": "x86_64",
+    "llvm_cpu": "skylake-avx512",
+    "llvm_features": "+adx,+avx,+avx2,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512vl,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+cx8,+cx16,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+popcnt,+prfchw,+rdrnd,+rdseed,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves"
+  },
+  "gpu": {
+    "status": "ok",
+    "vendor": "NVIDIA",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "Tesla V100-SXM2-32GB",
+        "vendor": "NVIDIA",
+        "compute_cap": "7.0",
+        "memory": "32768 MiB",
+        "driver_version": "560.35.05",
+        "architecture": "Volta",
+        "fp64_fp32_ratio": "1:2",
+        "fp64_fp32_ratio_f": 0.5,
+        "has_tensor_cores": true,
+        "tensor_core_formats": [
+          "fp16"
+        ],
+        "fp_recommendation": "OK [Volta]: fp64/fp32 ratio is 1:2. fp64 workloads are well-supported on this hardware."
+      },
+      {
+        "index": 1,
+        "name": "Tesla V100-SXM2-32GB",
+        "vendor": "NVIDIA",
+        "compute_cap": "7.0",
+        "memory": "32768 MiB",
+        "driver_version": "560.35.05",
+        "architecture": "Volta",
+        "fp64_fp32_ratio": "1:2",
+        "fp64_fp32_ratio_f": 0.5,
+        "has_tensor_cores": true,
+        "tensor_core_formats": [
+          "fp16"
+        ],
+        "fp_recommendation": "OK [Volta]: fp64/fp32 ratio is 1:2. fp64 workloads are well-supported on this hardware."
+      },
+      {
+        "index": 2,
+        "name": "Tesla V100-SXM2-32GB",
+        "vendor": "NVIDIA",
+        "compute_cap": "7.0",
+        "memory": "32768 MiB",
+        "driver_version": "560.35.05",
+        "architecture": "Volta",
+        "fp64_fp32_ratio": "1:2",
+        "fp64_fp32_ratio_f": 0.5,
+        "has_tensor_cores": true,
+        "tensor_core_formats": [
+          "fp16"
+        ],
+        "fp_recommendation": "OK [Volta]: fp64/fp32 ratio is 1:2. fp64 workloads are well-supported on this hardware."
+      },
+      {
+        "index": 3,
+        "name": "Tesla V100-SXM2-32GB",
+        "vendor": "NVIDIA",
+        "compute_cap": "7.0",
+        "memory": "32768 MiB",
+        "driver_version": "560.35.05",
+        "architecture": "Volta",
+        "fp64_fp32_ratio": "1:2",
+        "fp64_fp32_ratio_f": 0.5,
+        "has_tensor_cores": true,
+        "tensor_core_formats": [
+          "fp16"
+        ],
+        "fp_recommendation": "OK [Volta]: fp64/fp32 ratio is 1:2. fp64 workloads are well-supported on this hardware."
+      }
+    ]
+  },
+  "mpi": {
+    "status": "no_mpi",
+    "note": "No MPI launcher or compiler found (mpirun/mpiexec/mpicc).",
+    "fabric_providers": [],
+    "ib_devices": [
+      "mlx5_2",
+      "mlx5_0",
+      "mlx5_1"
+    ],
+    "network_interfaces": [
+      "enp94s0f0np0",
+      "enp94s0f1np1"
+    ]
+  }
+}

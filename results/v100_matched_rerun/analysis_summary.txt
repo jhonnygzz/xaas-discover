@@ -1,0 +1,49 @@
+=== lavaMD V100 Matched-Methodology Rerun ===
+Host:    container-gpu-v100 (4x Tesla V100-SXM2-32GB)
+GPU:     Tesla V100-SXM2-32GB (Volta, sm_70, 32 GB)
+CUDA:    12.6
+Input:   boxes1d=10 (10x10x10), fixed seed=42, 5 runs each
+Methodology matches RTX 6000 rerun (d2068dd) for direct comparison.
+
+xaas-discover probe: v100_probe.json
+  fp64/fp32 ratio: 1:2 (strong native fp64) -- no precision warning issued,
+  unlike RTX 6000 (1:32, warning issued).
+
+--- Timing (GPU kernel only, mean of 5 runs) ---
+fp64:  3.6744 ms  (stdev 0.0551 ms)
+fp32:  1.5840 ms  (stdev 0.0220 ms)
+DS:    5.8748 ms  (stdev 0.1070 ms)
+
+--- Speedup vs fp64 ---
+fp64 / fp32:  2.32x faster
+fp64 / DS:    0.63x  (DS is SLOWER than native fp64 on V100)
+DS   / fp32:  3.71x slower than pure fp32
+
+--- Accuracy (element-wise force array, 400,000 values, vs fp64 reference) ---
+fp32:  max abs error 6.857e-03 | RMSE 6.630e-04 | max rel error 5.404e-04
+DS:    max abs error 1.690e-04 | RMSE 2.213e-05 | max rel error 6.422e-06
+  DS is ~30x lower RMSE than fp32, i.e. substantially more accurate,
+  consistent with the RTX 6000 finding (DS more accurate than fp32).
+
+--- Cross-GPU comparison ---
+                     RTX 6000 (Turing, 1:32)     V100 (Volta, 1:2)
+fp64/fp32 speedup:   23.9x                        2.32x
+fp64/DS   speedup:   7.1x                         0.63x (DS slower than fp64)
+DS accuracy gain:    ~5.5x better than fp32        ~30x better RMSE than fp32
+
+--- Interpretation ---
+On RTX 6000 (fp64 throttled 1:32), DS arithmetic recovers most of fp64's
+accuracy while running much faster than native fp64 (7.1x speedup), because
+DS operations execute on the fast fp32 units and the native fp64 path is
+hardware-crippled.
+
+On V100 (fp64 native 1:2), this tradeoff inverts: native fp64 hardware is
+already fast, so emulating double precision via compensated fp32 arithmetic
+(DS) adds pure computational overhead (~3-6 fp32 ops per logical op) with no
+throughput benefit -- DS is measurably SLOWER than native fp64 on V100
+(5.87 ms vs 3.67 ms). DS still improves accuracy over plain fp32, but the
+"free precision" win only materializes on GPUs with hardware-throttled fp64.
+
+This is the first DS measurement on V100 (previously unmeasured/hypothesis-only)
+and closes the gap flagged by the audit: unmatched RTX6000/V100 methodology and
+absent V100 DS data.

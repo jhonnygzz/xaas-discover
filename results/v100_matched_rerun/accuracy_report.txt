@@ -1,0 +1,8 @@
+--- fp32 vs fp64 (n=400000 values) ---
+  max abs error: 6.857000e-03
+  RMSE:          6.629707e-04
+  max rel error: 5.404499e-04
+--- DS vs fp64 (n=400000 values) ---
+  max abs error: 1.690000e-04
+  RMSE:          2.213355e-05
+  max rel error: 6.421803e-06
