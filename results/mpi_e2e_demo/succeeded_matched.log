@@ -1,0 +1,3 @@
+rank 1/2: allreduce sum = 1
+rank 0/2: allreduce sum = 1
+ABI check passed (openmpi == openmpi) — launching
