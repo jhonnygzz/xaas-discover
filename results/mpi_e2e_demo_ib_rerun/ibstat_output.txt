@@ -1,0 +1,17 @@
+CA 'mlx4_0'
+	CA type: MT4099
+	Number of ports: 1
+	Firmware version: 2.42.5000
+	Hardware version: 1
+	Node GUID: 0xf45214030095cef0
+	System image GUID: 0xf45214030095cef3
+	Port 1:
+		State: Active
+		Physical state: LinkUp
+		Rate: 56
+		Base lid: 2
+		LMC: 0
+		SM lid: 9
+		Capability mask: 0x02514868
+		Port GUID: 0xf45214030095cef1
+		Link layer: InfiniBand

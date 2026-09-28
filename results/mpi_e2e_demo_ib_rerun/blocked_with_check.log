@@ -1,0 +1,1 @@
+BLOCKED before launch: WARNING: ABI mismatch. Container was built against mpich-abi, but host has openmpi (openmpi 4.1.6). Runtime substitution will likely crash at MPI_Init. Options: (1) rebuild container against openmpi, (2) install a compatible MPI on the host, (3) run without host MPI bind-mount (performance penalty).

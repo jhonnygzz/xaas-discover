@@ -1,0 +1,12 @@
+[1790625178.638324] [container-cpu-haswell-ib:5425 :0]     ucp_context.c:2137 UCX  INFO  Version 1.16.0 (loaded from /lib/x86_64-linux-gnu/libucp.so.0)
+[1790625178.638343] [container-cpu-haswell-ib:5426 :0]     ucp_context.c:2137 UCX  INFO  Version 1.16.0 (loaded from /lib/x86_64-linux-gnu/libucp.so.0)
+[1790625178.645082] [container-cpu-haswell-ib:5426 :0]     ucp_context.c:1192 UCX  WARN  transport 'dc' is not available, please use one or more of: cma, ib, mm, posix, rc, rc_v, rc_verbs, self, shm, sm, sysv, tcp, ud, ud_v, ud_verbs
+[1790625178.645160] [container-cpu-haswell-ib:5425 :0]     ucp_context.c:1192 UCX  WARN  transport 'dc' is not available, please use one or more of: cma, ib, mm, posix, rc, rc_v, rc_verbs, self, shm, sm, sysv, tcp, ud, ud_v, ud_verbs
+[1790625178.652618] [container-cpu-haswell-ib:5426 :0]          parser.c:2042 UCX  INFO  UCX_* env variables: UCX_TLS=rc,ud,dc UCX_LOG_LEVEL=info UCX_NET_DEVICES=mlx4_0:1
+[1790625178.652635] [container-cpu-haswell-ib:5425 :0]          parser.c:2042 UCX  INFO  UCX_* env variables: UCX_TLS=rc,ud,dc UCX_LOG_LEVEL=info UCX_NET_DEVICES=mlx4_0:1
+[1790625178.667352] [container-cpu-haswell-ib:5426 :0]      ucp_worker.c:1887 UCX  INFO    0x5f5066f2fe80 intra-node cfg#0 tag(rc_verbs/mlx4_0:1)  rma(rc_verbs/mlx4_0:1)  am(rc_verbs/mlx4_0:1)
+[1790625178.667339] [container-cpu-haswell-ib:5425 :0]      ucp_worker.c:1887 UCX  INFO    0x63eddde8e170 self cfg#0 tag(rc_verbs/mlx4_0:1)  rma(rc_verbs/mlx4_0:1)  am(rc_verbs/mlx4_0:1)
+[1790625178.673130] [container-cpu-haswell-ib:5426 :0]      ucp_worker.c:1887 UCX  INFO    0x5f5066f2fe80 self cfg#1 tag(rc_verbs/mlx4_0:1)  rma(rc_verbs/mlx4_0:1)  am(rc_verbs/mlx4_0:1)
+[1790625178.676666] [container-cpu-haswell-ib:5425 :0]      ucp_worker.c:1887 UCX  INFO    0x63eddde8e170 intra-node cfg#1 tag(rc_verbs/mlx4_0:1)  rma(rc_verbs/mlx4_0:1)  am(rc_verbs/mlx4_0:1)
+rank 1/2: allreduce sum = 1
+rank 0/2: allreduce sum = 1

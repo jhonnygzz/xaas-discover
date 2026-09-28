@@ -1,0 +1,31 @@
+[container-cpu-haswell-ib:5540 :0:5540] Caught signal 11 (Segmentation fault: address not mapped to object at address 0x440000e8)
+[container-cpu-haswell-ib:5541 :0:5541] Caught signal 11 (Segmentation fault: address not mapped to object at address 0x440000e8)
+==== backtrace (tid:   5540) ====
+ 0  /lib/x86_64-linux-gnu/libucs.so.0(ucs_handle_error+0x2ec) [0x7d71a225564c]
+ 1  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d34d) [0x7d71a225734d]
+ 2  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d51d) [0x7d71a225751d]
+ 3  /lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x7d71a2045330]
+ 4  /lib/x86_64-linux-gnu/libmpi.so.40(MPI_Comm_rank+0x3c) [0x7d71a4c5173c]
+ 5  ./mpi_hello_mpich(+0x124f) [0x591fb91b024f]
+ 6  /lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7d71a202a1ca]
+ 7  /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7d71a202a28b]
+ 8  ./mpi_hello_mpich(+0x1145) [0x591fb91b0145]
+=================================
+==== backtrace (tid:   5541) ====
+ 0  /lib/x86_64-linux-gnu/libucs.so.0(ucs_handle_error+0x2ec) [0x798feda7b64c]
+ 1  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d34d) [0x798feda7d34d]
+ 2  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d51d) [0x798feda7d51d]
+ 3  /lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x798fed845330]
+ 4  /lib/x86_64-linux-gnu/libmpi.so.40(MPI_Comm_rank+0x3c) [0x798ff055f73c]
+ 5  ./mpi_hello_mpich(+0x124f) [0x55cedd24324f]
+ 6  /lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x798fed82a1ca]
+ 7  /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x798fed82a28b]
+ 8  ./mpi_hello_mpich(+0x1145) [0x55cedd243145]
+=================================
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun noticed that process rank 1 with PID 0 on node container-cpu-haswell-ib exited on signal 11 (Segmentation fault).
+--------------------------------------------------------------------------

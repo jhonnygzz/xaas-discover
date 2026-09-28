@@ -1,0 +1,19 @@
+hca_id:	mlx4_0
+	transport:			InfiniBand (0)
+	fw_ver:				2.42.5000
+	node_guid:			f452:1403:0095:cef0
+	sys_image_guid:			f452:1403:0095:cef3
+	vendor_id:			0x02c9
+	vendor_part_id:			4099
+	hw_ver:				0x1
+	board_id:			MT_1100120019
+	phys_port_cnt:			1
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			sm_lid:			9
+			port_lid:		2
+			port_lmc:		0x00
+			link_layer:		InfiniBand
+
