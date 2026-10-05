@@ -71,12 +71,44 @@ or a job scheduler) to generate real cross-node RDMA traffic. This single
 node can't simulate that — flagging as blocked, not attempted.
 
 ### #2 — Bind-mount via an actual container runtime
-No Docker/Podman/Apptainer/Singularity is installed on this node, and
-installing one means adding a daemon/setuid helper — a system-level change
-I didn't want to make without confirmation. If you want this tested
-properly (e.g. with `apptainer run --bind`), let me know and I can install
-Apptainer (rootless, no daemon) and repeat the `LD_PRELOAD` scenario via a
-real bind-mount instead.
+**Done**, using Apptainer (rootless, no daemon — installed via the upstream
+PPA since it isn't in the default Ubuntu repos). See
+`apptainer_bind_mount/`.
+
+Built a real container image (`mpich_container.def` → `mpich_container.sif`)
+with MPICH installed and `/opt/mpi_hello` compiled against the container's
+own `libmpich.so.12` — this is the "container built for mpich" half of the
+scenario. Baseline run inside the container (forcing the correct UCX
+device, same quirk as the rest of this node's testing) succeeds
+(`apptainer_baseline_clean.log`).
+
+Then simulated the host bind-mounting its own (mismatched) MPI library over
+the container's, via `apptainer exec --bind
+/usr/lib/.../libmpi.so.40:/usr/lib/.../libmpich.so.12`
+(`apptainer_bind_mount_substitution.log`):
+
+```
+/opt/mpi_hello: error while loading shared libraries: libopen-rte.so.40: cannot open shared object file
+```
+
+**This is a different, arguably louder failure mode than `LD_PRELOAD`.**
+Binding a single `.so` file over the path the binary expects still leaves
+the *rest* of OpenMPI's shared-library tree (`libopen-rte.so.40`,
+`libopen-pal.so.40`, etc.) missing from the container, so `dlopen` fails
+immediately and loudly at process start — before `MPI_Init`, before any
+chance of a silent crash deep in the call stack. In practice this means the
+exact blast radius of a bind-mount-based substitution depends heavily on
+*how* the host MPI is bind-mounted (single file vs. whole install
+directory): a whole-directory bind (the pattern actually recommended by
+Apptainer/Singularity's "hybrid MPI" docs) resolves all transitive
+dependencies from the host and is far more likely to reach the silent
+`MPI_Comm_rank`-crash failure mode seen with `LD_PRELOAD` — which is
+exactly why Singularity/Apptainer's own docs require the host and
+container MPI to already be ABI/version compatible before using that
+pattern. Either way, the pre-flight check in `xaas_discover.mpi` still
+catches the mismatch before either failure mode occurs, since it only
+needs `ldd` on the container's own binary (unaffected by what gets bound
+at runtime) plus `detect_mpi()` on the host.
 
 ### #6 — Performance benchmarking (osu_bw / osu_latency)
 Not installed (`osu-micro-benchmarks` isn't in the default Ubuntu repos;
@@ -88,4 +120,5 @@ wait until a second node is available for a real baseline.
 
 ## Artifacts in this folder
 - `ld_preload_reverse_direct.log`, `ld_preload_reverse_mpirun.log` — item #3
+- `apptainer_bind_mount/` — item #2 (real container runtime bind-mount test)
 - See `../../tests/test_mpi.py` for items #4, #5, #7 (code, not log artifacts)
