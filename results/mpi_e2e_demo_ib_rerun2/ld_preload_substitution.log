@@ -1,0 +1,12 @@
+[container-cpu-mi100:8659 :0:8659] Caught signal 11 (Segmentation fault: address not mapped to object at address 0x440000e8)
+==== backtrace (tid:   8659) ====
+ 0  /lib/x86_64-linux-gnu/libucs.so.0(ucs_handle_error+0x2ec) [0x73c72487b64c]
+ 1  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d34d) [0x73c72487d34d]
+ 2  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d51d) [0x73c72487d51d]
+ 3  /lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x73c724645330]
+ 4  /usr/lib/x86_64-linux-gnu/libmpi.so.40(MPI_Comm_rank+0x3c) [0x73c72735a73c]
+ 5  ./mpi_hello_mpich(+0x124f) [0x636ea64a824f]
+ 6  /lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x73c72462a1ca]
+ 7  /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x73c72462a28b]
+ 8  ./mpi_hello_mpich(+0x1145) [0x636ea64a8145]
+=================================

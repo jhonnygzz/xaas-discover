@@ -1,0 +1,31 @@
+[container-cpu-mi100:8740 :0:8740] Caught signal 11 (Segmentation fault: address not mapped to object at address 0x440000e8)
+[container-cpu-mi100:8741 :0:8741] Caught signal 11 (Segmentation fault: address not mapped to object at address 0x440000e8)
+==== backtrace (tid:   8740) ====
+ 0  /lib/x86_64-linux-gnu/libucs.so.0(ucs_handle_error+0x2ec) [0x7bcf811c564c]
+ 1  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d34d) [0x7bcf811c734d]
+ 2  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d51d) [0x7bcf811c751d]
+ 3  /lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x7bcf81645330]
+ 4  /usr/lib/x86_64-linux-gnu/libmpi.so.40(MPI_Comm_rank+0x3c) [0x7bcf8427e73c]
+ 5  ./mpi_hello_mpich(+0x124f) [0x601eb3b4b24f]
+ 6  /lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7bcf8162a1ca]
+ 7  /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7bcf8162a28b]
+ 8  ./mpi_hello_mpich(+0x1145) [0x601eb3b4b145]
+=================================
+==== backtrace (tid:   8741) ====
+ 0  /lib/x86_64-linux-gnu/libucs.so.0(ucs_handle_error+0x2ec) [0x77102506264c]
+ 1  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d34d) [0x77102506434d]
+ 2  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d51d) [0x77102506451d]
+ 3  /lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x771025245330]
+ 4  /usr/lib/x86_64-linux-gnu/libmpi.so.40(MPI_Comm_rank+0x3c) [0x771027eee73c]
+ 5  ./mpi_hello_mpich(+0x124f) [0x6366c20c924f]
+ 6  /lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x77102522a1ca]
+ 7  /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x77102522a28b]
+ 8  ./mpi_hello_mpich(+0x1145) [0x6366c20c9145]
+=================================
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun noticed that process rank 0 with PID 0 on node container-cpu-mi100 exited on signal 11 (Segmentation fault).
+--------------------------------------------------------------------------
