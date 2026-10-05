@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""
+test_mpi.py — Regression tests for xaas_discover.mpi ABI detection/checking.
+
+What this tests
+----------------
+1. check_abi_compatibility() correctly matches/blocks/flags-unknown based on
+   abi_family alone (mocked MpiInfo — no real MPI needed).
+2. check_abi_compatibility() treats differing *versions* within the same ABI
+   family (e.g. two "mpich-abi" releases) as compatible — this is a design
+   confirmation (MPICH ABI Compatibility Initiative), not a bug: see item #4
+   in results/mpi_e2e_demo_ib_rerun2/.
+3. The fabric_note surfaces when IB hardware is present without UCX.
+4. End-to-end regression of the real-hardware crash repro from the MPI ABI
+   demo (results/mpi_e2e_demo_ib_rerun*/): a binary linked against one MPI
+   ABI, run with LD_PRELOAD substituting the other ABI's shared library,
+   must crash — and check_abi_compatibility() must BLOCK it before launch
+   using only `ldd` + detect_mpi(), with no fabric/hardware dependency.
+   Skipped (not failed) if mpicc/mpirun for both OpenMPI and MPICH aren't
+   available side by side on this host.
+
+Usage
+-----
+    python3 tests/test_mpi.py
+"""
+
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+# Locate the repo root so this script can be run directly from tests/.
+_REPO_ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(_REPO_ROOT))
+
+from xaas_discover.mpi import MpiInfo, check_abi_compatibility  # noqa: E402
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+PASS = "\033[32mPASS\033[0m"
+FAIL = "\033[31mFAIL\033[0m"
+SKIP = "\033[33mSKIP\033[0m"
+_failures: list[str] = []
+
+
+def check(name: str, condition: bool, detail: str = "") -> None:
+    if condition:
+        print(f"  {PASS}  {name}")
+    else:
+        msg = f"  {FAIL}  {name}" + (f": {detail}" if detail else "")
+        print(msg)
+        _failures.append(name)
+
+
+def skip(name: str, reason: str) -> None:
+    print(f"  {SKIP}  {name}: {reason}")
+
+
+def section(title: str) -> None:
+    print(f"\n{'=' * 60}\n{title}\n{'=' * 60}")
+
+
+_MPI_HELLO_C = """\
+#include <mpi.h>
+#include <stdio.h>
+int main(int argc, char **argv) {
+    MPI_Init(&argc, &argv);
+    int rank, size;
+    MPI_Comm_rank(MPI_COMM_WORLD, &rank);
+    MPI_Comm_size(MPI_COMM_WORLD, &size);
+    int val = rank, sum;
+    MPI_Allreduce(&val, &sum, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
+    printf("rank %d/%d: allreduce sum = %d\\n", rank, size, sum);
+    MPI_Finalize();
+    return 0;
+}
+"""
+
+
+def _find_lib(*names: str) -> str | None:
+    """Find a shared library by name via ldconfig -p."""
+    out = subprocess.run(["ldconfig", "-p"], capture_output=True, text=True).stdout
+    for line in out.splitlines():
+        for name in names:
+            if name in line and "=>" in line:
+                return line.split("=>")[-1].strip()
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Test 1 — check_abi_compatibility: family match / mismatch / unknown
+# ---------------------------------------------------------------------------
+
+section("1. check_abi_compatibility — family-level match/mismatch/unknown")
+
+_openmpi_host = MpiInfo(implementation="openmpi", version="4.1.6", abi_family="openmpi")
+_mpich_host = MpiInfo(implementation="mpich", version="4.2.0", abi_family="mpich-abi")
+_no_mpi_host = MpiInfo()
+
+r = check_abi_compatibility("openmpi", _openmpi_host)
+check("matched abi_family -> compatible", r["compatible"] is True, f"got {r}")
+
+r = check_abi_compatibility("mpich-abi", _openmpi_host)
+check("mismatched abi_family -> blocked", r["compatible"] is False, f"got {r}")
+check("blocked recommendation mentions mismatch", "mismatch" in r["recommendation"].lower())
+
+r = check_abi_compatibility("openmpi", _no_mpi_host)
+check("no host MPI -> blocked as unknown", r["compatible"] is False, f"got {r}")
+check("host_abi is None when undetected", r["host_abi"] is None)
+
+# ---------------------------------------------------------------------------
+# Test 2 — Partial/version mismatches within the same ABI family (item #4)
+# ---------------------------------------------------------------------------
+
+section("2. Same-family, different-version pairs (MPICH ABI Compat Initiative)")
+
+# container built against an older MPICH-ABI release, host has a newer one
+# (or MVAPICH2 / Intel MPI, which also report abi_family == "mpich-abi")
+_mpich_old = MpiInfo(implementation="mpich", version="3.4.3", abi_family="mpich-abi")
+_mvapich_host = MpiInfo(implementation="mvapich2", version="2.3.7", abi_family="mpich-abi")
+
+r = check_abi_compatibility("mpich-abi", _mpich_old)
+check("mpich-abi container vs different mpich version host -> compatible",
+      r["compatible"] is True, f"got {r}")
+
+r = check_abi_compatibility("mpich-abi", _mvapich_host)
+check("mpich-abi container vs mvapich2 host -> compatible (same family)",
+      r["compatible"] is True, f"got {r}")
+check("compatible recommendation does not warn about version",
+      "mismatch" not in r["recommendation"].lower())
+
+# ---------------------------------------------------------------------------
+# Test 3 — fabric_note: IB hardware present without UCX (item #7)
+# ---------------------------------------------------------------------------
+
+section("3. fabric_note — IB hardware present but no UCX detected")
+
+_ib_no_ucx = MpiInfo(
+    implementation="openmpi", version="4.1.6", abi_family="openmpi",
+    ib_devices=["mlx5_0"], has_ucx=False,
+)
+r = check_abi_compatibility("openmpi", _ib_no_ucx)
+check("fabric_note set when IB present without UCX", r["fabric_note"] is not None, f"got {r}")
+check("fabric_note mentions mlx5_0", "mlx5_0" in (r["fabric_note"] or ""))
+
+_ib_with_ucx = MpiInfo(
+    implementation="openmpi", version="4.1.6", abi_family="openmpi",
+    ib_devices=["mlx5_0"], has_ucx=True,
+)
+r = check_abi_compatibility("openmpi", _ib_with_ucx)
+check("fabric_note absent when UCX present", r["fabric_note"] is None, f"got {r}")
+
+r = check_abi_compatibility("openmpi", _openmpi_host)  # no ib_devices at all
+check("fabric_note absent when no IB devices", r["fabric_note"] is None, f"got {r}")
+
+# ---------------------------------------------------------------------------
+# Test 4 — End-to-end regression: real ABI-substitution crash + preflight block
+# ---------------------------------------------------------------------------
+
+section("4. End-to-end: LD_PRELOAD ABI substitution crash + preflight gate")
+
+mpicc_openmpi = shutil.which("mpicc.openmpi")
+mpicc_mpich = shutil.which("mpicc.mpich")
+mpirun = shutil.which("mpirun")
+libmpi40 = _find_lib("libmpi.so.40")
+libmpich12 = _find_lib("libmpich.so.12")
+
+if not (mpicc_openmpi and mpicc_mpich and mpirun and libmpi40 and libmpich12):
+    skip(
+        "end-to-end ABI substitution regression",
+        "requires mpicc.openmpi, mpicc.mpich, mpirun, libmpi.so.40 and "
+        "libmpich.so.12 installed side by side (see results/mpi_e2e_demo_ib_rerun*/)",
+    )
+else:
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        src = tmp_path / "mpi_hello.c"
+        src.write_text(_MPI_HELLO_C)
+
+        bin_mpich = tmp_path / "mpi_hello_mpich"
+        bin_openmpi = tmp_path / "mpi_hello_openmpi"
+        subprocess.run([mpicc_mpich, str(src), "-o", str(bin_mpich)], check=True)
+        subprocess.run([mpicc_openmpi, str(src), "-o", str(bin_openmpi)], check=True)
+
+        ldd_mpich = subprocess.run(["ldd", str(bin_mpich)], capture_output=True, text=True).stdout
+        check("mpich binary links libmpich.so.12", "libmpich.so.12" in ldd_mpich)
+
+        # (a) True ABI substitution via LD_PRELOAD must crash.
+        proc = subprocess.run(
+            [str(bin_mpich)],
+            env={**__import__("os").environ, "LD_PRELOAD": libmpi40},
+            capture_output=True, text=True,
+        )
+        check(
+            "LD_PRELOAD substitution segfaults (signal 11)",
+            proc.returncode == -11,
+            f"got returncode={proc.returncode}, stderr={proc.stderr[-300:]!r}",
+        )
+
+        # (b) The pre-flight gate must block this *before* any launch, using
+        #     only ldd output + detect_mpi() — never actually substituting
+        #     libraries or depending on the crash happening.
+        from xaas_discover.mpi import detect_mpi
+
+        container_abi = "mpich-abi" if "libmpich" in ldd_mpich else "unknown"
+        host_info = detect_mpi()
+        gate_result = check_abi_compatibility(container_abi, host_info)
+
+        if host_info.abi_family == "mpich-abi":
+            skip(
+                "preflight-blocks-mismatch assertion",
+                "host default MPI is already mpich-abi on this machine, "
+                "so this container/host pair is not actually mismatched",
+            )
+        else:
+            check(
+                "preflight check blocks the mismatched binary before launch",
+                gate_result["compatible"] is False,
+                f"got {gate_result}",
+            )
+
+# ---------------------------------------------------------------------------
+# Summary
+# ---------------------------------------------------------------------------
+
+section("Summary")
+if _failures:
+    print(f"\n{len(_failures)} test(s) FAILED:")
+    for f in _failures:
+        print(f"  - {f}")
+    sys.exit(1)
+else:
+    print("\nAll tests passed.")
+    sys.exit(0)

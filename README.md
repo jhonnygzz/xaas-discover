@@ -37,7 +37,8 @@ xaas-discover/
 ├── benchmarks/
 │   └── benchmark_precision.cu   # fp32 vs fp64 cuBLAS GEMM benchmark
 └── tests/
-    └── test_cpu_retarget.py
+    ├── test_cpu_retarget.py
+    └── test_mpi.py           # MPI ABI detection + ABI-substitution regression
 ```
 
 ## Quick start

@@ -65,6 +65,11 @@ class MpiInfo:
     ib_devices: list[str] = field(default_factory=list)
     # InfiniBand device names from /sys/class/infiniband/
 
+    has_ucx: bool = False
+    # Whether libucx (libucs.so) is resolvable on the host's linker search
+    # path — UCX is what lets MPICH/OpenMPI actually use verbs/IB transports
+    # rather than falling back to TCP.
+
     network_interfaces: list[str] = field(default_factory=list)
     # Host network interfaces (from /sys/class/net/), excluding loopback
 
@@ -88,6 +93,7 @@ class MpiInfo:
             "abi_family":       self.abi_family,
             "fabric_providers": self.fabric_providers,
             "ib_devices":       self.ib_devices,
+            "has_ucx":          self.has_ucx,
             "network_interfaces": self.network_interfaces,
             "mpirun_path":      self.mpirun_path,
             "warning":          self.warning,
@@ -194,6 +200,16 @@ def _detect_ib_devices() -> list[str]:
     return [d.name for d in ib_path.iterdir() if d.is_symlink() or d.is_dir()]
 
 
+def _detect_ucx() -> bool:
+    """
+    Return True if libucx (libucs.so*) is resolvable on the host's dynamic
+    linker search path, via `ldconfig -p`.  Returns False if ldconfig is
+    unavailable or the library isn't found — treated as "no UCX".
+    """
+    output = _run(["ldconfig", "-p"])
+    return "libucs.so" in output
+
+
 def _detect_network_interfaces() -> list[str]:
     """
     Return non-loopback network interface names from /sys/class/net/.
@@ -291,8 +307,9 @@ def detect_mpi() -> MpiInfo:
     # ---- Step 4: libfabric providers ------------------------------------
     info.fabric_providers = _detect_fabric_providers()
 
-    # ---- Step 5: InfiniBand devices and network interfaces --------------
+    # ---- Step 5: InfiniBand devices, UCX, and network interfaces --------
     info.ib_devices          = _detect_ib_devices()
+    info.has_ucx             = _detect_ucx()
     info.network_interfaces  = _detect_network_interfaces()
 
     return info
@@ -332,8 +349,14 @@ def check_abi_compatibility(container_abi: str, host_info: MpiInfo) -> dict[str,
                 "Container will not be able to use MPI. "
                 "Install an MPI implementation before running MPI workloads."
             ),
+            "fabric_note":   None,
         }
 
+    # Only the ABI *family* is compared, not the exact version: the MPICH
+    # ABI Compatibility Initiative guarantees any MPICH/MVAPICH2/Intel-MPI/
+    # Cray-MPICH release sharing "mpich-abi" can load any other at runtime,
+    # so a version difference within the same family is not itself a
+    # compatibility problem.
     compatible = (host_abi == container_abi)
 
     if compatible:
@@ -354,11 +377,22 @@ def check_abi_compatibility(container_abi: str, host_info: MpiInfo) -> dict[str,
             "(3) run without host MPI bind-mount (performance penalty)."
         )
 
+    fabric_note = None
+    if host_info.ib_devices and not host_info.has_ucx:
+        fabric_note = (
+            "NOTE: Host has InfiniBand device(s) "
+            f"({', '.join(host_info.ib_devices)}) but no UCX library was "
+            "detected. MPI traffic will likely fall back to a slower "
+            "transport (e.g. TCP) regardless of ABI compatibility — "
+            "install a UCX-enabled MPI build to use the fabric."
+        )
+
     return {
         "compatible":    compatible,
         "container_abi": container_abi,
         "host_abi":      host_abi,
         "recommendation": recommendation,
+        "fabric_note":   fabric_note,
     }
 
 
@@ -380,6 +414,7 @@ def probe_mpi() -> dict[str, Any]:
             "note":    "No MPI launcher or compiler found (mpirun/mpiexec/mpicc).",
             "fabric_providers":  info.fabric_providers,
             "ib_devices":        info.ib_devices,
+            "has_ucx":           info.has_ucx,
             "network_interfaces": info.network_interfaces,
         }
 
@@ -391,6 +426,7 @@ def probe_mpi() -> dict[str, Any]:
         "mpirun_path":     info.mpirun_path,
         "fabric_providers": info.fabric_providers,
         "ib_devices":       info.ib_devices,
+        "has_ucx":          info.has_ucx,
         "network_interfaces": info.network_interfaces,
     }
     if info.warning:
