@@ -1,15 +1,14 @@
 # Multi-Node MPI ABI Demo — Handoff / Reproduction Steps
 
-Status as of 2026-10-05: nodes used for this work are about to expire before
-items #1 (multi-node run over real IB) and #6 (inter-node IB benchmarking)
-could be completed. This doc has everything needed to reproduce the setup
-on fresh nodes and pick up exactly where it left off.
+Status updated 2026-10-18: items #1 (multi-node run over real IB) and #6
+(inter-node IB benchmarking) have now been completed on a fresh MI100 pair.
+The results and diagnostics are in `results/mpi_e2e_demo_multinode/`. This
+document remains the reproduction guide and includes the additional
+firewalld and UCX-PML requirements discovered during the run.
 
 Context: this is a follow-up to `results/mpi_e2e_demo_ib_rerun2/` and
 `results/mpi_e2e_demo_next_steps/`, which cover items #2-#5, #7 from the
 original "possible next tests" list (already done, committed, pushed).
-Only #1 and #6 remain, both blocked on the same infrastructure issue
-described below.
 
 ## Nodes used (will be gone — provision new ones with the same profile)
 - `container-cpu-mi100` — 10.52.2.236 — Mellanox ConnectX-6 (`mlx5_0`)
@@ -112,19 +111,19 @@ ORTE was unable to reliably start one or more daemons.
 ```
 (full output in `cross_node_matched.log` in this folder)
 
-**Root cause, confirmed:**
+**Root cause, confirmed on the replacement pair:**
 - SSH (port 22) between the two nodes works fine.
 - A raw TCP connection on an arbitrary port (tested with a Python
   socket listen/connect on port 54321) fails with `[Errno 113] No route
   to host`.
-- `sudo iptables -L -n` on **both** nodes shows empty rule sets (default
-  ACCEPT, nothing blocking locally).
-- Conclusion: this is a **cloud security-group / network ACL** blocking
-  inter-node TCP on ports other than 22, not a host-level firewall and not
-  an MPI/UCX misconfiguration. OpenMPI's ORTE runtime needs a TCP control
-  channel between the launcher and the remote daemon on dynamic/ephemeral
-  ports (not just SSH), so this must be opened before cross-node `mpirun`
-  can work at all, regardless of ABI/UCX settings.
+- The OpenStack ingress rule was present, but `firewalld` was active on
+  both hosts and allowed only SSH. `iptables -L -n` showed empty rules,
+  because the filtering was in nftables managed by firewalld.
+- After adding the security-group rule and peer-specific firewalld rules,
+  arbitrary TCP probes succeeded in both directions. OpenMPI's ORTE
+  runtime needs a TCP control channel between launcher and remote daemon
+  on dynamic/ephemeral ports (not just SSH), regardless of MPI data
+  transport.
 
 **Fix needed before continuing (this is the first thing to do on fresh nodes):**
 Open TCP between the two nodes' private IPs in the Chameleon/OpenStack
@@ -147,6 +146,19 @@ security group attached to both instances:
     --remote-ip <node-B-ip>/32 <security-group-name>
   ```
 
+Also inspect the host firewall on **both** nodes; an empty `iptables`
+listing does not rule out nftables/firewalld filtering:
+```bash
+sudo firewall-cmd --zone=public --list-all
+```
+If firewalld is active and the peer range is not allowed, add a persistent
+rule restricted to the other node's private IP on each host:
+```bash
+sudo firewall-cmd --permanent --zone=public \
+  --add-rich-rule='rule family="ipv4" source address="<peer-ip>/32" port port="1024-65535" protocol="tcp" accept'
+sudo firewall-cmd --reload
+```
+
 Verify the fix worked before retrying `mpirun`:
 ```bash
 # on node B, listen on an arbitrary port
@@ -158,10 +170,14 @@ If that prints `CONNECTED` instead of `No route to host`, the security
 group fix worked and `mpirun` should get past the ORTE daemon-launch step.
 
 ## Step 6 — Once TCP is open: re-run the cross-node matched test
+
+Force OpenMPI's UCX PML. Setting UCX environment variables alone is
+insufficient: OpenMPI 4.1.6 selected its `ob1` PML by default on the
+tested pair, which used TCP.
 ```bash
 cd ~/mpi_e2e_test
 UCX_TLS=rc,ud,dc,sm UCX_NET_DEVICES=mlx5_0:1 mpirun --hostfile hostfile_ip -np 2 --map-by node \
-  --mca oob_tcp_if_include enp65s0f0 --mca btl_tcp_if_include enp65s0f0 \
+  --mca pml ucx --mca oob_tcp_if_include enp65s0f0 \
   -x UCX_TLS -x UCX_NET_DEVICES \
   --wdir "$PWD" "$PWD/mpi_hello_openmpi" 2>&1 | tee cross_node_matched.log
 ```
@@ -198,20 +214,40 @@ tar xzf osu-micro-benchmarks-7.4.tar.gz
 cd osu-micro-benchmarks-7.4
 ./configure CC=/usr/bin/mpicc.openmpi CXX=/usr/bin/mpicxx.openmpi --enable-cuda=no
 make -j4
-# binaries land under c/mpi/pt2pt/osu_bw, c/mpi/pt2pt/osu_latency, etc.
+# binaries land under c/mpi/pt2pt/standard/osu_bw and osu_latency
 ```
 Copy the built benchmark dir to the other node (same path), then run
-across both nodes the same way as Step 6, swapping in `osu_latency` /
-`osu_bw`:
+across both nodes the same way as Step 6, explicitly selecting UCX and
+swapping in `osu_latency` / `osu_bw`:
 ```bash
 UCX_TLS=rc,ud,dc,sm UCX_NET_DEVICES=mlx5_0:1 mpirun --hostfile hostfile_ip -np 2 --map-by node \
-  --mca oob_tcp_if_include enp65s0f0 --mca btl_tcp_if_include enp65s0f0 \
+  --mca pml ucx --mca oob_tcp_if_include enp65s0f0 \
   -x UCX_TLS -x UCX_NET_DEVICES \
-  ~/osu-micro-benchmarks-7.4/c/mpi/pt2pt/osu_latency
+  --wdir "$HOME/osu-micro-benchmarks-7.4" \
+  "$HOME/osu-micro-benchmarks-7.4/c/mpi/pt2pt/standard/osu_latency"
 ```
 Save the output — that's the real inter-node IB baseline referenced in
 the project's performance tracking (see root `README.md`'s empirical
 results table).
+
+## Results from the October 2026 MI100 pair
+
+Both nodes had active `mlx5_0` InfiniBand ports on SM LID 1. Inter-node
+TCP initially failed even after the OpenStack ingress rule was added:
+`firewalld` was also active on both nodes and only allowed SSH. Adding
+peer-specific firewalld rules for TCP 1024-65535 made the raw socket probe
+pass in both directions.
+
+The matched OpenMPI allreduce passed with UCX forced. The MPICH-linked
+binary launched under OpenMPI failed during `MPI_Init` with UCX queue-pair
+creation errors; the local preflight check blocked it before launch.
+OSU 7.4 with `--mca pml ucx`, `UCX_TLS=rc,ud,dc,sm`, and
+`UCX_NET_DEVICES=mlx5_0:1` measured 1.57 us average one-byte latency and
+11,236.16 MB/s at 2 MiB. The default-PML TCP run is retained separately
+for comparison and is not the InfiniBand baseline.
+
+Detailed logs and per-node diagnostics are in
+`results/mpi_e2e_demo_multinode/`.
 
 ## Artifacts already in this folder
 - `cross_node_matched.log` — the ORTE/TCP failure, for reference (this is
@@ -221,13 +257,12 @@ results table).
   — generate fresh ones for new nodes, these won't be relevant anymore)
 
 ## Quick checklist for picking this back up
-- [ ] Provision 2 nodes with active IB (confirm via `ibstat`, same SM LID)
-- [ ] Open TCP 1024-65535 between their private IPs in the security group
-      **before** attempting any cross-node `mpirun`
-- [ ] Verify with the raw Python socket test above
-- [ ] Steps 1-5 (hardware/MPI/SSH/binaries/hostfile) — all previously
-      verified to work, just repeat as-is
-- [ ] Step 6 — matched binary cross-node run
-- [ ] Step 7 — mismatched binary cross-node run + pre-flight gate check
-- [ ] Step 8 — osu_bw/osu_latency baseline
-- [ ] Commit results under `results/mpi_e2e_demo_multinode/`
+- [x] Provision 2 nodes with active IB (confirm via `ibstat`, same SM LID)
+- [x] Open TCP 1024-65535 between their private IPs in the security group
+      and add peer-scoped host firewall rules
+- [x] Verify with raw Python socket probes in both directions
+- [x] Steps 1-5 (hardware/MPI/SSH/binaries/hostfile)
+- [x] Step 6 — matched binary cross-node run
+- [x] Step 7 — mismatched binary cross-node run + pre-flight gate check
+- [x] Step 8 — osu_bw/osu_latency baseline with UCX explicitly selected
+- [x] Commit results under `results/mpi_e2e_demo_multinode/`

@@ -1,0 +1,39 @@
+[container-cpu-mi100-02:09708] [[3925,0],1] ORTE_ERROR_LOG: Not found in file ../../../orte/orted/pmix/pmix_server_fence.c at line 217
+[container-cpu-mi100-01:17097] [[3925,0],0] ORTE_ERROR_LOG: Not found in file ../../../orte/orted/pmix/pmix_server_fence.c at line 217
+[container-cpu-mi100-02:09708] [[3925,0],1] ORTE_ERROR_LOG: Not found in file ../../../orte/orted/pmix/pmix_server_fence.c at line 217
+[container-cpu-mi100-01:17097] [[3925,0],0] ORTE_ERROR_LOG: Not found in file ../../../orte/orted/pmix/pmix_server_fence.c at line 217
+[create_qp:2752]create qp: failed on ibv_cmd_create_qp with 22
+[1792369561.597102] [container-cpu-mi100-01:17105:0]        ib_iface.c:1090 UCX  ERROR iface=0x5828fb115780: failed to create RC QP TX wr:256 sge:5 inl:64 resp:64 RX wr:0 sge:1 resp:64: Invalid argument failed: Invalid argument
+[create_qp:2752]create qp: failed on ibv_cmd_create_qp with 22
+[1792369561.596728] [container-cpu-mi100-02:9710 :0]        ib_iface.c:1090 UCX  ERROR iface=0x58648abdde30: failed to create RC QP TX wr:256 sge:5 inl:64 resp:64 RX wr:0 sge:1 resp:64: Invalid argument failed: Invalid argument
+Abort(876734223) on node 1: Fatal error in internal_Init: Other MPI error, error stack:
+internal_Init(48301)..........: MPI_Init(argc=0x7ffe62bf8f6c, argv=0x7ffe62bf8f60) failed
+MPII_Init_thread(265).........: 
+MPIR_init_comm_world(34)......: 
+MPIR_Comm_commit(800).........: 
+MPIR_Comm_commit_internal(585): 
+MPID_Comm_commit_pre_hook(151): 
+MPIDI_world_pre_init(640).....: 
+MPIDI_UCX_init_world(260).....: 
+init_worker(38)...............:  ucx function returned with failed status(ucx_init.c 38 init_worker Input/output error)
+Abort(71427855) on node 0: Fatal error in internal_Init: Other MPI error, error stack:
+internal_Init(48301)..........: MPI_Init(argc=0x7ffdc9ffb14c, argv=0x7ffdc9ffb140) failed
+MPII_Init_thread(265).........: 
+MPIR_init_comm_world(34)......: 
+MPIR_Comm_commit(800).........: 
+MPIR_Comm_commit_internal(585): 
+MPID_Comm_commit_pre_hook(151): 
+MPIDI_world_pre_init(640).....: 
+MPIDI_UCX_init_world(260).....: 
+init_worker(38)...............:  ucx function returned with failed status(ucx_init.c 38 init_worker Input/output error)
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun detected that one or more processes exited with non-zero status, thus causing
+the job to be terminated. The first process to do so was:
+
+  Process name: [[3925,1],1]
+  Exit code:    15
+--------------------------------------------------------------------------

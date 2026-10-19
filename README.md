@@ -20,6 +20,23 @@ XaaS IR containers solve portability but leave two performance gaps frozen at bu
 | cuBLAS GEMM fp32 (Quadro RTX 6000) | **16.41 TFLOPS** |
 | cuBLAS GEMM fp64 (Quadro RTX 6000) | **0.55 TFLOPS** (1:30 ratio, theory 1:32) |
 
+## Inter-node MPI baseline (Chameleon MI100 pair, October 2026)
+
+Two 100 Gb/s InfiniBand ConnectX-6 nodes on the same fabric (SM LID 1),
+using OSU Micro-Benchmarks 7.4 with OpenMPI 4.1.6 and UCX explicitly
+selected (`--mca pml ucx`, `UCX_NET_DEVICES=mlx5_0:1`):
+
+| Experiment | Result |
+|---|---|
+| OSU latency, 1-byte messages | **1.57 us** average |
+| OSU bandwidth, 2 MiB messages | **11,236.16 MB/s** |
+
+The OpenMPI default PML selected `ob1` in this environment, so the
+unforced run used TCP despite UCX environment variables being set. Those
+fallback measurements are retained separately and are not the InfiniBand
+baseline. Full commands, diagnostics, and output are in
+[`results/mpi_e2e_demo_multinode/`](./results/mpi_e2e_demo_multinode/).
+
 ## Package structure
 
 ```

@@ -1,0 +1,51 @@
+CA 'mlx5_0'
+	CA type: MT4123
+	Number of ports: 1
+	Firmware version: 20.28.4512
+	Hardware version: 0
+	Node GUID: 0x1c34da03006e919a
+	System image GUID: 0x1c34da03006e919a
+	Port 1:
+		State: Active
+		Physical state: LinkUp
+		Rate: 100
+		Base lid: 41
+		LMC: 0
+		SM lid: 1
+		Capability mask: 0x2651e848
+		Port GUID: 0x1c34da03006e919a
+		Link layer: InfiniBand
+CA 'rocep65s0f0'
+	CA type: FastLinQ QL8070 RoCE
+	Number of ports: 1
+	Firmware version: 8.59.1.0
+	Hardware version: 0x0
+	Node GUID: 0x36800dfffede5298
+	System image GUID: 0x36800dfffede5298
+	Port 1:
+		State: Active
+		Physical state: LinkUp
+		Rate: 25
+		Base lid: 0
+		LMC: 0
+		SM lid: 0
+		Capability mask: 0x00000000
+		Port GUID: 0x36800dfffede5298
+		Link layer: Ethernet
+CA 'rocep65s0f1'
+	CA type: FastLinQ QL8070 RoCE
+	Number of ports: 1
+	Firmware version: 8.59.1.0
+	Hardware version: 0x0
+	Node GUID: 0x36800dfffede5299
+	System image GUID: 0x36800dfffede5299
+	Port 1:
+		State: Down
+		Physical state: Disabled
+		Rate: 2.5
+		Base lid: 0
+		LMC: 0
+		SM lid: 0
+		Capability mask: 0x00000000
+		Port GUID: 0x36800dfffede5299
+		Link layer: Ethernet

@@ -1,0 +1,26 @@
+[container-cpu-mi100-02:17578] mca: base: components_register: registering framework pml components
+[container-cpu-mi100-02:17578] mca: base: components_register: found loaded component ucx
+[container-cpu-mi100-02:17578] mca: base: components_register: component ucx register function successful
+[container-cpu-mi100-02:17578] mca: base: components_open: opening pml components
+[container-cpu-mi100-02:17578] mca: base: components_open: found loaded component ucx
+[container-cpu-mi100-01:17187] mca: base: components_register: registering framework pml components
+[container-cpu-mi100-01:17187] mca: base: components_register: found loaded component ucx
+[container-cpu-mi100-01:17187] mca: base: components_register: component ucx register function successful
+[container-cpu-mi100-01:17187] mca: base: components_open: opening pml components
+[container-cpu-mi100-01:17187] mca: base: components_open: found loaded component ucx
+[container-cpu-mi100-02:17578] mca: base: components_open: component ucx open function successful
+[container-cpu-mi100-02:17578] select: initializing pml component ucx
+[container-cpu-mi100-01:17187] mca: base: components_open: component ucx open function successful
+[container-cpu-mi100-01:17187] select: initializing pml component ucx
+[container-cpu-mi100-01:17187] select: init returned priority 51
+[container-cpu-mi100-01:17187] selected ucx best priority 51
+[container-cpu-mi100-01:17187] select: component ucx selected
+[container-cpu-mi100-02:17578] select: init returned priority 51
+[container-cpu-mi100-02:17578] selected ucx best priority 51
+[container-cpu-mi100-02:17578] select: component ucx selected
+rank 0/2: allreduce sum = 1
+rank 1/2: allreduce sum = 1
+[container-cpu-mi100-02:17578] mca: base: close: component ucx closed
+[container-cpu-mi100-02:17578] mca: base: close: unloading component ucx
+[container-cpu-mi100-01:17187] mca: base: close: component ucx closed
+[container-cpu-mi100-01:17187] mca: base: close: unloading component ucx

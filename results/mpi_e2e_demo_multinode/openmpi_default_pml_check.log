@@ -1,0 +1,66 @@
+[container-cpu-mi100-01:17167] mca: base: components_register: registering framework pml components
+[container-cpu-mi100-01:17167] mca: base: components_register: found loaded component v
+[container-cpu-mi100-01:17167] mca: base: components_register: component v register function successful
+[container-cpu-mi100-01:17167] mca: base: components_register: found loaded component monitoring
+[container-cpu-mi100-01:17167] mca: base: components_register: component monitoring register function successful
+[container-cpu-mi100-01:17167] mca: base: components_register: found loaded component cm
+[container-cpu-mi100-01:17167] mca: base: components_register: component cm register function successful
+[container-cpu-mi100-01:17167] mca: base: components_register: found loaded component ob1
+[container-cpu-mi100-01:17167] mca: base: components_register: component ob1 register function successful
+[container-cpu-mi100-01:17167] mca: base: components_open: opening pml components
+[container-cpu-mi100-01:17167] mca: base: components_open: found loaded component v
+[container-cpu-mi100-01:17167] mca: base: components_open: component v open function successful
+[container-cpu-mi100-01:17167] mca: base: components_open: found loaded component monitoring
+[container-cpu-mi100-01:17167] mca: base: components_open: component monitoring open function successful
+[container-cpu-mi100-01:17167] mca: base: components_open: found loaded component cm
+[container-cpu-mi100-02:17486] mca: base: components_register: registering framework pml components
+[container-cpu-mi100-02:17486] mca: base: components_register: found loaded component v
+[container-cpu-mi100-02:17486] mca: base: components_register: component v register function successful
+[container-cpu-mi100-02:17486] mca: base: components_register: found loaded component monitoring
+[container-cpu-mi100-02:17486] mca: base: components_register: component monitoring register function successful
+[container-cpu-mi100-02:17486] mca: base: components_register: found loaded component cm
+[container-cpu-mi100-02:17486] mca: base: components_register: component cm register function successful
+[container-cpu-mi100-02:17486] mca: base: components_register: found loaded component ob1
+[container-cpu-mi100-02:17486] mca: base: components_register: component ob1 register function successful
+[container-cpu-mi100-02:17486] mca: base: components_open: opening pml components
+[container-cpu-mi100-02:17486] mca: base: components_open: found loaded component v
+[container-cpu-mi100-02:17486] mca: base: components_open: component v open function successful
+[container-cpu-mi100-02:17486] mca: base: components_open: found loaded component monitoring
+[container-cpu-mi100-02:17486] mca: base: components_open: component monitoring open function successful
+[container-cpu-mi100-02:17486] mca: base: components_open: found loaded component cm
+[container-cpu-mi100-01:17167] mca: base: close: component cm closed
+[container-cpu-mi100-01:17167] mca: base: close: unloading component cm
+[container-cpu-mi100-01:17167] mca: base: components_open: found loaded component ob1
+[container-cpu-mi100-01:17167] mca: base: components_open: component ob1 open function successful
+[container-cpu-mi100-02:17486] mca: base: close: component cm closed
+[container-cpu-mi100-02:17486] mca: base: close: unloading component cm
+[container-cpu-mi100-02:17486] mca: base: components_open: found loaded component ob1
+[container-cpu-mi100-02:17486] mca: base: components_open: component ob1 open function successful
+[container-cpu-mi100-01:17167] select: component v not in the include list
+[container-cpu-mi100-01:17167] select: component monitoring not in the include list
+[container-cpu-mi100-01:17167] select: initializing pml component ob1
+[container-cpu-mi100-01:17167] select: init returned priority 20
+[container-cpu-mi100-01:17167] selected ob1 best priority 20
+[container-cpu-mi100-01:17167] select: component ob1 selected
+[container-cpu-mi100-01:17167] mca: base: close: component v closed
+[container-cpu-mi100-01:17167] mca: base: close: unloading component v
+[container-cpu-mi100-01:17167] mca: base: close: component monitoring closed
+[container-cpu-mi100-01:17167] mca: base: close: unloading component monitoring
+[container-cpu-mi100-02:17486] select: component v not in the include list
+[container-cpu-mi100-02:17486] select: component monitoring not in the include list
+[container-cpu-mi100-02:17486] select: initializing pml component ob1
+[container-cpu-mi100-02:17486] select: init returned priority 20
+[container-cpu-mi100-02:17486] selected ob1 best priority 20
+[container-cpu-mi100-02:17486] select: component ob1 selected
+[container-cpu-mi100-02:17486] mca: base: close: component v closed
+[container-cpu-mi100-02:17486] mca: base: close: unloading component v
+[container-cpu-mi100-02:17486] mca: base: close: component monitoring closed
+[container-cpu-mi100-02:17486] mca: base: close: unloading component monitoring
+[container-cpu-mi100-02:17486] check:select: checking my pml ob1 against process [[3734,1],0] pml ob1
+[container-cpu-mi100-01:17167] check:select: PML check not necessary on self
+rank 0/2: allreduce sum = 1
+rank 1/2: allreduce sum = 1
+[container-cpu-mi100-01:17167] mca: base: close: component ob1 closed
+[container-cpu-mi100-01:17167] mca: base: close: unloading component ob1
+[container-cpu-mi100-02:17486] mca: base: close: component ob1 closed
+[container-cpu-mi100-02:17486] mca: base: close: unloading component ob1
