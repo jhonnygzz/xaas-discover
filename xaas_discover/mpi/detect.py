@@ -86,6 +86,12 @@ class MpiInfo:
     warning: str | None = None
     # Set when detection partially failed but a best-effort result was returned
 
+    ompi_pml_setting: str | None = None
+    # Value of Open MPI's "pml" MCA parameter if set outside the command
+    # line, e.g. "^ucx" (Debian and Ubuntu packages ship this default).
+    ompi_pml_source: str | None = None
+    # Where that value came from: an environment variable or a params file
+
     def to_dict(self) -> dict[str, Any]:
         return {
             "implementation":   self.implementation,
@@ -97,6 +103,8 @@ class MpiInfo:
             "network_interfaces": self.network_interfaces,
             "mpirun_path":      self.mpirun_path,
             "warning":          self.warning,
+            "ompi_pml_setting": self.ompi_pml_setting,
+            "ompi_pml_source":  self.ompi_pml_source,
         }
 
 
@@ -250,6 +258,59 @@ def _detect_include_paths(mpicc: str) -> list[str]:
 # Public API
 # ---------------------------------------------------------------------------
 
+
+def _parse_mca_file(path: Path, param: str) -> str | None:
+    """Return the value of *param* in an Open MPI mca-params file, or None."""
+    try:
+        text = path.read_text()
+    except OSError:
+        return None
+    value = None
+    for line in text.splitlines():
+        line = line.split("#", 1)[0].strip()
+        if "=" not in line:
+            continue
+        key, _, val = line.partition("=")
+        if key.strip() == param:
+            value = val.strip()  # last assignment wins
+    return value
+
+
+def _detect_ompi_pml_setting(mpirun_path: str | None) -> tuple[str | None, str | None]:
+    """
+    Find a "pml" MCA setting that would apply to every Open MPI launch on
+    this host.  Precedence follows Open MPI: environment over user file over
+    system file.  Command-line --mca options cannot be seen from here.
+
+    Debian and Ubuntu set "pml = ^ucx" in /etc/openmpi/openmpi-mca-params.conf,
+    which makes Open MPI choose ob1 (TCP) even on an InfiniBand host with UCX
+    installed.
+    """
+    env_val = os.environ.get("OMPI_MCA_pml")
+    if env_val:
+        return env_val.strip(), "environment (OMPI_MCA_pml)"
+    candidates = [Path.home() / ".openmpi" / "mca-params.conf"]
+    if mpirun_path:
+        prefix = Path(mpirun_path).resolve().parent.parent
+        candidates.append(prefix / "etc" / "openmpi-mca-params.conf")
+    candidates.append(Path("/etc/openmpi/openmpi-mca-params.conf"))
+    for cand in candidates:
+        val = _parse_mca_file(cand, "pml")
+        if val is not None:
+            return val, str(cand)
+    return None, None
+
+
+def pml_excludes_ucx(setting: str | None) -> bool:
+    """True if an Open MPI "pml" value prevents the ucx component."""
+    if not setting:
+        return False
+    setting = setting.replace(" ", "")
+    if setting.startswith("^"):
+        return "ucx" in setting[1:].split(",")
+    return "ucx" not in setting.split(",")
+
+
 def detect_mpi() -> MpiInfo:
     """
     Detect the MPI installation on the current host.
@@ -311,6 +372,11 @@ def detect_mpi() -> MpiInfo:
     info.ib_devices          = _detect_ib_devices()
     info.has_ucx             = _detect_ucx()
     info.network_interfaces  = _detect_network_interfaces()
+
+    # ---- Step 6: Open MPI PML restrictions set outside the command line --
+    if info.implementation == "openmpi":
+        info.ompi_pml_setting, info.ompi_pml_source = (
+            _detect_ompi_pml_setting(info.mpirun_path))
 
     return info
 
@@ -386,6 +452,18 @@ def check_abi_compatibility(container_abi: str, host_info: MpiInfo) -> dict[str,
             "transport (e.g. TCP) regardless of ABI compatibility — "
             "install a UCX-enabled MPI build to use the fabric."
         )
+    elif (host_info.ib_devices and host_info.has_ucx
+          and host_info.implementation == "openmpi"
+          and pml_excludes_ucx(host_info.ompi_pml_setting)):
+        dev = host_info.ib_devices[0]
+        fabric_note = (
+            "NOTE: Host has InfiniBand device(s) "
+            f"({', '.join(host_info.ib_devices)}) and UCX, but Open MPI's "
+            f"ucx PML is excluded by {host_info.ompi_pml_source} "
+            f"(pml = {host_info.ompi_pml_setting}). The default selection "
+            "will use ob1 over TCP. To use the fabric, launch with "
+            f"--mca pml ucx -x UCX_NET_DEVICES={dev}:1"
+        )
 
     return {
         "compatible":    compatible,
@@ -429,6 +507,9 @@ def probe_mpi() -> dict[str, Any]:
         "has_ucx":          info.has_ucx,
         "network_interfaces": info.network_interfaces,
     }
+    if info.ompi_pml_setting is not None:
+        result["ompi_pml_setting"] = info.ompi_pml_setting
+        result["ompi_pml_source"] = info.ompi_pml_source
     if info.warning:
         result["warning"] = info.warning
     return result

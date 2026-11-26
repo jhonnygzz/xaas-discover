@@ -32,56 +32,61 @@ from dataclasses import dataclass, field
 # Feature names here follow /proc/cpuinfo "Flags" spellings.
 
 _INTEL_TABLE: list[tuple[frozenset[str], str]] = [
-    # Granite / Sapphire Rapids — AMX tile matrix extensions
-    (frozenset({"avx512f", "avx512vnni", "amx_tile"}), "sapphirerapids"),
-    # Ice Lake Server — AVX-512VNNI without AMX
-    (frozenset({"avx512f", "avx512vl", "avx512bw", "avx512dq", "avx512vnni"}), "icelake-server"),
-    # Ice Lake Client — IFMA / VBMI
-    (frozenset({"avx512f", "avx512vl", "avx512ifma"}), "icelake-client"),
-    # Cascade Lake / Cooper Lake — VNNI, no AMX
-    (frozenset({"avx512f", "avx512vnni"}), "cascadelake"),
-    # Skylake-AVX512 (Skylake-X / Purley)
+    # Flag names are the ones the Linux kernel prints in /proc/cpuinfo
+    # (bmi1, rdrand, avx512_vnni, ...), which differ from LLVM's names
+    # (bmi, rdrnd, avx512vnni).  Rows run from most to least specific.
+    (frozenset({"avx512f", "avx512_vnni", "amx_tile"}), "sapphirerapids"),
+    # Ice Lake adds VBMI2, GFNI, VAES and VPCLMULQDQ over Cascade Lake;
+    # without these, a Cascade Lake part would be misread as Ice Lake and
+    # retargeted code could use instructions it does not have.
+    (frozenset({"avx512f", "avx512_vnni", "avx512_vbmi2", "gfni", "vaes",
+                "vpclmulqdq", "wbnoinvd"}), "icelake-server"),
+    (frozenset({"avx512f", "avx512_vnni", "avx512_vbmi2", "gfni", "vaes",
+                "vpclmulqdq"}), "icelake-client"),
+    (frozenset({"avx512f", "avx512_vnni"}), "cascadelake"),
     (frozenset({"avx512f", "avx512vl", "avx512bw", "avx512dq"}), "skylake-avx512"),
-    # Skylake (client) — MPX present on SKL but not BDW
-    (frozenset({"avx2", "fma", "bmi", "bmi2", "mpx", "adx"}), "skylake"),
-    # Broadwell — ADX but no MPX in the flag set on many kernels
-    (frozenset({"avx2", "fma", "bmi", "bmi2", "adx"}), "broadwell"),
-    # Haswell — AVX2 + FMA + BMI/BMI2, no ADX
-    (frozenset({"avx2", "fma", "bmi", "bmi2"}), "haswell"),
-    # Ivy Bridge — AVX + RDRAND
-    (frozenset({"avx", "rdrnd"}), "ivybridge"),
-    # Sandy Bridge — AVX only
+    # Skylake client: clflushopt and xsavec separate it from Broadwell
+    # (the old row used mpx, which recent kernels no longer report).
+    (frozenset({"avx2", "fma", "bmi1", "bmi2", "adx", "clflushopt", "xsavec"}), "skylake"),
+    (frozenset({"avx2", "fma", "bmi1", "bmi2", "adx"}), "broadwell"),
+    (frozenset({"avx2", "fma", "bmi1", "bmi2"}), "haswell"),
+    (frozenset({"avx", "rdrand", "f16c"}), "ivybridge"),
     (frozenset({"avx"}), "sandybridge"),
-    # Westmere / Nehalem — SSE4.2
     (frozenset({"sse4_2"}), "nehalem"),
-    # Core 2 — SSE4.1
     (frozenset({"sse4_1"}), "core2"),
-    # Baseline 64-bit
     (frozenset({"sse2"}), "x86-64"),
 ]
 
 _AMD_TABLE: list[tuple[frozenset[str], str]] = [
-    # Zen 4 — AVX-512F
-    (frozenset({"avx512f", "avx2", "bmi", "bmi2"}), "znver4"),
-    # Zen 3 — AVX2 + VAES + VPCLMULQDQ (no AVX-512)
-    (frozenset({"avx2", "vaes", "vpclmulqdq", "bmi", "bmi2"}), "znver3"),
-    # Zen 2 — AVX2 + RDPRU (no VAES on most kernels)
-    (frozenset({"avx2", "rdpru", "bmi", "bmi2"}), "znver2"),
-    # Zen 1 — AVX2 + CLZERO but no RDPRU
+    (frozenset({"avx512f", "avx2", "bmi1", "bmi2", "clzero"}), "znver4"),
+    (frozenset({"avx2", "vaes", "vpclmulqdq", "bmi1", "bmi2", "clzero"}), "znver3"),
+    (frozenset({"avx2", "rdpru", "bmi1", "bmi2", "clzero"}), "znver2"),
     (frozenset({"avx2", "clzero"}), "znver1"),
-    # Excavator (Family 15h Model 60h+) — AVX2, no Zen markers
     (frozenset({"avx2", "fma4"}), "bdver4"),
-    # Steamroller — AVX + FMA4
     (frozenset({"avx", "fma4", "tbm"}), "bdver3"),
-    # Piledriver — AVX + FMA4 + F16C
     (frozenset({"avx", "fma4", "f16c"}), "bdver2"),
-    # Bulldozer — AVX + FMA4
     (frozenset({"avx", "fma4"}), "bdver1"),
-    # Barcelona / Shanghai — SSE4a
     (frozenset({"sse4a"}), "barcelona"),
-    # Baseline
     (frozenset({"sse2"}), "x86-64"),
 ]
+
+# LLVM-style or older spellings accepted from callers of
+# detect_cpu_from_flags, mapped to the Linux /proc/cpuinfo spelling.
+_FLAG_ALIASES: dict[str, str] = {
+    "bmi": "bmi1",
+    "rdrnd": "rdrand",
+    "avx512vnni": "avx512_vnni",
+    "avx512vbmi2": "avx512_vbmi2",
+    "amx-tile": "amx_tile",
+    "sha": "sha_ni",
+}
+
+
+def _normalize_flags(flags: frozenset[str]) -> frozenset[str]:
+    """Add the Linux spelling for any LLVM-style flag name in *flags*."""
+    extra = {_FLAG_ALIASES[f] for f in flags if f in _FLAG_ALIASES}
+    return frozenset(flags) | extra
+
 
 # ---------------------------------------------------------------------------
 # Known LLVM feature strings for common target CPUs.
@@ -123,6 +128,13 @@ class CpuInfo:
     proc_flags: frozenset[str] = field(default_factory=frozenset)
     llvm_cpu: str = ""        # LLVM target-cpu string, e.g. "znver3"
     llvm_features: str = ""   # LLVM target-features string, e.g. "+avx2,+bmi,..."
+    # Which path produced llvm_cpu: "llvm" (llvmlite host query) or
+    # "flag_table" (fallback).  A flag_table answer is a best guess.
+    detection_source: str = ""
+    fallback_reason: str = ""  # why the LLVM path was not used, if it was not
+    # The flag table's answer, always computed, so the two paths can be
+    # compared on every host.  Equal to llvm_cpu when the table was used.
+    table_cpu: str = ""
 
     def __str__(self) -> str:
         return (
@@ -170,6 +182,7 @@ def _lookup_cpu_name(vendor: str, flags: frozenset[str]) -> str:
     Map CPU flags and vendor to the best matching LLVM target-cpu string.
     """
     table = _AMD_TABLE if "AuthenticAMD" in vendor else _INTEL_TABLE
+    flags = _normalize_flags(flags)
     for required, cpu_name in table:
         if required <= flags:
             return cpu_name
@@ -218,12 +231,17 @@ def detect_cpu(cpuinfo_path: str = "/proc/cpuinfo") -> CpuInfo:
       3. Fall back to the flag-based lookup table if llvmlite is unavailable.
     """
     vendor, model_name, arch, proc_flags = _parse_proc_cpuinfo(cpuinfo_path)
+    table_cpu = _lookup_cpu_name(vendor, proc_flags)
+    fallback_reason = ""
 
     try:
         llvm_cpu, llvm_features = _detect_via_llvmlite()
-    except (ImportError, RuntimeError):
-        llvm_cpu = _lookup_cpu_name(vendor, proc_flags)
+        source = "llvm"
+    except (ImportError, RuntimeError) as exc:
+        llvm_cpu = table_cpu
         llvm_features = _lookup_feature_string(llvm_cpu)
+        source = "flag_table"
+        fallback_reason = f"{type(exc).__name__}: {exc}"
 
     return CpuInfo(
         vendor=vendor,
@@ -232,6 +250,9 @@ def detect_cpu(cpuinfo_path: str = "/proc/cpuinfo") -> CpuInfo:
         proc_flags=proc_flags,
         llvm_cpu=llvm_cpu,
         llvm_features=llvm_features,
+        detection_source=source,
+        fallback_reason=fallback_reason,
+        table_cpu=table_cpu,
     )
 
 
@@ -256,4 +277,6 @@ def detect_cpu_from_flags(
         proc_flags=flags,
         llvm_cpu=llvm_cpu,
         llvm_features=llvm_features,
+        detection_source="flag_table",
+        table_cpu=llvm_cpu,
     )

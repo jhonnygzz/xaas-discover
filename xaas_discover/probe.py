@@ -38,6 +38,11 @@ def probe_cpu() -> dict[str, Any]:
             "architecture":  info.architecture,
             "llvm_cpu":      info.llvm_cpu,
             "llvm_features": info.llvm_features,
+            "detection_source": info.detection_source,
+            "table_cpu_crosscheck": info.table_cpu,
+            "paths_agree": info.table_cpu == info.llvm_cpu,
+            **({"fallback_reason": info.fallback_reason}
+               if info.fallback_reason else {}),
         }
     except Exception as exc:  # pragma: no cover
         return {"status": "error", "error": str(exc)}
@@ -54,7 +59,7 @@ def probe_cpu() -> dict[str, Any]:
 def generate_report() -> dict[str, Any]:
     """Assemble the full system probe report."""
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "hostname":        platform.node(),
         "os":              f"{platform.system()} {platform.release()}",
         "python":          platform.python_version(),

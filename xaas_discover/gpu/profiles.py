@@ -44,6 +44,59 @@ from __future__ import annotations
 
 GPU_FP_PROFILES: dict[str, dict] = {
     # ------------------------------------------------------------------
+    # NVIDIA Kepler GK210 (compute 3.7) — Tesla K80
+    # fp64 : fp32 = 1 : 3  (Kepler datacenter; CUDA 11.x is the last
+    # toolkit that supports compute 3.7)
+    # Source: NVIDIA Tesla K80 datasheet; Kepler GK110/GK210 whitepaper
+    # ------------------------------------------------------------------
+    "3.7": {
+        "architecture": "Kepler (GK210)",
+        "example_cards": ["Tesla K80"],
+        "fp64_fp32_ratio": 1 / 3,
+        "has_tensor_cores": False,
+        "tensor_core_formats": [],
+        "recommendation": "strong_fp64",
+    },
+    # ------------------------------------------------------------------
+    # NVIDIA Maxwell GM200/GM204 (compute 5.2) — Tesla M40, M60
+    # fp64 : fp32 = 1 : 32
+    # Source: NVIDIA Tesla M40 datasheet; Maxwell GM200 documentation
+    # ------------------------------------------------------------------
+    "5.2": {
+        "architecture": "Maxwell",
+        "example_cards": ["Tesla M40", "Tesla M60", "GTX Titan X (Maxwell)"],
+        "fp64_fp32_ratio": 1 / 32,
+        "has_tensor_cores": False,
+        "tensor_core_formats": [],
+        "recommendation": "weak_fp64",
+    },
+    # ------------------------------------------------------------------
+    # NVIDIA Pascal GP100 (compute 6.0) — Tesla P100
+    # fp64 : fp32 = 1 : 2
+    # Source: NVIDIA Tesla P100 Architecture Whitepaper (WP-08019-001)
+    # ------------------------------------------------------------------
+    "6.0": {
+        "architecture": "Pascal (GP100)",
+        "example_cards": ["Tesla P100"],
+        "fp64_fp32_ratio": 1 / 2,
+        "has_tensor_cores": False,
+        "tensor_core_formats": [],
+        "recommendation": "strong_fp64",
+    },
+    # ------------------------------------------------------------------
+    # NVIDIA Pascal GP102/GP104 (compute 6.1) — Tesla P40, P4, GTX 10xx
+    # fp64 : fp32 = 1 : 32
+    # Source: NVIDIA GP104 / Tesla P40 documentation
+    # ------------------------------------------------------------------
+    "6.1": {
+        "architecture": "Pascal (GP10x)",
+        "example_cards": ["Tesla P40", "Tesla P4", "GTX 1080 Ti"],
+        "fp64_fp32_ratio": 1 / 32,
+        "has_tensor_cores": False,
+        "tensor_core_formats": [],
+        "recommendation": "weak_fp64",
+    },
+    # ------------------------------------------------------------------
     # NVIDIA Volta (compute 7.0) — V100
     # fp64 : fp32 = 1 : 2  (server-class HPC card)
     # Source: NVIDIA Volta Architecture Whitepaper
@@ -77,7 +130,7 @@ GPU_FP_PROFILES: dict[str, dict] = {
     # ------------------------------------------------------------------
     "8.0": {
         "architecture": "Ampere (datacenter)",
-        "example_cards": ["A100 SXM4", "A100 PCIe"],
+        "example_cards": ["A100 SXM4", "A100 PCIe", "A30"],
         "fp64_fp32_ratio": 1 / 2,
         "has_tensor_cores": True,
         "tensor_core_formats": ["fp16", "bf16", "tf32", "fp64", "int8"],
@@ -90,7 +143,7 @@ GPU_FP_PROFILES: dict[str, dict] = {
     # ------------------------------------------------------------------
     "8.6": {
         "architecture": "Ampere (consumer/workstation)",
-        "example_cards": ["RTX 3090", "A10", "A30", "RTX A6000"],
+        "example_cards": ["RTX 3090", "A10", "RTX A6000"],
         "fp64_fp32_ratio": 1 / 64,
         "has_tensor_cores": True,
         "tensor_core_formats": ["fp16", "bf16", "tf32", "int8"],

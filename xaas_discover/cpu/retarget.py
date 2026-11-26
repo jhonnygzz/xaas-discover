@@ -12,6 +12,14 @@ Public API
 ----------
     retarget_bitcode(bc_bytes, cpu_info)              → bytes
     retarget_bitcode_file(path, cpu_info, output_path) → None
+    retarget_ir_text(ir_text, cpu_info)               → str
+    retarget_ir_file(path, cpu_info, output_path)      → None
+
+The bitcode functions parse and re-emit through llvmlite's own LLVM, so the
+output bitcode has llvmlite's LLVM version and may not load in an older
+opt/llc.  The text (.ll) functions do not use llvmlite: disassemble with the
+deployment toolchain's llvm-dis, rewrite, and verify with that toolchain's
+opt (opt -passes=verify), which keeps every step on one LLVM version.
 """
 
 from __future__ import annotations
@@ -96,3 +104,24 @@ def retarget_bitcode_file(
     new_bc = retarget_bitcode(bc_bytes, cpu_info)
     dest = Path(output_path) if output_path else path
     dest.write_bytes(new_bc)
+
+
+def retarget_ir_text(ir_text: str, cpu_info: CpuInfo) -> str:
+    """Rewrite target attributes in textual LLVM IR.  Needs no llvmlite."""
+    return _rewrite_ir_attributes(ir_text, cpu_info)
+
+
+def retarget_ir_file(
+    path: str | Path,
+    cpu_info: CpuInfo,
+    output_path: str | Path | None = None,
+) -> None:
+    """
+    Retarget a textual IR (.ll) file in place, or write to *output_path*.
+    The caller should verify the result with the toolchain's
+    ``opt -passes=verify`` before lowering it.
+    """
+    path = Path(path)
+    new_text = retarget_ir_text(path.read_text(), cpu_info)
+    dest = Path(output_path) if output_path else path
+    dest.write_text(new_text)
