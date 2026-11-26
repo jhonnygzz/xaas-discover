@@ -1,0 +1,2 @@
+$ git -C /home/cc/xaas-discover status --short
+?? results/cpu_retarget/

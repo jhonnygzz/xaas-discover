@@ -1,0 +1,3 @@
+$ bash -c ompi_info | grep -i -E 'ucx|pml|btl'
+bash: line 1: ompi_info: command not found
+[exit 1]
