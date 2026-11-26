@@ -1,0 +1,2 @@
+$ git -C /home/cc/xaas-discover status --short
+?? results/gpu_precision/container-gpu-m40_20261126T112744Z/

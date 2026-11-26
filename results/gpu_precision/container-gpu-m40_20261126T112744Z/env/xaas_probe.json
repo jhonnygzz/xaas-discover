@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.1",
+  "hostname": "container-gpu-m40",
+  "os": "Linux 6.8.0-124-generic",
+  "python": "3.12.3",
+  "cpu": {
+    "status": "ok",
+    "vendor": "GenuineIntel",
+    "model_name": "Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz",
+    "architecture": "x86_64",
+    "llvm_cpu": "haswell",
+    "llvm_features": "+avx,+avx2,+bmi,+bmi2,+cmov,+cx8,+cx16,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+popcnt,+rdrnd,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsaveopt",
+    "detection_source": "flag_table",
+    "table_cpu_crosscheck": "haswell",
+    "paths_agree": true,
+    "fallback_reason": "ModuleNotFoundError: No module named 'llvmlite'"
+  },
+  "gpu": {
+    "status": "ok",
+    "vendor": "NVIDIA",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "Tesla M40",
+        "vendor": "NVIDIA",
+        "compute_cap": "5.2",
+        "memory": "11520 MiB",
+        "driver_version": "560.35.05",
+        "architecture": "Maxwell",
+        "fp64_fp32_ratio": "1:32",
+        "fp64_fp32_ratio_f": 0.03125,
+        "has_tensor_cores": false,
+        "tensor_core_formats": [],
+        "fp_recommendation": "WARNING [Maxwell]: fp64/fp32 ratio is 1:32. fp64 compute is severely throttled on this hardware class. Consider fp32 or mixed precision for compute-bound kernels. Estimated fp64 performance penalty vs fp32: 32x slower."
+      }
+    ]
+  },
+  "mpi": {
+    "status": "no_mpi",
+    "note": "No MPI launcher or compiler found (mpirun/mpiexec/mpicc).",
+    "fabric_providers": [],
+    "ib_devices": [],
+    "has_ucx": false,
+    "network_interfaces": [
+      "eno2",
+      "eno3",
+      "eno1",
+      "eno4"
+    ]
+  }
+}
