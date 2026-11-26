@@ -1,0 +1,16 @@
+## active lines in /etc/openmpi/openmpi-mca-params.conf
+btl_base_warn_component_unused=0
+mtl = ^ofi
+btl = ^uct,openib,ofi
+pml = ^ucx
+osc = ^ucx,pt2pt
+## packages
+libopenmpi3t64:amd64 4.1.6-7ubuntu2
+libucx0:amd64 1.16.0+ds-5ubuntu1
+openmpi-bin 4.1.6-7ubuntu2
+openmpi-common 4.1.6-7ubuntu2
+## ucx components built into Open MPI
+  Configure command line: '--build=x86_64-linux-gnu' '--prefix=/usr' '--includedir=${prefix}/include' '--mandir=${prefix}/share/man' '--infodir=${prefix}/share/info' '--sysconfdir=/etc' '--localstatedir=/var' '--disable-option-checking' '--disable-silent-rules' '--libdir=${prefix}/lib/x86_64-linux-gnu' '--runstatedir=/run' '--disable-maintainer-mode' '--disable-dependency-tracking' '--disable-silent-rules' '--disable-wrapper-runpath' '--with-package-string=Debian OpenMPI' '--with-verbs' '--with-libfabric' '--with-psm' '--with-psm2' '--with-ucx' '--with-pmix=/usr/lib/x86_64-linux-gnu/pmix2' '--with-jdk-dir=/usr/lib/jvm/default-java' '--enable-mpi-java' '--enable-opal-btl-usnic-unit-tests' '--with-libevent=external' '--with-hwloc=external' '--disable-silent-rules' '--enable-mpi-cxx' '--enable-ipv6' '--with-devel-headers' '--with-slurm' '--with-sge' '--without-tm' '--sysconfdir=/etc/openmpi' '--libdir=${prefix}/lib/x86_64-linux-gnu/openmpi/lib' '--includedir=${prefix}/lib/x86_64-linux-gnu/openmpi/include' 'FC=gfortran'
+                 MCA osc: ucx (MCA v2.1.0, API v3.0.0, Component v4.1.6)
+                 MCA pml: ucx (MCA v2.1.0, API v2.0.0, Component v4.1.6)
+## note: openmpi-bin installed fresh on 2026-11-26 on a new MI100 lease

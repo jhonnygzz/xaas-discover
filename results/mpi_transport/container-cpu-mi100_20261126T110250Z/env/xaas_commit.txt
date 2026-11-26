@@ -1,0 +1,2 @@
+$ git -C /home/cc/xaas-discover rev-parse HEAD
+85e5ee531f4e68c9e65c32dab8112792c9799ce9
