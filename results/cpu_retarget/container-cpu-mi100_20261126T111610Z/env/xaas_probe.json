@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.1",
+  "hostname": "container-cpu-mi100",
+  "os": "Linux 6.8.0-124-generic",
+  "python": "3.12.3",
+  "cpu": {
+    "status": "ok",
+    "vendor": "AuthenticAMD",
+    "model_name": "AMD EPYC 7763 64-Core Processor",
+    "architecture": "x86_64",
+    "llvm_cpu": "znver3",
+    "llvm_features": "+64bit,+adx,+aes,+avx,+avx2,+bmi,+bmi2,+clflushopt,+clwb,+clzero,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+mwaitx,+pclmul,+pku,+popcnt,+prfchw,+rdpid,+rdpru,+rdrnd,+rdseed,+sahf,+sha,+shstk,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+sse4a,+ssse3,+vaes,+vpclmulqdq,+wbnoinvd,+xsave,+xsavec,+xsaveopt,+xsaves",
+    "detection_source": "llvm",
+    "table_cpu_crosscheck": "znver3",
+    "paths_agree": true
+  },
+  "gpu": {
+    "status": "no_gpu",
+    "note": "Neither nvidia-smi nor rocm-smi found."
+  },
+  "mpi": {
+    "status": "ok",
+    "implementation": "openmpi",
+    "version": "4.1.6",
+    "abi_family": "openmpi",
+    "mpirun_path": "/usr/bin/mpirun",
+    "fabric_providers": [],
+    "ib_devices": [
+      "mlx5_0"
+    ],
+    "has_ucx": true,
+    "network_interfaces": [
+      "eno8303",
+      "enp65s0f0",
+      "eno12429",
+      "eno12419",
+      "eno12409",
+      "eno12399",
+      "enp65s0f1",
+      "eno8403"
+    ],
+    "ompi_pml_setting": "^ucx",
+    "ompi_pml_source": "/etc/openmpi/openmpi-mca-params.conf"
+  }
+}

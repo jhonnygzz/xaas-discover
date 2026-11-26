@@ -1,0 +1,8 @@
+$ bash -c mpirun --version; mpichversion; ompi_info --version
+mpirun (Open MPI) 4.1.6
+
+Report bugs to http://www.open-mpi.org/community/help/
+bash: line 1: mpichversion: command not found
+Open MPI v4.1.6
+
+http://www.open-mpi.org/community/help/
