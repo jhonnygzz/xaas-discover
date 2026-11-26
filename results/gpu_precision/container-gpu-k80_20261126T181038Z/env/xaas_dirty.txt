@@ -1,0 +1,3 @@
+$ git -C /home/cc/xaas-discover status --short
+ M experiments/gpu_precision/run_gpu_precision.sh
+?? results/gpu_precision/container-gpu-k80_20261126T181038Z/

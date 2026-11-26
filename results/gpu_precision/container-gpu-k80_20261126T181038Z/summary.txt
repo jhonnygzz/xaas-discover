@@ -1,0 +1,23 @@
+
+== Tesla_K80  boxes1d=10  kernel time (ms), median over rounds x reps 2..
+   kernel R = t64/t32 = 3.17
+   fp64    n= 40     25.6029 [25.5548, 25.6335]  k=  3.17  vs fp64   1.00x
+   fp32    n= 40      8.0790 [8.0689, 8.1034]  k=  1.00  vs fp64   3.17x
+   ds      n= 40     29.9092 [29.8628, 29.9669]  k=  3.70  vs fp64   0.86x
+   dsfull  n= 40     79.7536 [76.3808, 83.0911]  k=  9.87  vs fp64   0.32x
+
+== Tesla_K80  boxes1d=20  kernel time (ms), median over rounds x reps 2..
+   kernel R = t64/t32 = 2.56
+   fp64    n= 40    177.0746 [174.1284, 182.4992]  k=  2.56  vs fp64   1.00x
+   fp32    n= 40     69.1840 [67.8304, 70.1811]  k=  1.00  vs fp64   2.56x
+   ds      n= 40    198.0901 [192.5529, 205.5336]  k=  2.86  vs fp64   0.89x
+   dsfull  n= 40    522.4223 [519.4982, 530.2914]  k=  7.55  vs fp64   0.34x
+
+== cuBLAS GEMM: fp32 2.604 TFLOPS, fp64 1.162 TFLOPS, measured ratio 1:2.2
+
+== accuracy against fp64 on identical inputs (boxes1d=10)
+   variant  normwise     mean rel     median rel   max rel*     max abs
+   fp32      7.970e-07    5.583e-07    4.604e-07    4.464e-05    6.831e-03
+   ds        2.827e-08    2.541e-08    2.242e-08    1.635e-05    1.505e-04
+   dsfull    3.135e-14    2.316e-14    1.917e-14    9.171e-13    2.829e-10
+   *max rel over values with |ref| > 1e-6 * max|ref|; near-zero forces excluded

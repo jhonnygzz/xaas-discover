@@ -21,7 +21,7 @@ HOST="$(hostname -s)"; STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 OUT="${OUT:-$REPO/results/gpu_precision/${HOST}_${STAMP}}"
 mkdir -p "$OUT/outputs"
 "$REPO/tools/collect_env.sh" "$OUT" >/dev/null
-GPU="$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1 | tr ' ,' '__')"
+GPU="$(nvidia-smi --query-gpu=name --format=csv,noheader | sed -n '1p' | tr ' ,' '__')"
 LOG="$OUT/build_commands.log"; : > "$LOG"
 L="$REPO/benchmarks/rodinia_lavamd"
 

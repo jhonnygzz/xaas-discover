@@ -1,0 +1,126 @@
+make: Entering directory '/home/cc/xaas-discover/benchmarks/rodinia_lavamd'
+rm -rf build
+make: Leaving directory '/home/cc/xaas-discover/benchmarks/rodinia_lavamd'
+make: Entering directory '/home/cc/xaas-discover/benchmarks/rodinia_lavamd'
+mkdir -p build
+cc -O3 -c util/num/num.c -o build/num.o
+cc -O3 -c util/timer/timer.c -o build/timer.o
+util/timer/timer.c: In function ‘get_time’:
+util/timer/timer.c:26:9: warning: implicit declaration of function ‘gettimeofday’ [-Wimplicit-function-declaration]
+   26 |         gettimeofday(&tv, NULL);
+      |         ^~~~~~~~~~~~
+nvcc -O3 -arch=sm_37 -c util/device/device.cu -o build/device.o
+nvcc warning : The 'compute_35', 'compute_37', 'sm_35', and 'sm_37' architectures are deprecated, and may be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+cc -O3 -DFP64 -DVARIANT_NAME='"fp64"' -c main.c -o build/main_fp64.o
+nvcc -O3 -arch=sm_37 -DFP64 -DVARIANT_NAME='"fp64"' -Ibuild -c kernel/kernel_gpu_cuda_wrapper.cu -o build/wrapper_fp64.o
+nvcc warning : The 'compute_35', 'compute_37', 'sm_35', and 'sm_37' architectures are deprecated, and may be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+kernel/kernel_gpu_cuda_wrapper.cu: In function ‘void kernel_gpu_cuda_wrapper(par_str, dim_str, box_str*, FOUR_VECTOR*, double*, FOUR_VECTOR*, FOUR_VECTOR*, int)’:
+kernel/kernel_gpu_cuda_wrapper.cu:253:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  253 |         printf("%15.12f s, %15.12f % : GPU: SET DEVICE / DRIVER INIT\n",        (float) (time1-time0) / 1000000, (float) (time1-time0) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:254:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  254 |         printf("%15.12f s, %15.12f % : GPU MEM: ALO\n",                                         (float) (time2-time1) / 1000000, (float) (time2-time1) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:255:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  255 |         printf("%15.12f s, %15.12f % : GPU MEM: COPY IN\n",                                     (float) (time3-time2) / 1000000, (float) (time3-time2) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:257:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  257 |         printf("%15.12f s, %15.12f % : GPU: KERNEL\n",                                          (float) (time4-time3) / 1000000, (float) (time4-time3) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:259:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  259 |         printf("%15.12f s, %15.12f % : GPU MEM: COPY OUT\n",                            (float) (time5-time4) / 1000000, (float) (time5-time4) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:260:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  260 |         printf("%15.12f s, %15.12f % : GPU MEM: FRE\n",                                         (float) (time6-time5) / 1000000, (float) (time6-time5) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc build/main_fp64.o build/wrapper_fp64.o build/num.o build/timer.o build/device.o -L/usr/local/cuda-11.8/bin/../lib64 -lm -lcudart -lgomp -o build/lavaMD_fp64
+cc -O3 -DFP32 -DVARIANT_NAME='"fp32"' -c main.c -o build/main_fp32.o
+nvcc -O3 -arch=sm_37 -DFP32 -DVARIANT_NAME='"fp32"' -Ibuild -c kernel/kernel_gpu_cuda_wrapper.cu -o build/wrapper_fp32.o
+nvcc warning : The 'compute_35', 'compute_37', 'sm_35', and 'sm_37' architectures are deprecated, and may be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+kernel/kernel_gpu_cuda_wrapper.cu: In function ‘void kernel_gpu_cuda_wrapper(par_str, dim_str, box_str*, FOUR_VECTOR*, float*, FOUR_VECTOR*, FOUR_VECTOR*, int)’:
+kernel/kernel_gpu_cuda_wrapper.cu:253:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  253 |         printf("%15.12f s, %15.12f % : GPU: SET DEVICE / DRIVER INIT\n",        (float) (time1-time0) / 1000000, (float) (time1-time0) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:254:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  254 |         printf("%15.12f s, %15.12f % : GPU MEM: ALO\n",                                         (float) (time2-time1) / 1000000, (float) (time2-time1) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:255:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  255 |         printf("%15.12f s, %15.12f % : GPU MEM: COPY IN\n",                                     (float) (time3-time2) / 1000000, (float) (time3-time2) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:257:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  257 |         printf("%15.12f s, %15.12f % : GPU: KERNEL\n",                                          (float) (time4-time3) / 1000000, (float) (time4-time3) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:259:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  259 |         printf("%15.12f s, %15.12f % : GPU MEM: COPY OUT\n",                            (float) (time5-time4) / 1000000, (float) (time5-time4) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:260:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  260 |         printf("%15.12f s, %15.12f % : GPU MEM: FRE\n",                                         (float) (time6-time5) / 1000000, (float) (time6-time5) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc build/main_fp32.o build/wrapper_fp32.o build/num.o build/timer.o build/device.o -L/usr/local/cuda-11.8/bin/../lib64 -lm -lcudart -lgomp -o build/lavaMD_fp32
+cc -O3 -DDS_ARITHMETIC -DVARIANT_NAME='"ds"' -c main.c -o build/main_ds.o
+nvcc -O3 -arch=sm_37 -DDS_ARITHMETIC -DVARIANT_NAME='"ds"' -Ibuild -c kernel/kernel_gpu_cuda_wrapper.cu -o build/wrapper_ds.o
+nvcc warning : The 'compute_35', 'compute_37', 'sm_35', and 'sm_37' architectures are deprecated, and may be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+kernel/kernel_gpu_cuda_wrapper.cu: In function ‘void kernel_gpu_cuda_wrapper(par_str, dim_str, box_str*, FOUR_VECTOR*, float*, FOUR_VECTOR*, FOUR_VECTOR*, int)’:
+kernel/kernel_gpu_cuda_wrapper.cu:253:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  253 |         printf("%15.12f s, %15.12f % : GPU: SET DEVICE / DRIVER INIT\n",        (float) (time1-time0) / 1000000, (float) (time1-time0) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:254:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  254 |         printf("%15.12f s, %15.12f % : GPU MEM: ALO\n",                                         (float) (time2-time1) / 1000000, (float) (time2-time1) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:255:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  255 |         printf("%15.12f s, %15.12f % : GPU MEM: COPY IN\n",                                     (float) (time3-time2) / 1000000, (float) (time3-time2) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:257:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  257 |         printf("%15.12f s, %15.12f % : GPU: KERNEL\n",                                          (float) (time4-time3) / 1000000, (float) (time4-time3) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:259:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  259 |         printf("%15.12f s, %15.12f % : GPU MEM: COPY OUT\n",                            (float) (time5-time4) / 1000000, (float) (time5-time4) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:260:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  260 |         printf("%15.12f s, %15.12f % : GPU MEM: FRE\n",                                         (float) (time6-time5) / 1000000, (float) (time6-time5) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc build/main_ds.o build/wrapper_ds.o build/num.o build/timer.o build/device.o -L/usr/local/cuda-11.8/bin/../lib64 -lm -lcudart -lgomp -o build/lavaMD_ds
+../../tools/make_libmds_cuda.sh /home/cc/double-single-libm-main/double-single-libm-main build/libmds_cuda.cuh
+wrote build/libmds_cuda.cuh
+cc -O3 -DDS_FULL -DVARIANT_NAME='"dsfull"' -c main.c -o build/main_dsfull.o
+nvcc -O3 -arch=sm_37 -DDS_FULL -DVARIANT_NAME='"dsfull"' -Ibuild -c kernel/kernel_gpu_cuda_wrapper.cu -o build/wrapper_dsfull.o
+nvcc warning : The 'compute_35', 'compute_37', 'sm_35', and 'sm_37' architectures are deprecated, and may be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+kernel/./kernel_gpu_cuda.cu(104): warning #177-D: variable "r2" was declared but never referenced
+
+kernel/./kernel_gpu_cuda.cu(105): warning #177-D: variable "u2" was declared but never referenced
+
+kernel/./kernel_gpu_cuda.cu(106): warning #177-D: variable "vij" was declared but never referenced
+
+kernel/./kernel_gpu_cuda.cu(107): warning #177-D: variable "fs" was declared but never referenced
+
+kernel/./kernel_gpu_cuda.cu(108): warning #177-D: variable "fxij" was declared but never referenced
+
+kernel/./kernel_gpu_cuda.cu(109): warning #177-D: variable "fyij" was declared but never referenced
+
+kernel/./kernel_gpu_cuda.cu(110): warning #177-D: variable "fzij" was declared but never referenced
+
+kernel/./kernel_gpu_cuda.cu(111): warning #177-D: variable "d" was declared but never referenced
+
+kernel/kernel_gpu_cuda_wrapper.cu: In function ‘void kernel_gpu_cuda_wrapper(par_str, dim_str, box_str*, FOUR_VECTOR*, float*, FOUR_VECTOR*, FOUR_VECTOR*, int)’:
+kernel/kernel_gpu_cuda_wrapper.cu:253:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  253 |         printf("%15.12f s, %15.12f % : GPU: SET DEVICE / DRIVER INIT\n",        (float) (time1-time0) / 1000000, (float) (time1-time0) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:254:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  254 |         printf("%15.12f s, %15.12f % : GPU MEM: ALO\n",                                         (float) (time2-time1) / 1000000, (float) (time2-time1) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:255:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  255 |         printf("%15.12f s, %15.12f % : GPU MEM: COPY IN\n",                                     (float) (time3-time2) / 1000000, (float) (time3-time2) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:257:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  257 |         printf("%15.12f s, %15.12f % : GPU: KERNEL\n",                                          (float) (time4-time3) / 1000000, (float) (time4-time3) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:259:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  259 |         printf("%15.12f s, %15.12f % : GPU MEM: COPY OUT\n",                            (float) (time5-time4) / 1000000, (float) (time5-time4) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+kernel/kernel_gpu_cuda_wrapper.cu:260:15: warning: unknown conversion type character ‘:’ in format [-Wformat=]
+  260 |         printf("%15.12f s, %15.12f % : GPU MEM: FRE\n",                                         (float) (time6-time5) / 1000000, (float) (time6-time5) / (float) (time6-time0) * 100);
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc build/main_dsfull.o build/wrapper_dsfull.o build/num.o build/timer.o build/device.o -L/usr/local/cuda-11.8/bin/../lib64 -lm -lcudart -lgomp -o build/lavaMD_dsfull
+make: Leaving directory '/home/cc/xaas-discover/benchmarks/rodinia_lavamd'
+nvcc warning : The 'compute_35', 'compute_37', 'sm_35', and 'sm_37' architectures are deprecated, and may be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : The 'compute_35', 'compute_37', 'sm_35', and 'sm_37' architectures are deprecated, and may be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).

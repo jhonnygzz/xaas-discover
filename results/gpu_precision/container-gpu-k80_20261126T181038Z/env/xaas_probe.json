@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.1",
+  "hostname": "container-gpu-k80",
+  "os": "Linux 5.15.0-185-generic",
+  "python": "3.10.12",
+  "cpu": {
+    "status": "ok",
+    "vendor": "GenuineIntel",
+    "model_name": "Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz",
+    "architecture": "x86_64",
+    "llvm_cpu": "haswell",
+    "llvm_features": "+avx,+avx2,+bmi,+bmi2,+cmov,+cx8,+cx16,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+popcnt,+rdrnd,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsaveopt",
+    "detection_source": "flag_table",
+    "table_cpu_crosscheck": "haswell",
+    "paths_agree": true,
+    "fallback_reason": "ModuleNotFoundError: No module named 'llvmlite'"
+  },
+  "gpu": {
+    "status": "error",
+    "vendor": "NVIDIA",
+    "error": "nvidia-smi failed: "
+  },
+  "mpi": {
+    "status": "no_mpi",
+    "note": "No MPI launcher or compiler found (mpirun/mpiexec/mpicc).",
+    "fabric_providers": [],
+    "ib_devices": [],
+    "has_ucx": false,
+    "network_interfaces": [
+      "eno3",
+      "eno1",
+      "eno4",
+      "eno2"
+    ]
+  }
+}

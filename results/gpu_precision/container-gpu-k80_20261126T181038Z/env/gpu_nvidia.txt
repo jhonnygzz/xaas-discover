@@ -1,0 +1,4 @@
+$ nvidia-smi --query-gpu=index,name,compute_cap,driver_version,memory.total,power.limit,clocks.max.sm --format=csv
+Field "compute_cap" is not a valid field to query.
+
+[exit 2]
