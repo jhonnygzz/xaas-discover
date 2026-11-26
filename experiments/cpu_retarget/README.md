@@ -58,3 +58,19 @@ git pull --rebase origin main && git push origin main
 
 Do not edit `runs.csv`, re-run only by starting a new timestamped run,
 and do not delete earlier result directories.
+
+## E1b: miniBUDE (compute-bound second application)
+
+Same five builds, on miniBUDE (UoB-HPC), a compute-bound molecular-docking
+kernel.  LULESH stays the main application; miniBUDE shows how large the
+gain is when the code can use wider vectors.  Metric: GFLOP/s (higher is
+better); every run is validated against miniBUDE's reference energies.
+
+```bash
+. ~/venv/bin/activate && cd ~/xaas-discover && git pull origin main
+ROUNDS=25 WARMUP=3 CONFIGS="1:8192 12:65536" ./experiments/cpu_retarget/run_minibude.sh
+```
+
+About 10-15 minutes.  On the EPYC 7763 node use `CONFIGS="1:8192 64:65536"`.
+Results: `results/cpu_retarget/<host>_minibude_<timestamp>/`; check
+`summary.txt` ends with `invalid runs: 0`.  Push exactly as above.

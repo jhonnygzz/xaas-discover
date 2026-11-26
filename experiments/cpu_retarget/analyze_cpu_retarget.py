@@ -76,7 +76,7 @@ for r in rows:
 
 out_rows = []
 for (host, t, s), d in sorted(groups.items()):
-    print(f"\n== {host}  threads={t}  size={s}  (FOM, zones/s, higher is better)")
+    print(f"\n== {host}  threads={t}  size={s}  (figure of merit, higher is better)")
     print(f"{'var':4} {'n':>3} {'median':>9} {'IQR':>17} {'mean':>9} {'sd':>7} "
           f"{'x/A':>6} {'95% CI':>15} {'p(MWU)':>8} {'cliff':>6} {'gap':>6}")
     a = d.get("A", [])
