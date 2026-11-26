@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.1",
+  "hostname": "container-cpu-haswell",
+  "os": "Linux 6.8.0-124-generic",
+  "python": "3.12.3",
+  "cpu": {
+    "status": "ok",
+    "vendor": "GenuineIntel",
+    "model_name": "Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz",
+    "architecture": "x86_64",
+    "llvm_cpu": "haswell",
+    "llvm_features": "+64bit,+aes,+avx,+avx2,+bmi,+bmi2,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+popcnt,+rdrnd,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+xsave,+xsaveopt",
+    "detection_source": "llvm",
+    "table_cpu_crosscheck": "haswell",
+    "paths_agree": true
+  },
+  "gpu": {
+    "status": "no_gpu",
+    "note": "Neither nvidia-smi nor rocm-smi found."
+  },
+  "mpi": {
+    "status": "no_mpi",
+    "note": "No MPI launcher or compiler found (mpirun/mpiexec/mpicc).",
+    "fabric_providers": [],
+    "ib_devices": [
+      "mlx4_0"
+    ],
+    "has_ucx": false,
+    "network_interfaces": [
+      "eno3",
+      "eno1",
+      "eno4",
+      "eno2"
+    ]
+  }
+}
