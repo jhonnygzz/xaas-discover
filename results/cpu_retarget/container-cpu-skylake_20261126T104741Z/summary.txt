@@ -1,0 +1,28 @@
+
+== container-cpu-skylake  threads=1  size=30  (FOM, zones/s, higher is better)
+var    n    median               IQR      mean      sd    x/A          95% CI   p(MWU)  cliff    gap
+A     25     993.0 [  991.1,  995.9]     994.4     5.7
+A2    25     993.2 [  991.7,  997.4]     995.3     7.8  1.000 [ 0.997, 1.003]   0.6908   0.07   0.00
+B1    25    1122.7 [ 1120.0, 1124.2]    1122.9     4.3  1.131 [ 1.127, 1.133]   0.0000   1.00   1.62
+B2    25    1076.7 [ 1074.5, 1086.2]    1079.3    10.7  1.084 [ 1.081, 1.091]   0.0000   1.00   1.04
+C     25    1073.1 [ 1071.7, 1077.6]    1075.3     6.5  1.081 [ 1.078, 1.083]   0.0000   1.00   1.00
+
+== container-cpu-skylake  threads=12  size=60  (FOM, zones/s, higher is better)
+var    n    median               IQR      mean      sd    x/A          95% CI   p(MWU)  cliff    gap
+A     25    5350.0 [ 5324.0, 5366.6]    5328.8    85.7
+A2    25    5331.6 [ 5317.8, 5344.4]    5331.0    28.6  0.997 [ 0.994, 1.000]   0.1138  -0.26   0.61
+B1    25    5649.3 [ 5645.6, 5659.2]    5646.2    21.9  1.056 [ 1.053, 1.060]   0.0000   1.00  -9.93
+B2    25    5326.8 [ 5312.4, 5337.2]    5318.4    32.1  0.996 [ 0.993, 0.999]   0.0027  -0.49   0.77
+C     25    5319.9 [ 5312.2, 5333.4]    5322.5    14.8  0.994 [ 0.992, 0.998]   0.0013  -0.53   1.00
+
+== container-cpu-skylake  threads=24  size=20  (FOM, zones/s, higher is better)
+var    n    median               IQR      mean      sd    x/A          95% CI   p(MWU)  cliff    gap
+A     25    1737.7 [ 1713.7, 1747.7]    1731.4    23.4
+A2    25    1731.5 [ 1701.9, 1756.9]    1727.1    39.3  0.996 [ 0.987, 1.011]   0.9150  -0.02   0.06
+B1    25    1743.2 [ 1728.3, 1769.9]    1748.8    33.3  1.003 [ 0.994, 1.022]   0.0877   0.28  -0.06
+B2    25    1638.2 [ 1618.5, 1656.2]    1639.0    26.9  0.943 [ 0.935, 0.955]   0.0000  -0.99   1.04
+C     25    1642.0 [ 1618.7, 1657.7]    1635.9    27.1  0.945 [ 0.931, 0.957]   0.0000  -1.00   1.00
+
+wrote /home/cc/xaas-discover/results/cpu_retarget/container-cpu-skylake_20261126T104741Z/SUMMARY_TABLE.csv
+
+Read 'gap' as the share of the generic-to-native gap that a variant recovers (1.0 = all of it).  It is undefined when C equals A.

@@ -1,0 +1,5 @@
+$ bash -c ibstat; ibv_devinfo; fi_info --list
+bash: line 1: ibstat: command not found
+bash: line 1: ibv_devinfo: command not found
+bash: line 1: fi_info: command not found
+[exit 127]

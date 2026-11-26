@@ -1,0 +1,1 @@
+target-cpu=skylake-avx512 source=llvm table_crosscheck=skylake-avx512
