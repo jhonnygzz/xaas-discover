@@ -27,5 +27,5 @@ wiped); do not edit `runs.csv`; warm-up runs stay in the file, flagged
 | ID | Thesis section | Script | Hardware |
 |---|---|---|---|
 | E1 | 4.1 CPU retargeting | `cpu_retarget/run_cpu_retarget.sh` | Skylake (Xeon Gold 6126), Haswell IB node, plus one AMD Zen node |
-| E2 | 4.2 GPU precision break-even | see thesis plan, `gpu_precision/` | RTX 6000, V100, K80, M40, MI100, A100 |
-| E3 | 5.6 MPI transport selection | see thesis plan, `mpi_transport/` | two InfiniBand nodes |
+| E2 | 4.2 GPU precision break-even | `gpu_precision/run_gpu_precision.sh` | K80, M40, A100 (Perlmutter) |
+| E3 | 5.3-5.6 MPI mismatch, Apptainer, transport | `mpi_transport/run_mpi_single_node.sh` | one InfiniBand node (two for OSU repeats) |
