@@ -24,12 +24,104 @@ from .profiles import get_profile, get_recommendation
 # NVIDIA path
 # ---------------------------------------------------------------------------
 
+# Compute capability by product name, used only when neither nvidia-smi
+# (drivers before R510 have no compute_cap field) nor the CUDA driver API
+# can report it.  Longest names first, so "A100" is not matched by "A10".
+_CC_BY_NAME: list[tuple[str, str]] = [
+    ("RTX 6000 Ada", "8.9"), ("L40", "8.9"), ("L4", "8.9"),
+    ("H100", "9.0"), ("H200", "9.0"),
+    ("A100", "8.0"), ("A30", "8.0"),
+    ("RTX A6000", "8.6"), ("A40", "8.6"), ("A10", "8.6"),
+    ("V100", "7.0"), ("Quadro RTX", "7.5"), ("T4", "7.5"),
+    ("P100", "6.0"), ("P40", "6.1"), ("P4", "6.1"),
+    ("M40", "5.2"), ("M60", "5.2"), ("K80", "3.7"),
+]
+
+
+def _cc_from_name(name: str) -> str | None:
+    for key, cap in _CC_BY_NAME:
+        if key.lower() in name.lower():
+            return cap
+    return None
+
+
+def _bus_key(bus_id: str) -> str:
+    """Normalize a PCI bus id: '00000000:04:00.0' and '0000:04:00.0' -> '04:00.0'."""
+    return bus_id.strip().lower()[-7:]
+
+
+def _cc_from_cuda_driver() -> dict[str, str]:
+    """
+    Ask the CUDA driver (libcuda) for each device's compute capability,
+    keyed by PCI bus id.  Standard library only (ctypes); returns {} on any
+    failure, e.g. no libcuda on a login node.
+    """
+    import ctypes
+    try:
+        lib = ctypes.CDLL("libcuda.so.1")
+        if lib.cuInit(0) != 0:
+            return {}
+        n = ctypes.c_int()
+        if lib.cuDeviceGetCount(ctypes.byref(n)) != 0:
+            return {}
+        out: dict[str, str] = {}
+        for i in range(n.value):
+            dev = ctypes.c_int()
+            major, minor = ctypes.c_int(), ctypes.c_int()
+            buf = ctypes.create_string_buffer(32)
+            if (lib.cuDeviceGet(ctypes.byref(dev), i) != 0
+                    or lib.cuDeviceGetAttribute(ctypes.byref(major), 75, dev) != 0
+                    or lib.cuDeviceGetAttribute(ctypes.byref(minor), 76, dev) != 0
+                    or lib.cuDeviceGetPCIBusId(buf, 32, dev) != 0):
+                continue
+            out[_bus_key(buf.value.decode())] = f"{major.value}.{minor.value}"
+        return out
+    except (OSError, AttributeError):
+        return {}
+
+
+def _nvidia_entry(idx: str, name: str, cap: str | None, mem: str,
+                  driver: str, cap_source: str) -> dict[str, Any]:
+    entry: dict[str, Any] = {
+        "index":             int(idx),
+        "name":              name,
+        "vendor":            "NVIDIA",
+        "compute_cap":       cap,
+        "compute_cap_source": cap_source,
+        "memory":            mem,
+        "driver_version":    driver,
+    }
+    profile = get_profile(cap) if cap else None
+    if profile:
+        ratio = profile["fp64_fp32_ratio"]
+        penalty = int(round(1.0 / ratio)) if ratio > 0 else 0
+        entry.update({
+            "architecture":        profile["architecture"],
+            "fp64_fp32_ratio":     f"1:{penalty}",
+            "fp64_fp32_ratio_f":   ratio,
+            "has_tensor_cores":    profile["has_tensor_cores"],
+            "tensor_core_formats": profile["tensor_core_formats"],
+            "fp_recommendation":   get_recommendation("NVIDIA", cap),
+        })
+    else:
+        entry["fp_recommendation"] = (
+            f"UNKNOWN: compute cap '{cap}' not in profile table. "
+            "Consult the hardware datasheet."
+        )
+    return entry
+
+
 def _probe_nvidia() -> list[dict[str, Any]]:
     """
     Query nvidia-smi and return one capability dict per GPU.
 
+    Drivers older than R510 (for example 470, the last for the K80) reject
+    the compute_cap field.  Then the query is repeated without it and the
+    compute capability comes from the CUDA driver API, or failing that
+    from the product name; compute_cap_source records which.
+
     Raises FileNotFoundError if nvidia-smi is absent.
-    Raises subprocess.CalledProcessError on nvidia-smi failure.
+    Raises subprocess.CalledProcessError if nvidia-smi fails both ways.
     """
     proc = subprocess.run(
         [
@@ -37,45 +129,38 @@ def _probe_nvidia() -> list[dict[str, Any]]:
             "--query-gpu=index,name,compute_cap,memory.total,driver_version",
             "--format=csv,noheader",
         ],
+        capture_output=True, text=True,
+    )
+    gpus: list[dict[str, Any]] = []
+    if proc.returncode == 0:
+        for line in proc.stdout.strip().splitlines():
+            parts = [p.strip() for p in line.split(",")]
+            if len(parts) < 5:
+                continue
+            gpus.append(_nvidia_entry(parts[0], parts[1], parts[2], parts[3],
+                                      parts[4], "nvidia-smi"))
+        return gpus
+
+    # Older driver: no compute_cap field.
+    proc = subprocess.run(
+        [
+            "nvidia-smi",
+            "--query-gpu=index,name,pci.bus_id,memory.total,driver_version",
+            "--format=csv,noheader",
+        ],
         capture_output=True, text=True, check=True,
     )
-
-    gpus: list[dict[str, Any]] = []
+    by_bus = _cc_from_cuda_driver()
     for line in proc.stdout.strip().splitlines():
         parts = [p.strip() for p in line.split(",")]
         if len(parts) < 5:
             continue
-        idx, name, cap, mem, driver = parts[0], parts[1], parts[2], parts[3], parts[4]
-
-        entry: dict[str, Any] = {
-            "index":          int(idx),
-            "name":           name,
-            "vendor":         "NVIDIA",
-            "compute_cap":    cap,
-            "memory":         mem,
-            "driver_version": driver,
-        }
-
-        profile = get_profile(cap)
-        if profile:
-            ratio = profile["fp64_fp32_ratio"]
-            penalty = int(round(1.0 / ratio)) if ratio > 0 else 0
-            entry.update({
-                "architecture":        profile["architecture"],
-                "fp64_fp32_ratio":     f"1:{penalty}",
-                "fp64_fp32_ratio_f":   ratio,
-                "has_tensor_cores":    profile["has_tensor_cores"],
-                "tensor_core_formats": profile["tensor_core_formats"],
-                "fp_recommendation":   get_recommendation("NVIDIA", cap),
-            })
-        else:
-            entry["fp_recommendation"] = (
-                f"UNKNOWN: compute cap '{cap}' not in profile table. "
-                "Consult the hardware datasheet."
-            )
-
-        gpus.append(entry)
-
+        idx, name, bus, mem, driver = parts[:5]
+        cap = by_bus.get(_bus_key(bus))
+        source = "cuda_driver"
+        if cap is None:
+            cap, source = _cc_from_name(name), "name_table"
+        gpus.append(_nvidia_entry(idx, name, cap, mem, driver, source))
     return gpus
 
 
@@ -168,7 +253,7 @@ def probe_gpu() -> dict[str, Any]:
         return {
             "status": "error",
             "vendor": "NVIDIA",
-            "error":  f"nvidia-smi failed: {exc.stderr.strip()}",
+            "error":  f"nvidia-smi failed: {(exc.stderr or exc.stdout or '').strip()}",
         }
 
     # --- AMD ---
