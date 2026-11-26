@@ -1,0 +1,11 @@
+$ ./lavamd_cpu_accuracy 4
+fp64 (same float inputs)   normwise 1.17e-15   mean rel 8.22e-16   max rel 5.74e-15
+fp32                       normwise 6.88e-07   mean rel 4.57e-07   max rel 2.96e-06
+DS partial (thesis kernel) normwise 1.04e-08   mean rel 1.03e-08   max rel 3.74e-07
+DS full (libmds expds)     normwise 2.80e-14   mean rel 1.94e-14   max rel 2.03e-13
+-- against a reference on double-generated inputs (original method):
+fp32                       normwise 6.90e-07   mean rel 5.13e-07   max rel 1.70e-05
+DS partial (thesis kernel) normwise 3.55e-08   mean rel 1.10e-07   max rel 1.74e-05
+DS full (libmds expds)     normwise 3.35e-08   mean rel 1.10e-07   max rel 1.72e-05
+CPU time ratios to fp32: fp64 1.46  DS partial 2.87  DS full 16.75  (boxes1d=4)
+input rounding of (k/10) to binary32: up to 3.97e-08 relative per input

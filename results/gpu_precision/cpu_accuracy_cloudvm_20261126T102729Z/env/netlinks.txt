@@ -1,0 +1,4 @@
+$ bash -c for i in $(ls /sys/class/net | grep -v lo); do echo $i $(cat /sys/class/net/$i/speed 2>/dev/null) Mb/s; done
+eth0 -1 Mb/s
+ifb0 Mb/s
+ifb1 Mb/s

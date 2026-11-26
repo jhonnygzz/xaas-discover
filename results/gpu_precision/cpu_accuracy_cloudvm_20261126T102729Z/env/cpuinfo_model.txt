@@ -1,0 +1,2 @@
+$ bash -c grep -m1 'model name' /proc/cpuinfo
+model name	: Intel(R) Xeon(R) Processor @ 2.10GHz
