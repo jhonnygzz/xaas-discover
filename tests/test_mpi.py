@@ -157,6 +157,43 @@ r = check_abi_compatibility("openmpi", _openmpi_host)  # no ib_devices at all
 check("fabric_note absent when no IB devices", r["fabric_note"] is None, f"got {r}")
 
 # ---------------------------------------------------------------------------
+# Test 3b — Open MPI PML excluded by a params file (Debian/Ubuntu default)
+# ---------------------------------------------------------------------------
+# On the two-node ConnectX-6 runs, UCX was installed yet Open MPI chose
+# ob1/TCP.  Debian and Ubuntu ship "pml = ^ucx" in
+# /etc/openmpi/openmpi-mca-params.conf; the check should say so.
+
+section("3b. fabric_note — UCX installed but excluded by an MCA setting")
+
+import tempfile as _tf
+from xaas_discover.mpi.detect import _parse_mca_file, pml_excludes_ucx  # noqa: E402
+
+with _tf.TemporaryDirectory() as _d:
+    _conf = Path(_d) / "openmpi-mca-params.conf"
+    _conf.write_text("# Debian default\nbtl = ^uct,openib\npml = ^ucx\nosc = ^ucx\n")
+    check("params file parsed: pml = ^ucx", _parse_mca_file(_conf, "pml") == "^ucx")
+
+check("'^ucx' excludes ucx", pml_excludes_ucx("^ucx"))
+check("'ob1' excludes ucx", pml_excludes_ucx("ob1"))
+check("'ucx' does not exclude ucx", not pml_excludes_ucx("ucx"))
+check("unset does not exclude ucx", not pml_excludes_ucx(None))
+
+_excluded = MpiInfo(implementation="openmpi", version="4.1.6", abi_family="openmpi",
+                    ib_devices=["mlx5_0"], has_ucx=True,
+                    ompi_pml_setting="^ucx",
+                    ompi_pml_source="/etc/openmpi/openmpi-mca-params.conf")
+r = check_abi_compatibility("openmpi", _excluded)
+check("compatible ABI still compatible", r["compatible"] is True)
+check("fabric note set when ucx PML excluded", r["fabric_note"] is not None)
+check("fabric note gives the fix (--mca pml ucx)",
+      r["fabric_note"] is not None and "--mca pml ucx" in r["fabric_note"])
+
+_ok = MpiInfo(implementation="openmpi", version="4.1.6", abi_family="openmpi",
+              ib_devices=["mlx5_0"], has_ucx=True)
+r = check_abi_compatibility("openmpi", _ok)
+check("no fabric note when nothing excludes ucx", r["fabric_note"] is None)
+
+# ---------------------------------------------------------------------------
 # Test 4 — End-to-end regression: real ABI-substitution crash + preflight block
 # ---------------------------------------------------------------------------
 

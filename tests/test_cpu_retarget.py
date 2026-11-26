@@ -91,11 +91,11 @@ _cases = [
     ("GenuineIntel", frozenset({"avx2", "fma", "bmi", "bmi2"}), "haswell"),
     ("GenuineIntel", frozenset({"avx2", "fma", "bmi", "bmi2", "adx"}), "broadwell"),
     ("GenuineIntel", frozenset({"avx512f", "avx512vl", "avx512bw", "avx512dq"}), "skylake-avx512"),
-    ("GenuineIntel", frozenset({"avx", "rdrnd"}), "ivybridge"),
-    ("AuthenticAMD", frozenset({"avx2", "vaes", "vpclmulqdq", "bmi", "bmi2"}), "znver3"),
-    ("AuthenticAMD", frozenset({"avx2", "rdpru", "bmi", "bmi2"}), "znver2"),
+    ("GenuineIntel", frozenset({"avx", "rdrnd", "f16c"}), "ivybridge"),
+    ("AuthenticAMD", frozenset({"avx2", "vaes", "vpclmulqdq", "bmi", "bmi2", "clzero"}), "znver3"),
+    ("AuthenticAMD", frozenset({"avx2", "rdpru", "bmi", "bmi2", "clzero"}), "znver2"),
     ("AuthenticAMD", frozenset({"avx2", "clzero"}), "znver1"),
-    ("AuthenticAMD", frozenset({"avx512f", "avx2", "bmi", "bmi2"}), "znver4"),
+    ("AuthenticAMD", frozenset({"avx512f", "avx2", "bmi", "bmi2", "clzero"}), "znver4"),
 ]
 
 for vendor, flags, expected in _cases:
@@ -106,6 +106,30 @@ for vendor, flags, expected in _cases:
         result == expected,
         f"got {result!r}",
     )
+
+# ---------------------------------------------------------------------------
+# Test 2b — Real /proc/cpuinfo spellings
+# ---------------------------------------------------------------------------
+# Linux prints bmi1, rdrand and avx512_vnni where LLVM says bmi, rdrnd and
+# avx512vnni.  Test 2 used LLVM spellings, so it passed while every real
+# Zen 2/3/4 host fell to znver1 and every real Haswell to sandybridge.
+# These cases use the kernel's spellings.  Replace or extend them with
+# flag lines captured from the thesis nodes (tests/fixtures/cpuinfo/).
+
+section("2b. Lookup table — real /proc/cpuinfo flag spellings")
+
+from pathlib import Path as _P
+_FIX = _P(__file__).parent / "fixtures" / "cpuinfo"
+_real_cases = []
+for _f in sorted(_FIX.glob("*.flags")):
+    # file name: <vendor>__<expected_llvm_cpu>__<label>.flags
+    _vendor, _expected, _label = _f.stem.split("__", 2)
+    _real_cases.append((_vendor, frozenset(_f.read_text().split()), _expected, _label))
+
+check("fixture files found", len(_real_cases) > 0, f"looked in {_FIX}")
+for vendor, flags, expected, label in _real_cases:
+    result = _lookup_cpu_name(vendor, flags)
+    check(f"  {label} -> {expected}", result == expected, f"got {result!r}")
 
 # ---------------------------------------------------------------------------
 # Test 3 — detect_cpu_from_flags cross-targeting

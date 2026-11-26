@@ -11,14 +11,22 @@ XaaS IR containers solve portability but leave two performance gaps frozen at bu
 
 `xaas-discover` runs at deploy time, probes the hardware, and fills both gaps.
 
-## Empirical results (Chameleon RTX 6000 node, June 2026)
+## Empirical results (Chameleon Cloud, 2026)
 
-| Experiment | Result |
-|---|---|
-| LULESH default IR (x86-64 SSE2) | ~369 z/s |
-| LULESH retargeted to skylake-avx512 | ~376 z/s (+2% on Zen 3; +82% on Skylake-SP) |
-| cuBLAS GEMM fp32 (Quadro RTX 6000) | **16.41 TFLOPS** |
-| cuBLAS GEMM fp64 (Quadro RTX 6000) | **0.55 TFLOPS** (1:30 ratio, theory 1:32) |
+These match the thesis.  Earlier single-run figures in this file (+82% on
+Skylake, 47x on the RTX 6000) were superseded by repeated measurements.
+
+| Experiment | Result | Data |
+|---|---|---|
+| CPU detection, 5 systems | 4 of 5 correct; the A100 node's EPYC 7763 fell back to the flag table and got `znver1` (flag-name bug, fixed on branch `thesis-fixes`) | `results/*probe*.json` |
+| LULESH, Xeon Gold 6126, 25 runs each | generic IR 417.4 (median 460.4), retargeted IR 456.1, native Clang 459.1 zones/s; retargeted = native (p = 0.55); no demonstrated gain over generic | `results/skylake_statrig/` |
+| cuBLAS GEMM, Quadro RTX 6000 | 16.41 TFLOPS fp32, 0.55 TFLOPS fp64 (1:30; datasheet 1:32) | (log to be committed) |
+| lava-md, RTX 6000 (1:32), 5 runs | fp32 40.9x and double-single 11.3x faster than fp64 | `results/rtx6000_rerun/` |
+| lava-md, V100 (1:2), 5 runs | fp32 2.32x faster; double-single 0.63x (slower than fp64) | `results/v100_matched_rerun/` |
+
+The double-single lava-md kernel (`benchmarks/lavaMD_ds_kernel.cu`) is a
+reconstruction of the documented algorithm; the original source was not
+preserved.
 
 ## Inter-node MPI baseline (Chameleon MI100 pair, October 2026)
 

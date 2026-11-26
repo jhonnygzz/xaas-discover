@@ -1,0 +1,5 @@
+$ git -C /home/claude/xaas-discover status --short
+?? experiments/gpu_precision/
+?? results/gpu_precision/
+?? tools/make_libmds_cuda.sh
+?? tools/test_libmds_cuda_host.sh

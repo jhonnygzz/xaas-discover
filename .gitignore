@@ -7,3 +7,7 @@ build/
 .env
 bench_fp32
 bench_fp64
+
+
+# Experiment build directories (binaries, IR) are ignored by build/ above;
+# the build command log is written beside them, not inside, so it is kept.

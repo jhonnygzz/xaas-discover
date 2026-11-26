@@ -1,0 +1,4 @@
+$ bash -c numactl --hardware || lscpu | grep -i numa
+bash: line 1: numactl: command not found
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1

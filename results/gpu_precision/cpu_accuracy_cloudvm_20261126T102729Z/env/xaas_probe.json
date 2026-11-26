@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.1",
+  "hostname": "vm",
+  "os": "Linux 6.18.44-fc-v880",
+  "python": "3.13.18",
+  "cpu": {
+    "status": "ok",
+    "vendor": "GenuineIntel",
+    "model_name": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "architecture": "x86_64",
+    "llvm_cpu": "emeraldrapids",
+    "llvm_features": "+64bit,+adx,+aes,+amx-bf16,+amx-int8,+amx-tile,+avx,+avx2,+avx512bf16,+avx512bitalg,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512fp16,+avx512ifma,+avx512vbmi,+avx512vbmi2,+avx512vl,+avx512vnni,+avx512vpopcntdq,+avxvnni,+bmi,+bmi2,+cldemote,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+gfni,+invpcid,+lzcnt,+mmx,+movbe,+movdir64b,+movdiri,+pclmul,+popcnt,+prfchw,+rdpid,+rdrnd,+rdseed,+rtm,+sahf,+serialize,+sha,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+tsxldtrk,+vaes,+vpclmulqdq,+wbnoinvd,+xsave,+xsavec,+xsaveopt,+xsaves",
+    "detection_source": "llvm",
+    "table_cpu_crosscheck": "sapphirerapids",
+    "paths_agree": false
+  },
+  "gpu": {
+    "status": "no_gpu",
+    "note": "Neither nvidia-smi nor rocm-smi found."
+  },
+  "mpi": {
+    "status": "no_mpi",
+    "note": "No MPI launcher or compiler found (mpirun/mpiexec/mpicc).",
+    "fabric_providers": [],
+    "ib_devices": [],
+    "has_ucx": false,
+    "network_interfaces": [
+      "eth0",
+      "ifb0",
+      "ifb1"
+    ]
+  }
+}
