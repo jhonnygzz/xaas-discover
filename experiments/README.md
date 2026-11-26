@@ -10,7 +10,8 @@ carries the hardware and software state it was measured on.
 results/<experiment>/<host>_<YYYYMMDDTHHMMSSZ>/
   env/                 output of tools/collect_env.sh (lscpu, flags, compilers,
                        GPU, MPI, UCX, fabric, link speeds, probe JSON, repo commit)
-  build/build_commands.log   every build command, in order, with its output
+  build_commands.log   every build command, in order, with its output
+  build/               binaries and IR (git-ignored)
   runs.csv             one row per timed run (raw data; never edited by hand)
   correctness.csv      the check that every variant computes the same answer
   summary.txt          output of the analysis script

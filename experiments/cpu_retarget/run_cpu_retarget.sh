@@ -33,7 +33,7 @@ mkdir -p "$OUT/build"
 [ -d "$LULESH_DIR" ] || git clone --depth 1 https://github.com/LLNL/LULESH.git "$LULESH_DIR"
 git -C "$LULESH_DIR" rev-parse HEAD > "$OUT/lulesh_commit.txt" 2>/dev/null || true
 
-B="$OUT/build"; LOG="$B/build_commands.log"; : > "$LOG"
+B="$OUT/build"; LOG="$OUT/build_commands.log"; : > "$LOG"
 r() { echo "+ $*" >> "$LOG"; "$@" >> "$LOG" 2>&1; }
 SRCS="lulesh lulesh-comm lulesh-viz lulesh-util lulesh-init"
 CF="-DUSE_MPI=0 $OMPFLAGS -I$LULESH_DIR"

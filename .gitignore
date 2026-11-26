@@ -8,6 +8,6 @@ build/
 bench_fp32
 bench_fp64
 
-# Experiment build artifacts (keep build_commands.log, which records the commands)
-results/*/*/build/*
-!results/*/*/build/build_commands.log
+
+# Experiment build directories (binaries, IR) are ignored by build/ above;
+# the build command log is written beside them, not inside, so it is kept.
