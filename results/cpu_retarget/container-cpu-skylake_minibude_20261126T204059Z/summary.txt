@@ -1,0 +1,21 @@
+
+== container-cpu-skylake  threads=1  size=8192  (figure of merit, higher is better)
+var    n    median               IQR      mean      sd    x/A          95% CI   p(MWU)  cliff    gap
+A     25       7.4 [    7.4,    7.4]       7.4     0.0
+A2    25       7.4 [    7.4,    7.4]       7.4     0.0  0.998 [ 0.997, 1.002]   0.2772  -0.18  -0.00
+B1    25      10.4 [   10.4,   10.5]      10.4     0.1  1.400 [ 1.399, 1.413]   0.0000   1.00   0.35
+B2    25      15.8 [   15.8,   15.8]      15.8     0.1  2.135 [ 2.131, 2.142]   0.0000   1.00   1.00
+C     25      15.8 [   15.8,   15.8]      15.9     0.2  2.135 [ 2.133, 2.143]   0.0000   1.00   1.00
+
+== container-cpu-skylake  threads=12  size=65536  (figure of merit, higher is better)
+var    n    median               IQR      mean      sd    x/A          95% CI   p(MWU)  cliff    gap
+A     25      79.2 [   79.1,   79.2]      79.1     0.1
+A2    25      79.2 [   79.0,   79.2]      79.2     0.2  1.000 [ 0.999, 1.001]   0.7859   0.04   0.00
+B1    25     110.8 [  110.8,  110.9]     110.8     0.2  1.399 [ 1.398, 1.400]   0.0000   1.00   0.43
+B2    25     152.6 [  152.6,  152.7]     152.6     0.4  1.928 [ 1.927, 1.929]   0.0000   1.00   1.00
+C     25     152.6 [  152.3,  152.7]     152.5     0.5  1.927 [ 1.926, 1.929]   0.0000   1.00   1.00
+
+wrote /home/cc/xaas-discover/results/cpu_retarget/container-cpu-skylake_minibude_20261126T204059Z/SUMMARY_TABLE.csv
+
+Read 'gap' as the share of the generic-to-native gap that a variant recovers (1.0 = all of it).  It is undefined when C equals A.
+invalid runs: 0

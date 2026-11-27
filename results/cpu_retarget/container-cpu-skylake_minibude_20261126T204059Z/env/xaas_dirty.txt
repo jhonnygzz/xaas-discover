@@ -1,0 +1,2 @@
+$ git -C /home/cc/xaas-discover status --short
+?? results/cpu_retarget/container-cpu-skylake_minibude_20261126T204059Z/

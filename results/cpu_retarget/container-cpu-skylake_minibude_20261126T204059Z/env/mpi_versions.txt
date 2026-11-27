@@ -1,0 +1,5 @@
+$ bash -c mpirun --version; mpichversion; ompi_info --version
+bash: line 1: mpirun: command not found
+bash: line 1: mpichversion: command not found
+bash: line 1: ompi_info: command not found
+[exit 127]
