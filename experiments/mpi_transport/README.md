@@ -35,18 +35,64 @@ which is how a deployment tool should use it (in the job's environment).
 Expected: controls run and are judged compatible; every mismatch is judged
 incompatible before launch, whatever its runtime outcome.
 
-## Two-node OSU repeats
+## Two-node runs (two Haswell InfiniBand nodes, ConnectX-3)
 
-Need two InfiniBand nodes on the same fabric.  The MI100 (ConnectX-6) and
-Haswell (ConnectX-3) nodes can only serve if they share a subnet:
+Repeats the Chapter 5 transport measurements with 10 repetitions per
+configuration, on a second adapter generation, and records which transport
+each configuration really selects.
+
+**On both nodes** (same path on both):
 
 ```bash
-sudo apt-get install -y infiniband-diags
-ibstat | grep -E "State|Rate|SM lid|Base lid"     # run on both; same SM lid = same fabric
+rm -rf ~/xaas-discover && git clone https://github.com/jhonnygzz/xaas-discover ~/xaas-discover
+cd ~/xaas-discover && ./experiments/mpi_transport/setup_node.sh
+ip -4 addr | grep 10\.     # note each node's private address
 ```
 
-If they do not share a fabric, skip the repeats; Chapter 5 keeps the
-single-run figures and says so.
+**Passwordless SSH node 1 -> node 2** (and node 1 to itself):
+
+```bash
+# on node 1
+ssh-keygen -t ed25519 -N "" -f ~/.ssh/id_ed25519 <<< y
+cat ~/.ssh/id_ed25519.pub        # append this line to ~/.ssh/authorized_keys on node 2 AND node 1
+ssh <node2-ip> hostname          # must print node 2's name with no password prompt
+```
+
+**Firewall** (Appendix A; on each node, with the other node's address):
+
+```bash
+sudo firewall-cmd --permanent --zone=public \
+  --add-rich-rule='rule family="ipv4" source address="<peer-ip>/32" port port="1024-65535" protocol="tcp" accept'
+sudo firewall-cmd --reload       # skip both lines if firewalld is not installed
+```
+
+**Run on node 1** (pre-flight stops with a FAIL line if SSH, OSU or TCP is not ready):
+
+```bash
+cd ~/xaas-discover
+REPS=10 ./experiments/mpi_transport/run_mpi_two_node.sh <node2-ip>
+```
+
+About 2 to 3 hours, mostly the TCP configurations.  Run it inside `tmux`
+so a dropped SSH session does not stop it.  Configurations:
+
+| Name | mpirun flags | Shows |
+|---|---|---|
+| `default` | none | what a user gets (Debian excludes UCX and openib) |
+| `ucx_ib` | `--mca pml ucx -x UCX_NET_DEVICES=mlx4_0:1 -x UCX_TLS=rc,ud,sm,self` | the fabric through UCX |
+| `ucx_auto` | `--mca pml ucx` | whether lifting the exclusion alone is enough |
+| `ucx_tcp` | `--mca pml ucx -x UCX_TLS=tcp,self` | UCX held fixed, link changed |
+| `ob1_openib` | `--mca pml ob1 --mca btl openib,vader,self --mca btl_openib_allow_ib 1` | the older verbs path that ConnectX-3 clusters used |
+
+Output in `results/mpi_transport/<node1>-<node2>_pair_<timestamp>/`:
+`preflight.txt`, `env_node1/`, `env_node2/`, `check_openmpi_container.json`,
+`selection/` (verbose logs of what each configuration selected), one folder
+per configuration with every repetition's log, `summary.txt`,
+`SUMMARY_TABLE.csv`.
+
+**Then, on one of the two nodes**, the single-node script above
+(`IBDEV=mlx4_0`), which repeats the mismatch and Apptainer cases on
+ConnectX-3.
 
 ## Push
 
