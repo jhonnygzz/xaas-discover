@@ -81,7 +81,7 @@ so a dropped SSH session does not stop it.  Configurations:
 | `default` | none | what a user gets (Debian excludes UCX and openib) |
 | `ucx_ib` | `--mca pml ucx -x UCX_NET_DEVICES=mlx4_0:1 -x UCX_TLS=rc,ud,sm,self` | the fabric through UCX |
 | `ucx_auto` | `--mca pml ucx` | whether lifting the exclusion alone is enough |
-| `ucx_tcp` | `--mca pml ucx -x UCX_TLS=tcp,self` | UCX held fixed, link changed |
+| `ucx_tcp` | `--mca pml ucx --mca pml_ucx_tls any -x UCX_TLS=tcp,self` | UCX held fixed, link changed |
 | `ob1_openib` | `--mca pml ob1 --mca btl openib,vader,self --mca btl_openib_allow_ib 1` | the older verbs path that ConnectX-3 clusters used |
 
 Output in `results/mpi_transport/<node1>-<node2>_pair_<timestamp>/`:
@@ -89,6 +89,10 @@ Output in `results/mpi_transport/<node1>-<node2>_pair_<timestamp>/`:
 `selection/` (verbose logs of what each configuration selected), one folder
 per configuration with every repetition's log, `summary.txt`,
 `SUMMARY_TABLE.csv`.
+
+The `ucx_tcp` selection override permits Open MPI to select its UCX PML when
+`UCX_TLS` excludes the InfiniBand transports in Open MPI's default filter.
+It does not change `UCX_TLS=tcp,self` or the other configurations.
 
 **Then, on one of the two nodes**, the single-node script above
 (`IBDEV=mlx4_0`), which repeats the mismatch and Apptainer cases on

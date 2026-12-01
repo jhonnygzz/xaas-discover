@@ -66,7 +66,7 @@ declare -A CFG
 CFG[default]=""
 CFG[ucx_ib]="--mca pml ucx -x UCX_NET_DEVICES=$IBDEV:1 -x UCX_TLS=$UCXTLS"
 CFG[ucx_auto]="--mca pml ucx"
-CFG[ucx_tcp]="--mca pml ucx -x UCX_TLS=tcp,self"
+CFG[ucx_tcp]="--mca pml ucx --mca pml_ucx_tls any -x UCX_TLS=tcp,self"
 CFG[ob1_openib]="--mca pml ob1 --mca btl openib,vader,self --mca btl_openib_allow_ib 1"
 ORDER=(default ucx_ib ucx_auto ucx_tcp ob1_openib)
 MPIRUN=(mpirun.openmpi --hostfile "$OUT/hostfile" -np 2 --map-by node)
