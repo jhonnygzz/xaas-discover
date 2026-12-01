@@ -183,9 +183,57 @@ def _amd_arch_from_name(name: str) -> str:
     return "unknown_amd"
 
 
+# LLVM AMDGPU target names (gfx IP versions) -> profile key.  The gfx name is
+# what ROCm compilers target, so it is a fact about the device, unlike the
+# marketing name, which depends on the installed pci.ids database.
+_GFX_TO_ARCH = {
+    "gfx908": "cdna1",                       # MI100
+    "gfx90a": "cdna2",                       # MI210, MI250, MI250X
+    "gfx1100": "rdna3", "gfx1101": "rdna3", "gfx1102": "rdna3",
+}
+
+
+def _amd_arch_from_gfx(gfx: str) -> str:
+    gfx = (gfx or "").strip().lower()
+    return _GFX_TO_ARCH.get(gfx, f"unknown_amd({gfx})" if gfx else "unknown_amd")
+
+
+def _ci_get(info: dict, *keys: str, default=None):
+    """Case-insensitive dict lookup; rocm-smi versions differ in key case."""
+    low = {str(k).lower(): v for k, v in info.items()}
+    for k in keys:
+        if k.lower() in low and low[k.lower()] not in (None, "", "N/A"):
+            return low[k.lower()]
+    return default
+
+
+def _gfx_from_rocminfo() -> list[str]:
+    """gfx names of the GPU agents, in rocminfo order; [] if unavailable."""
+    try:
+        proc = subprocess.run(["rocminfo"], capture_output=True, text=True, check=False)
+    except (FileNotFoundError, OSError):
+        return []
+    if proc.returncode != 0:
+        return []
+    found = re.findall(r"^\s*Name:\s*(gfx[0-9a-f]+)\s*$", proc.stdout, re.MULTILINE)
+    return found
+
+
+def _parse_rocm_smi_json(text: str) -> dict:
+    """rocm-smi may print warnings before the JSON object; skip them."""
+    i = text.find("{")
+    if i < 0:
+        raise ValueError("rocm-smi printed no JSON")
+    return json.loads(text[i:])
+
+
 def _probe_amd() -> list[dict[str, Any]]:
     """
     Query rocm-smi and return one capability dict per AMD GPU.
+
+    The architecture comes from the gfx target name when rocm-smi or rocminfo
+    reports it (``arch_source`` = "gfx_version" or "rocminfo"), otherwise from
+    the product name (``arch_source`` = "product_name").
 
     Raises FileNotFoundError if rocm-smi is absent.
     """
@@ -193,21 +241,35 @@ def _probe_amd() -> list[dict[str, Any]]:
         ["rocm-smi", "--showproductname", "--showmeminfo", "vram", "--json"],
         capture_output=True, text=True, check=True,
     )
-    raw = json.loads(proc.stdout)
+    raw = _parse_rocm_smi_json(proc.stdout)
+    cards = [k for k in raw if re.match(r"card\d+", str(k))]
+    rocminfo_gfx: list[str] | None = None
 
     gpus: list[dict[str, Any]] = []
-    for key, info in raw.items():
-        if not re.match(r"card\d+", key):
-            continue
-        name = info.get("Card series", info.get("Card model", "Unknown AMD GPU"))
-        arch_key = _amd_arch_from_name(name)
+    for pos, key in enumerate(cards):
+        info = raw[key]
+        name = _ci_get(info, "Card series", "Card Series", "Card model",
+                       "Card Model", default="Unknown AMD GPU")
+        gfx = _ci_get(info, "GFX Version", "gfx_version", default="")
+        arch_source = "gfx_version"
+        if not gfx:
+            if rocminfo_gfx is None:
+                rocminfo_gfx = _gfx_from_rocminfo()
+            if pos < len(rocminfo_gfx):
+                gfx, arch_source = rocminfo_gfx[pos], "rocminfo"
+        if gfx:
+            arch_key = _amd_arch_from_gfx(gfx)
+        else:
+            arch_key, arch_source = _amd_arch_from_name(str(name)), "product_name"
 
         entry: dict[str, Any] = {
             "index":       int(re.sub(r"\D", "", key) or 0),
             "name":        name,
             "vendor":      "AMD",
             "compute_cap": arch_key,
-            "memory":      info.get("VRAM Total Memory (B)", "unknown"),
+            "gfx":         gfx or None,
+            "arch_source": arch_source,
+            "memory":      _ci_get(info, "VRAM Total Memory (B)", default="unknown"),
         }
 
         profile = get_profile(arch_key)

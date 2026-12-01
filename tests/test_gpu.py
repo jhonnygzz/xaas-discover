@@ -72,6 +72,33 @@ check("A100 -> 8.0", det._cc_from_name("NVIDIA A100-SXM4-80GB") == "8.0")
 check("A10 -> 8.6", det._cc_from_name("NVIDIA A10") == "8.6")
 check("unknown -> None", det._cc_from_name("Mystery GPU") is None)
 
+print("\n5. AMD: gfx name from rocm-smi decides the architecture")
+det.subprocess.run = fake_run([(0,
+    'WARNING: something harmless\n{"card0": {"Card Series": "Arcturus GL-XL [Instinct MI100]", '
+    '"Card Model": "0x738c", "GFX Version": "gfx908", "VRAM Total Memory (B)": "34342961152"}}\n', "")])
+g = det._probe_amd()
+check("one AMD GPU (warning line skipped)", len(g) == 1)
+check("cdna1 from gfx908", g[0]["compute_cap"] == "cdna1")
+check("arch_source gfx_version", g[0]["arch_source"] == "gfx_version")
+check("ratio 1:2", g[0].get("fp64_fp32_ratio") == "1:2")
+
+print("\n6. AMD: no gfx in rocm-smi, rocminfo answers")
+det.subprocess.run = fake_run([
+    (0, '{"card0": {"Card series": "0x738c", "VRAM Total Memory (B)": "1"}}', ""),
+    (0, "Agent 1\n  Name:                    AMD EPYC 7763\nAgent 2\n  Name:                    gfx908\n", ""),
+])
+g = det._probe_amd()
+check("cdna1 via rocminfo", g[0]["compute_cap"] == "cdna1" and g[0]["arch_source"] == "rocminfo")
+
+print("\n7. AMD: neither gfx source, product name fallback; unknown gfx stays unknown")
+det.subprocess.run = fake_run([
+    (0, '{"card0": {"Card series": "AMD Instinct MI100"}}', ""),
+    (1, "", "rocminfo failed"),
+])
+g = det._probe_amd()
+check("cdna1 from name", g[0]["compute_cap"] == "cdna1" and g[0]["arch_source"] == "product_name")
+check("gfx942 not guessed", det._amd_arch_from_gfx("gfx942").startswith("unknown_amd"))
+
 print()
 print("All tests passed." if failures == 0 else f"{failures} test(s) FAILED.")
 sys.exit(1 if failures else 0)
