@@ -71,6 +71,24 @@ python3 -m xaas_discover --pretty | grep detection_source   # must say "llvm"
    `ROUNDS=25 WARMUP=3 CONFIGS="1:8192 64:65536" ./experiments/cpu_retarget/run_minibude.sh`
    (15 min).  Push.  miniBUDE on Zen 3, next to its LULESH run.
 
+### MI100 pair (the new MI100 plus the first one, ConnectX-6), about 3 hours
+
+The same two-node E3 run as the Haswell pair, on the adapter generation the
+first Chapter 5 measurement used.  Same five configurations and the same
+`UCX_TLS=rc,ud,sm,self`, so the two adapters are compared like for like.
+
+1. New MI100, now (does not disturb the first MI100's runs): fresh clone,
+   commit hook, `./experiments/mpi_transport/setup_node.sh`.
+2. SSH key and firewall between the two MI100s, as in `mpi_transport/README.md`.
+3. Start only when the first MI100 has finished its three steps above (nothing
+   else running on either MI100).  Check whether the MI100s share an
+   InfiniBand subnet with the Haswell pair: run `sudo sminfo` on one node of
+   each pair.  Different `smguid` values mean separate fabrics, so the pairs may
+   run at the same time; the same `smguid` means wait until the Haswell
+   two-node step has finished.
+4. On the first MI100, in `tmux`:
+   `REPS=10 ./experiments/mpi_transport/run_mpi_two_node.sh <new-mi100-ip>`.  Push.
+
 ### Push, every time
 
 ```bash
