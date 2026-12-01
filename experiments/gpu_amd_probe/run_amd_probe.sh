@@ -17,6 +17,7 @@ lspci -nn | grep -iE 'amd|ati' | grep -iE 'display|processing|vga|3d' >"$OUT/raw
 dpkg -l rocm-smi rocminfo 2>/dev/null | tail -2 >"$OUT/raw/versions.txt"
 
 run() { local f=$1; shift; { echo "\$ $*"; "$@"; echo "exit=$?"; } >"$OUT/raw/$f" 2>&1; }
+for n in /sys/class/kfd/kfd/topology/nodes/*/; do echo "== $n"; cat "$n/properties" 2>&1; done >"$OUT/raw/kfd_topology.txt" 2>&1
 run rocm_smi_product.json  rocm-smi --showproductname --showmeminfo vram --json
 run rocm_smi_product.txt   rocm-smi --showproductname
 run rocminfo.txt           rocminfo

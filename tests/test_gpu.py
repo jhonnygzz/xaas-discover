@@ -82,6 +82,15 @@ check("cdna1 from gfx908", g[0]["compute_cap"] == "cdna1")
 check("arch_source gfx_version", g[0]["arch_source"] == "gfx_version")
 check("ratio 1:2", g[0].get("fp64_fp32_ratio") == "1:2")
 
+print("\n6a. AMD: no gfx in rocm-smi, KFD sysfs answers (no render group needed)")
+_orig_sysfs = det._gfx_from_kfd_sysfs
+det._gfx_from_kfd_sysfs = lambda: ["gfx908", "gfx908"]
+det.subprocess.run = fake_run([(0, '{"card0": {"Card series": "0x738c"}, "card1": {"Card series": "0x738c"}}', "")])
+g = det._probe_amd()
+check("cdna1 via kfd_sysfs for both cards",
+      [x["compute_cap"] for x in g] == ["cdna1", "cdna1"] and g[1]["arch_source"] == "kfd_sysfs")
+det._gfx_from_kfd_sysfs = lambda: []
+
 print("\n6. AMD: no gfx in rocm-smi, rocminfo answers")
 det.subprocess.run = fake_run([
     (0, '{"card0": {"Card series": "0x738c", "VRAM Total Memory (B)": "1"}}', ""),
@@ -97,6 +106,7 @@ det.subprocess.run = fake_run([
 ])
 g = det._probe_amd()
 check("cdna1 from name", g[0]["compute_cap"] == "cdna1" and g[0]["arch_source"] == "product_name")
+det._gfx_from_kfd_sysfs = _orig_sysfs
 check("gfx942 not guessed", det._amd_arch_from_gfx("gfx942").startswith("unknown_amd"))
 
 print()

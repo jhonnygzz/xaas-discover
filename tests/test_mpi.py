@@ -260,6 +260,56 @@ else:
             )
 
 # ---------------------------------------------------------------------------
+# 5. resolve_loaded_mpi: the loader, not the user, says what will be loaded
+# ---------------------------------------------------------------------------
+
+section("5. Loader-resolved MPI library (mocked loader output)")
+import xaas_discover.mpi.resolve as rs  # noqa: E402
+
+_TRACE_PRELOAD = """\tlinux-vdso.so.1 (0x00007ffd)
+\t/usr/lib/x86_64-linux-gnu/libmpi.so.40 (0x00007f01)
+\tlibmpich.so.12 => /usr/lib/x86_64-linux-gnu/libmpich.so.12 (0x00007f02)
+\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f03)
+"""
+_TRACE_RENAMED = """\tlibmpich.so.12 => /opt/hostmpi/libmpich.so.12 (0x00007f02)
+\tlibopen-pal.so.40 => not found
+"""
+_SONAMES = {"/usr/lib/x86_64-linux-gnu/libmpi.so.40": "libmpi.so.40",
+            "/usr/lib/x86_64-linux-gnu/libmpich.so.12": "libmpich.so.12",
+            "/opt/hostmpi/libmpich.so.12": "libmpi.so.40"}
+
+
+def _fake_run_factory(trace):
+    class R:
+        def __init__(self, out): self.stdout, self.stderr, self.returncode = out, "", 0
+    def run(cmd, **kw):
+        if "readelf" in cmd:
+            so = _SONAMES.get(cmd[-1])
+            return R(f" 0x0e (SONAME) Library soname: [{so}]\n" if so else "")
+        return R(trace)
+    return run
+
+
+_orig_run = rs.subprocess.run
+try:
+    rs.subprocess.run = _fake_run_factory(_TRACE_PRELOAD)
+    r = rs.resolve_loaded_mpi("/x/app", env={"LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libmpi.so.40"})
+    check("preloaded library is first in load order", r["family"] == "openmpi", str(r))
+    check("both families reported", r["families"] == ["mpich-abi", "openmpi"], str(r["families"]))
+    check("LD_PRELOAD passed to the loader", "LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libmpi.so.40" in r["command"])
+
+    rs.subprocess.run = _fake_run_factory(_TRACE_RENAMED)
+    r = rs.resolve_loaded_mpi("/opt/app", prefix=["apptainer", "exec", "img.sif"])
+    check("renamed library classified by its own SONAME", r["family"] == "openmpi", str(r))
+    check("missing dependency reported", r["missing"] == ["libopen-pal.so.40"], str(r["missing"]))
+    check("prefix used for the loader", r["command"][:3] == ["apptainer", "exec", "img.sif"])
+
+    rs.subprocess.run = _fake_run_factory("\tlibc.so.6 => /lib/libc.so.6 (0x1)\n")
+    check("no MPI loaded -> no_mpi", rs.resolve_loaded_mpi("/bin/true")["status"] == "no_mpi")
+finally:
+    rs.subprocess.run = _orig_run
+
+# ---------------------------------------------------------------------------
 # Summary
 # ---------------------------------------------------------------------------
 

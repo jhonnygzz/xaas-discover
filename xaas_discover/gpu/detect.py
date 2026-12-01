@@ -13,6 +13,7 @@ Public API
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import re
 import subprocess
 from typing import Any
@@ -219,6 +220,36 @@ def _gfx_from_rocminfo() -> list[str]:
     return found
 
 
+_KFD_NODES = Path("/sys/class/kfd/kfd/topology/nodes")
+
+
+def _gfx_from_kfd_sysfs(nodes_dir: Path = _KFD_NODES) -> list[str]:
+    """
+    gfx names of the GPU nodes in the amdgpu driver's KFD topology, in node
+    order.  These files are world-readable, so this works for a user who is
+    not in the render group (rocminfo then fails).  gfx_target_version
+    encodes major*10000 + minor*100 + stepping, e.g. 90008 -> gfx908,
+    90010 -> gfx90a; CPU nodes report 0 and are skipped.
+    """
+    out: list[str] = []
+    try:
+        nodes = sorted(nodes_dir.iterdir(), key=lambda p: int(p.name))
+    except (OSError, ValueError):
+        return out
+    for node in nodes:
+        try:
+            props = (node / "properties").read_text()
+        except OSError:
+            continue
+        m = re.search(r"^gfx_target_version\s+(\d+)\s*$", props, re.MULTILINE)
+        if not m or int(m.group(1)) == 0:
+            continue
+        v = int(m.group(1))
+        major, minor, step = v // 10000, (v // 100) % 100, v % 100
+        out.append(f"gfx{major}{minor:x}{step:x}")
+    return out
+
+
 def _parse_rocm_smi_json(text: str) -> dict:
     """rocm-smi may print warnings before the JSON object; skip them."""
     i = text.find("{")
@@ -232,7 +263,7 @@ def _probe_amd() -> list[dict[str, Any]]:
     Query rocm-smi and return one capability dict per AMD GPU.
 
     The architecture comes from the gfx target name when rocm-smi or rocminfo
-    reports it (``arch_source`` = "gfx_version" or "rocminfo"), otherwise from
+    reports it (``arch_source`` = "gfx_version", "kfd_sysfs" or "rocminfo"), otherwise from
     the product name (``arch_source`` = "product_name").
 
     Raises FileNotFoundError if rocm-smi is absent.
@@ -244,6 +275,7 @@ def _probe_amd() -> list[dict[str, Any]]:
     raw = _parse_rocm_smi_json(proc.stdout)
     cards = [k for k in raw if re.match(r"card\d+", str(k))]
     rocminfo_gfx: list[str] | None = None
+    sysfs_gfx: list[str] | None = None
 
     gpus: list[dict[str, Any]] = []
     for pos, key in enumerate(cards):
@@ -252,6 +284,11 @@ def _probe_amd() -> list[dict[str, Any]]:
                        "Card Model", default="Unknown AMD GPU")
         gfx = _ci_get(info, "GFX Version", "gfx_version", default="")
         arch_source = "gfx_version"
+        if not gfx:
+            if sysfs_gfx is None:
+                sysfs_gfx = _gfx_from_kfd_sysfs()
+            if pos < len(sysfs_gfx):
+                gfx, arch_source = sysfs_gfx[pos], "kfd_sysfs"
         if not gfx:
             if rocminfo_gfx is None:
                 rocminfo_gfx = _gfx_from_rocminfo()

@@ -19,7 +19,7 @@ mkdir -p "$OUT/build"
 "$REPO/tools/collect_env.sh" "$OUT" >/dev/null
 B="$OUT/build"
 SUMMARY="$OUT/outcomes.csv"
-echo "case,description,exit_status,outcome,check_compatible" > "$SUMMARY"
+echo "case,description,exit_status,outcome,check_compatible,check_told" > "$SUMMARY"
 
 LIBMPI40="$(ldconfig -p | awk '/libmpi.so.40 /{print $NF; exit}')"
 LIBMPICH12="$(ldconfig -p | awk '/libmpich.so.12 /{print $NF; exit}')"
@@ -41,38 +41,39 @@ outcome() {  # classify a log by exit status and text
   elif grep -qiE "ucx|ud_iface|rc_iface|create_qp|Invalid argument" "$log"; then echo ucx_transport_error
   else echo other_failure_rc$rc; fi
 }
-runcase() {  # runcase NAME "description" BINARY LOADED_LIB CONTAINER_PREFIX -- command...
-  local name="$1" desc="$2" bin="$3" lib="$4" pfx="$5"; shift 6
+runcase() {  # runcase NAME "description" BINARY LOADED_LIB CONTAINER_PREFIX "K=V ..." -- command...
+  # CONTAINER_PREFIX enters the launch's container with its binds; "K=V ..." are
+  # the variables the launch sets.  The check resolves the loaded library itself
+  # from these; LOADED_LIB is only recorded for comparison (check_told).
+  local name="$1" desc="$2" bin="$3" lib="$4" pfx="$5" cenv="$6"; shift 7
   local log="$OUT/$name.log"
   { echo "\$ $*"; echo; } > "$log"
   timeout 120 "$@" >> "$log" 2>&1; local rc=$?
   echo "[exit $rc]" >> "$log"
-  local verdict
-  if [ -n "$pfx" ]; then
-    verdict="$(python3 "$HERE/check_binary.py" "$bin" --loaded "$lib" --in "$pfx")"
-  else
-    verdict="$(python3 "$HERE/check_binary.py" "$bin" --loaded "$lib")"
-  fi
+  local verdict cargs=(--loaded "$lib")
+  [ -n "$pfx" ] && cargs+=(--in "$pfx")
+  for kv in $cenv; do cargs+=(--env "$kv"); done
+  verdict="$(python3 "$HERE/check_binary.py" "$bin" "${cargs[@]}")"
   echo "$verdict" > "$OUT/$name.check.json"
-  local comp; comp="$(python3 -c 'import json,sys;print(json.loads(sys.argv[1])["compatible"])' "$verdict")"
+  local comp; comp="$(python3 -c 'import json,sys;d=json.loads(sys.argv[1]);print(d["compatible"],d.get("compatible_told"),sep=",")' "$verdict")"
   echo "$name,\"$desc\",$rc,$(outcome $rc "$log"),$comp" >> "$SUMMARY"
 }
 
 # ---- A: forward mismatch, transports forced -----------------------------
-runcase A1_matched_mpich "MPICH binary with its own library (control)" "$B/mpi_hello_mpich" "$LIBMPICH12" "" -- \
+runcase A1_matched_mpich "MPICH binary with its own library (control)" "$B/mpi_hello_mpich" "$LIBMPICH12" "" "" -- \
   env "${TRANSPORT[@]}" mpirun.mpich -np 2 "$B/mpi_hello_mpich"
-runcase A2_forward_preload "MPICH binary, Open MPI library preloaded" "$B/mpi_hello_mpich" "$LIBMPI40" "" -- \
+runcase A2_forward_preload "MPICH binary, Open MPI library preloaded" "$B/mpi_hello_mpich" "$LIBMPI40" "" "LD_PRELOAD=$LIBMPI40" -- \
   env "${TRANSPORT[@]}" LD_PRELOAD="$LIBMPI40" "$B/mpi_hello_mpich"
-runcase A3_forward_preload_mpirun "same under mpirun.openmpi" "$B/mpi_hello_mpich" "$LIBMPI40" "" -- \
+runcase A3_forward_preload_mpirun "same under mpirun.openmpi" "$B/mpi_hello_mpich" "$LIBMPI40" "" "LD_PRELOAD=$LIBMPI40" -- \
   mpirun.openmpi -np 2 --mca pml ucx -x UCX_TLS=rc,ud,dc,sm -x UCX_NET_DEVICES="$IBDEV:1" \
   -x LD_PRELOAD="$LIBMPI40" "$B/mpi_hello_mpich"
 
 # ---- B: reverse mismatch, transports forced -----------------------------
-runcase B1_matched_openmpi "Open MPI binary with its own library (control)" "$B/mpi_hello_openmpi" "$LIBMPI40" "" -- \
+runcase B1_matched_openmpi "Open MPI binary with its own library (control)" "$B/mpi_hello_openmpi" "$LIBMPI40" "" "" -- \
   mpirun.openmpi -np 2 --mca pml ucx -x UCX_TLS=rc,ud,dc,sm -x UCX_NET_DEVICES="$IBDEV:1" "$B/mpi_hello_openmpi"
-runcase B2_reverse_preload "Open MPI binary, MPICH library preloaded" "$B/mpi_hello_openmpi" "$LIBMPICH12" "" -- \
+runcase B2_reverse_preload "Open MPI binary, MPICH library preloaded" "$B/mpi_hello_openmpi" "$LIBMPICH12" "" "LD_PRELOAD=$LIBMPICH12" -- \
   env "${TRANSPORT[@]}" LD_PRELOAD="$LIBMPICH12" "$B/mpi_hello_openmpi"
-runcase B3_reverse_preload_mpirun "same under mpirun.mpich" "$B/mpi_hello_openmpi" "$LIBMPICH12" "" -- \
+runcase B3_reverse_preload_mpirun "same under mpirun.mpich" "$B/mpi_hello_openmpi" "$LIBMPICH12" "" "LD_PRELOAD=$LIBMPICH12" -- \
   env "${TRANSPORT[@]}" mpirun.mpich -np 2 -genv LD_PRELOAD "$LIBMPICH12" "$B/mpi_hello_openmpi"
 
 # ---- C: Apptainer ----------------------------------------------------------
@@ -82,9 +83,9 @@ if command -v apptainer >/dev/null; then
   CPATH12="$(apptainer exec "$SIF" sh -c 'ldconfig -p | awk "/libmpich.so.12 /{print \$NF; exit}"')"
   echo "container libmpich.so.12 = $CPATH12" >> "$OUT/libraries.txt"
   apptainer exec "$SIF" cat "$CPATH12" > "$B/c_libmpich.so.12"   # the image's own library, for the check
-  runcase C1_container_baseline "MPICH image, nothing bound" /opt/mpi_hello "$B/c_libmpich.so.12" "apptainer exec $SIF" -- \
+  runcase C1_container_baseline "MPICH image, nothing bound" /opt/mpi_hello "$B/c_libmpich.so.12" "apptainer exec $SIF" "" -- \
     apptainer run "$SIF"
-  runcase C2_container_bind_one_so "host libmpi.so.40 bound over the image's libmpich.so.12" /opt/mpi_hello "$LIBMPI40" "apptainer exec $SIF" -- \
+  runcase C2_container_bind_one_so "host libmpi.so.40 bound over the image's libmpich.so.12" /opt/mpi_hello "$LIBMPI40" "apptainer exec --bind $LIBMPI40:$CPATH12 $SIF" "" -- \
     apptainer exec --bind "$LIBMPI40:$CPATH12" "$SIF" /opt/mpi_hello
   # C3: the whole host Open MPI library set, as a hybrid-model site would bind it
   HM="$B/hostmpi"; mkdir -p "$HM"
@@ -93,12 +94,18 @@ if command -v apptainer >/dev/null; then
     | while read -r l; do cp -L "$l" "$HM/"; done
   ls "$HM" > "$OUT/hostmpi_contents.txt"
   OMPIDIR="$(dirname "$(readlink -f "$LIBMPI40")")"
-  runcase C3_container_bind_host_mpi "host Open MPI library set bound, LD_LIBRARY_PATH set" /opt/mpi_hello "$LIBMPI40" "apptainer exec $SIF" -- \
+  runcase C3_container_bind_host_mpi "host Open MPI library set bound, LD_LIBRARY_PATH set" /opt/mpi_hello "$LIBMPI40" "apptainer exec --bind $HM:/opt/hostmpi --bind $OMPIDIR:$OMPIDIR --bind /etc/openmpi:/etc/openmpi --env LD_LIBRARY_PATH=/opt/hostmpi $SIF" "" -- \
     apptainer exec --bind "$HM:/opt/hostmpi" --bind "$OMPIDIR:$OMPIDIR" --bind /etc/openmpi:/etc/openmpi \
       --env LD_LIBRARY_PATH=/opt/hostmpi "$SIF" /opt/mpi_hello
 else
   echo "apptainer not installed: step C skipped" > "$OUT/apptainer_skipped.txt"
 fi
 
-(column -s, -t "$SUMMARY" 2>/dev/null || cat "$SUMMARY") | tee "$OUT/summary.txt"
+python3 - "$SUMMARY" <<'PY' | tee "$OUT/summary.txt"
+import csv, sys
+rows = list(csv.reader(open(sys.argv[1])))
+w = [max(len(r[i]) for r in rows) for i in range(len(rows[0]))]
+for r in rows:
+    print("  ".join(c.ljust(w[i]) for i, c in enumerate(r)))
+PY
 echo "results in $OUT"

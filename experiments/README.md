@@ -86,6 +86,13 @@ first Chapter 5 measurement used.  Same five configurations and the same
    each pair.  Different `sm guid` values mean separate fabrics, so the pairs may
    run at the same time; the same `sm guid` means wait until the Haswell
    two-node step has finished.
+3b. New MI100, after `setup_node.sh` and **before** step 4 (about 10 min, one node,
+   nothing else running): CPU setup is not needed.  Run
+   `IBDEV=<mlx5 device> ./experiments/mpi_transport/run_mpi_single_node.sh`
+   and `./experiments/gpu_amd_probe/run_amd_probe.sh`, then push.  The
+   single-node script now lets the check find the loaded library itself
+   (column `check_compatible`) and keeps the told verdict as `check_told`; the
+   AMD probe now reads the GPU's gfx target from the driver's sysfs files.
 4. On the first MI100, in `tmux`:
    `REPS=10 ./experiments/mpi_transport/run_mpi_two_node.sh <new-mi100-ip>`.  Push.
 
