@@ -1,0 +1,3 @@
+$ bash -c python3 --version; python3 -c 'import llvmlite, llvmlite.binding as l; print("llvmlite", llvmlite.__version__, "LLVM", l.llvm_version_info)'
+Python 3.12.3
+llvmlite 0.50.0 LLVM (22, 1, 0)

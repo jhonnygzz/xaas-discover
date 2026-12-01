@@ -1,0 +1,60 @@
++ clang++ -O3 -march=x86-64 -std=c++17 -fopenmp -DOMP -I/home/cc/miniBUDE/src -I/home/cc/miniBUDE/src/omp -emit-llvm -c /home/cc/miniBUDE/src/main.cpp -o /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/pre.bc
+In file included from /home/cc/miniBUDE/src/main.cpp:78:
+/home/cc/miniBUDE/src/omp/fasten.hpp:19:22: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+   19 |   static inline void fasten_main(size_t group, size_t ntypes, size_t nposes, size_t natlig, size_t natpro,        //
+      |                      ^
+/home/cc/miniBUDE/src/omp/fasten.hpp:19:22: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/cc/miniBUDE/src/omp/fasten.hpp:19:22: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/cc/miniBUDE/src/omp/fasten.hpp:19:22: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/cc/miniBUDE/src/omp/fasten.hpp:19:22: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+5 warnings generated.
++ clang++ -O3 -march=x86-64 -std=c++17 -fopenmp -DOMP -I/home/cc/miniBUDE/src -I/home/cc/miniBUDE/src/omp -Xclang -disable-llvm-optzns -emit-llvm -c /home/cc/miniBUDE/src/main.cpp -o /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/unopt.bc
++ llvm-dis /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/pre.bc -o /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/pre.ll
++ llvm-dis /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/unopt.bc -o /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/unopt.ll
++ python3 /home/cc/xaas-discover/tools/retarget_ll.py /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/pre.ll /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/pre.rt.ll
+target-cpu=haswell source=llvm table_crosscheck=haswell
++ python3 /home/cc/xaas-discover/tools/retarget_ll.py /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/unopt.ll /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/unopt.rt.ll
+target-cpu=haswell source=llvm table_crosscheck=haswell
++ opt -passes=verify -disable-output /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/pre.rt.ll
++ opt -passes=verify -disable-output /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/unopt.rt.ll
++ llc -O3 --relocation-model=pic -filetype=obj /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/pre.bc -o /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/A.o
++ opt -O3 /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/unopt.bc -o /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/A2.bc
+remark: <unknown>:0:0: loop not vectorized: library call cannot be vectorized. Try compiling with -fno-math-errno, -ffast-math, or similar flags
+warning: <unknown>:0:0: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+remark: <unknown>:0:0: loop not vectorized: library call cannot be vectorized. Try compiling with -fno-math-errno, -ffast-math, or similar flags
+warning: <unknown>:0:0: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+remark: <unknown>:0:0: loop not vectorized: library call cannot be vectorized. Try compiling with -fno-math-errno, -ffast-math, or similar flags
+warning: <unknown>:0:0: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+remark: <unknown>:0:0: loop not vectorized: library call cannot be vectorized. Try compiling with -fno-math-errno, -ffast-math, or similar flags
+warning: <unknown>:0:0: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+remark: <unknown>:0:0: loop not vectorized: library call cannot be vectorized. Try compiling with -fno-math-errno, -ffast-math, or similar flags
+warning: <unknown>:0:0: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
++ llc -O3 --relocation-model=pic -filetype=obj /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/A2.bc -o /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/A2.o
++ llc -O3 --relocation-model=pic -filetype=obj /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/pre.rt.ll -o /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/B1.o
++ opt -O3 /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/unopt.rt.ll -o /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/B2.bc
+remark: <unknown>:0:0: loop not vectorized: library call cannot be vectorized. Try compiling with -fno-math-errno, -ffast-math, or similar flags
+warning: <unknown>:0:0: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+remark: <unknown>:0:0: loop not vectorized: library call cannot be vectorized. Try compiling with -fno-math-errno, -ffast-math, or similar flags
+warning: <unknown>:0:0: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+remark: <unknown>:0:0: loop not vectorized: library call cannot be vectorized. Try compiling with -fno-math-errno, -ffast-math, or similar flags
+warning: <unknown>:0:0: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+remark: <unknown>:0:0: loop not vectorized: library call cannot be vectorized. Try compiling with -fno-math-errno, -ffast-math, or similar flags
+warning: <unknown>:0:0: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+remark: <unknown>:0:0: loop not vectorized: library call cannot be vectorized. Try compiling with -fno-math-errno, -ffast-math, or similar flags
+warning: <unknown>:0:0: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
++ llc -O3 --relocation-model=pic -filetype=obj /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/B2.bc -o /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/B2.o
++ clang++ -O3 -march=native -std=c++17 -fopenmp -DOMP -I/home/cc/miniBUDE/src -I/home/cc/miniBUDE/src/omp -c /home/cc/miniBUDE/src/main.cpp -o /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/C.o
+In file included from /home/cc/miniBUDE/src/main.cpp:78:
+/home/cc/miniBUDE/src/omp/fasten.hpp:19:22: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+   19 |   static inline void fasten_main(size_t group, size_t ntypes, size_t nposes, size_t natlig, size_t natpro,        //
+      |                      ^
+/home/cc/miniBUDE/src/omp/fasten.hpp:19:22: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/cc/miniBUDE/src/omp/fasten.hpp:19:22: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/cc/miniBUDE/src/omp/fasten.hpp:19:22: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/cc/miniBUDE/src/omp/fasten.hpp:19:22: warning: loop not vectorized: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+5 warnings generated.
++ clang++ -fopenmp /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/A.o -o /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/bude_A
++ clang++ -fopenmp /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/A2.o -o /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/bude_A2
++ clang++ -fopenmp /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/B1.o -o /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/bude_B1
++ clang++ -fopenmp /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/B2.o -o /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/bude_B2
++ clang++ -fopenmp /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/C.o -o /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/build/bude_C

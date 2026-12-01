@@ -1,0 +1,21 @@
+
+== container-cpu-haswell-ib-02  threads=1  size=8192  (figure of merit, higher is better)
+var    n    median               IQR      mean      sd    x/A          95% CI   p(MWU)  cliff    gap
+A     25       5.6 [    5.6,    5.6]       5.6     0.1
+A2    25       5.6 [    5.5,    5.6]       5.6     0.1  0.999 [ 0.994, 1.003]   0.8996  -0.02  -0.00
+B1    25       5.8 [    5.8,    6.0]       5.9     0.1  1.044 [ 1.041, 1.066]   0.0000   1.00   0.08
+B2    25       8.8 [    8.6,    8.8]       8.6     0.5  1.567 [ 1.559, 1.570]   0.0000   1.00   1.00
+C     25       8.8 [    8.7,    8.8]       8.5     0.6  1.568 [ 1.563, 1.571]   0.0000   1.00   1.00
+
+== container-cpu-haswell-ib-02  threads=12  size=65536  (figure of merit, higher is better)
+var    n    median               IQR      mean      sd    x/A          95% CI   p(MWU)  cliff    gap
+A     25      65.0 [   63.7,   65.1]      64.6     0.8
+A2    25      64.9 [   64.5,   65.1]      64.6     0.6  0.998 [ 0.991, 1.011]   0.7562  -0.05  -0.00
+B1    25      69.6 [   69.2,   70.4]      69.8     0.7  1.070 [ 1.065, 1.085]   0.0000   1.00   0.11
+B2    25     104.6 [  102.2,  104.7]     100.4     9.0  1.608 [ 1.576, 1.634]   0.0000   1.00   1.00
+C     25     104.5 [  102.2,  104.7]     101.7     6.6  1.608 [ 1.576, 1.633]   0.0000   1.00   1.00
+
+wrote /home/cc/xaas-discover/results/cpu_retarget/container-cpu-haswell-ib-02_minibude_20261201T163824Z/SUMMARY_TABLE.csv
+
+Read 'gap' as the share of the generic-to-native gap that a variant recovers (1.0 = all of it).  It is undefined when C equals A.
+invalid runs: 0
