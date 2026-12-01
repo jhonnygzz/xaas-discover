@@ -1,0 +1,2 @@
+ii  rocm-smi       5.7.0-1       amd64        ROCm System Management Interface (ROCm SMI) command-line interface
+ii  rocminfo       5.7.1-3build1 amd64        ROCm Application for Reporting System Info

@@ -1,0 +1,3 @@
+$ rocm-smi --showproductname --showmeminfo vram --json
+{"card0": {"VRAM Total Memory (B)": "34342961152", "VRAM Total Used Memory (B)": "6819840", "Card series": "Arcturus GL-XL [Instinct MI100]", "Card model": "0x0c34", "Card vendor": "Advanced Micro Devices, Inc. [AMD/ATI]", "Card SKU": "D3431601"}, "card1": {"VRAM Total Memory (B)": "34342961152", "VRAM Total Used Memory (B)": "6819840", "Card series": "Arcturus GL-XL [Instinct MI100]", "Card model": "0x0c34", "Card vendor": "Advanced Micro Devices, Inc. [AMD/ATI]", "Card SKU": "D3431601"}}
+exit=0

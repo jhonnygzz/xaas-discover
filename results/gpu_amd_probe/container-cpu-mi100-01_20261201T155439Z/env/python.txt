@@ -1,0 +1,6 @@
+$ bash -c python3 --version; python3 -c 'import llvmlite, llvmlite.binding as l; print("llvmlite", llvmlite.__version__, "LLVM", l.llvm_version_info)'
+Python 3.12.3
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'llvmlite'
+[exit 1]

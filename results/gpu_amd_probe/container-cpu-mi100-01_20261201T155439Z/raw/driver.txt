@@ -1,0 +1,12 @@
+amdgpu              17166336  0
+crw-rw---- 1 root render 235, 0 Nov 27 22:58 /dev/kfd
+
+/dev/dri:
+total 0
+drwxr-xr-x  2 root root        140 Nov 27 22:58 by-path
+crw-rw----+ 1 root video  226,   0 Nov 27 22:58 card0
+crw-rw----+ 1 root video  226,   1 Nov 27 22:58 card1
+crw-rw----+ 1 root video  226,   2 Nov 27 22:58 card2
+crw-rw----+ 1 root render 226, 128 Nov 27 22:58 renderD128
+crw-rw----+ 1 root render 226, 129 Nov 27 22:58 renderD129
+uid=1000(cc) gid=1000(cc) groups=1000(cc),4(adm),24(cdrom),27(sudo),30(dip),105(lxd)
