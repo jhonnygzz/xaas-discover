@@ -1,0 +1,3 @@
+$ git -C /home/cc/xaas-discover status --short
+?? results/gpu_amd_probe/container-cpu-mi100-01_20261201T200727Z/
+?? results/mpi_transport/container-cpu-mi100-01_single_20261201T200650Z/

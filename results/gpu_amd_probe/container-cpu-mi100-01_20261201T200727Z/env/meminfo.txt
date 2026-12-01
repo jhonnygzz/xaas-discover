@@ -1,0 +1,4 @@
+$ bash -c head -3 /proc/meminfo
+MemTotal:       262450480 kB
+MemFree:        248950288 kB
+MemAvailable:   253873560 kB

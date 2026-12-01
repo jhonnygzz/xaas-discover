@@ -1,0 +1,4 @@
+$ apptainer exec --bind /lib/x86_64-linux-gnu/libmpi.so.40:/lib/x86_64-linux-gnu/libmpich.so.12 /home/cc/xaas-discover/results/mpi_transport/container-cpu-mi100-01_single_20261201T200650Z/build/mpich_container.sif /opt/mpi_hello
+
+/opt/mpi_hello: error while loading shared libraries: libopen-rte.so.40: cannot open shared object file: No such file or directory
+[exit 127]

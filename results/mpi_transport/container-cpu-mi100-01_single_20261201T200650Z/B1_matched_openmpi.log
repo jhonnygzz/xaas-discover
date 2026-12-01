@@ -1,0 +1,5 @@
+$ mpirun.openmpi -np 2 --mca pml ucx -x UCX_TLS=rc,ud,dc,sm -x UCX_NET_DEVICES=mlx5_0:1 /home/cc/xaas-discover/results/mpi_transport/container-cpu-mi100-01_single_20261201T200650Z/build/mpi_hello_openmpi
+
+rank 1/2: allreduce sum = 1
+rank 0/2: allreduce sum = 1
+[exit 0]

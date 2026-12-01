@@ -1,0 +1,2 @@
+$ git -C /home/cc/xaas-discover status --short
+?? results/mpi_transport/container-cpu-mi100-01_single_20261201T200650Z/
