@@ -1,0 +1,5 @@
+default: selected ob1 best priority
+ucx_ib: selected ucx best priority
+ucx_auto: selected ucx best priority
+ucx_tcp: selected ucx best priority
+ob1_openib: selected ob1 best priority

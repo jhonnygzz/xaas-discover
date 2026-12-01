@@ -1,0 +1,29 @@
+$ mpirun.openmpi --hostfile /home/cc/xaas-discover/results/mpi_transport/container-cpu-haswell-container-cpu-haswell-ib-02_pair_20261201T155925Z/hostfile -np 2 --map-by node --mca pml ucx /home/cc/osu/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency
+
+# OSU MPI Latency Test v7.4
+# Datatype: MPI_CHAR.
+# Size       Avg Latency(us)
+1                       1.15
+2                       1.10
+4                       1.11
+8                       1.11
+16                      1.12
+32                      1.12
+64                      1.20
+128                     1.87
+256                     1.97
+512                     2.14
+1024                    2.43
+2048                    3.01
+4096                    3.53
+8192                    4.76
+16384                   6.54
+32768                   9.23
+65536                  14.62
+131072                 25.57
+262144                 46.36
+524288                 88.09
+1048576               170.47
+2097152               337.25
+4194304               670.50
+[exit 0] 16:01:42

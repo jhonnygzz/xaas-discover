@@ -1,0 +1,107 @@
+$ mpirun.openmpi --hostfile /home/cc/xaas-discover/results/mpi_transport/container-cpu-haswell-container-cpu-haswell-ib-02_pair_20261201T155925Z/hostfile -np 2 --map-by node --mca pml ucx --mca pml_base_verbose 10 --mca btl_base_verbose 30 /home/cc/osu/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency -m 1:1
+[container-cpu-haswell-ib-02:80302] mca: base: components_register: registering framework btl components
+[container-cpu-haswell-ib-02:80302] mca: base: components_register: found loaded component self
+[container-cpu-haswell-ib-02:80302] mca: base: components_register: component self register function successful
+[container-cpu-haswell-ib-02:80302] mca: base: components_register: found loaded component tcp
+[container-cpu-haswell-ib-02:80302] mca: base: components_register: component tcp register function successful
+[container-cpu-haswell-ib-02:80302] mca: base: components_register: found loaded component sm
+[container-cpu-haswell-ib-02:80302] mca: base: components_register: found loaded component vader
+[container-cpu-haswell-ib-02:80302] mca: base: components_register: component vader register function successful
+[container-cpu-haswell-ib-02:80302] mca: base: components_open: opening btl components
+[container-cpu-haswell-ib-02:80302] mca: base: components_open: found loaded component self
+[container-cpu-haswell-ib-02:80302] mca: base: components_open: component self open function successful
+[container-cpu-haswell-ib-02:80302] mca: base: components_open: found loaded component tcp
+[container-cpu-haswell-ib-02:80302] mca: base: components_open: component tcp open function successful
+[container-cpu-haswell-ib-02:80302] mca: base: components_open: found loaded component vader
+[container-cpu-haswell-ib-02:80302] mca: base: components_open: component vader open function successful
+[container-cpu-haswell-ib-02:80302] select: initializing btl component self
+[container-cpu-haswell-ib-02:80302] select: init of component self returned success
+[container-cpu-haswell-ib-02:80302] select: initializing btl component tcp
+[container-cpu-haswell-ib-02:80302] btl: tcp: Searching for exclude address+prefix: 127.0.0.1 / 8
+[container-cpu-haswell-ib-02:80302] btl: tcp: Found match: 127.0.0.1 (lo)
+[container-cpu-haswell-ib-02:80302] btl: tcp: Using interface: sppp 
+[container-cpu-haswell-ib-02:80302] btl:tcp: Attempting to bind to AF_INET port 1024
+[container-cpu-haswell-ib-02:80302] btl:tcp: Successfully bound to AF_INET port 1024
+[container-cpu-haswell-ib-02:80302] btl:tcp: my listening v4 socket is 0.0.0.0:1024
+[container-cpu-haswell-ib-02:80302] btl:tcp: Attempting to bind to AF_INET6 port 1024
+[container-cpu-haswell-ib-02:80302] btl:tcp: Successfully bound to AF_INET6 port 1024
+[container-cpu-haswell-ib-02:80302] btl:tcp: my listening v6 socket port is 1024
+[container-cpu-haswell-ib-02:80302] btl:tcp: examining interface eno1
+[container-cpu-haswell-ib-02:80302] btl:tcp: using ipv6 interface eno1
+[container-cpu-haswell-ib-02:80302] select: init of component tcp returned success
+[container-cpu-haswell-ib-02:80302] select: initializing btl component vader
+[container-cpu-haswell-ib-02:80302] select: init of component vader returned failure
+[container-cpu-haswell-ib-02:80302] mca: base: close: component vader closed
+[container-cpu-haswell-ib-02:80302] mca: base: close: unloading component vader
+[container-cpu-haswell:116819] mca: base: components_register: registering framework btl components
+[container-cpu-haswell:116819] mca: base: components_register: found loaded component self
+[container-cpu-haswell:116819] mca: base: components_register: component self register function successful
+[container-cpu-haswell:116819] mca: base: components_register: found loaded component tcp
+[container-cpu-haswell:116819] mca: base: components_register: component tcp register function successful
+[container-cpu-haswell:116819] mca: base: components_register: found loaded component sm
+[container-cpu-haswell:116819] mca: base: components_register: found loaded component vader
+[container-cpu-haswell:116819] mca: base: components_register: component vader register function successful
+[container-cpu-haswell:116819] mca: base: components_open: opening btl components
+[container-cpu-haswell:116819] mca: base: components_open: found loaded component self
+[container-cpu-haswell:116819] mca: base: components_open: component self open function successful
+[container-cpu-haswell:116819] mca: base: components_open: found loaded component tcp
+[container-cpu-haswell:116819] mca: base: components_open: component tcp open function successful
+[container-cpu-haswell:116819] mca: base: components_open: found loaded component vader
+[container-cpu-haswell:116819] mca: base: components_open: component vader open function successful
+[container-cpu-haswell:116819] select: initializing btl component self
+[container-cpu-haswell:116819] select: init of component self returned success
+[container-cpu-haswell:116819] select: initializing btl component tcp
+[container-cpu-haswell:116819] btl: tcp: Searching for exclude address+prefix: 127.0.0.1 / 8
+[container-cpu-haswell:116819] btl: tcp: Found match: 127.0.0.1 (lo)
+[container-cpu-haswell:116819] btl: tcp: Using interface: sppp 
+[container-cpu-haswell:116819] btl:tcp: Attempting to bind to AF_INET port 1024
+[container-cpu-haswell:116819] btl:tcp: Successfully bound to AF_INET port 1024
+[container-cpu-haswell:116819] btl:tcp: my listening v4 socket is 0.0.0.0:1024
+[container-cpu-haswell:116819] btl:tcp: Attempting to bind to AF_INET6 port 1024
+[container-cpu-haswell:116819] btl:tcp: Successfully bound to AF_INET6 port 1024
+[container-cpu-haswell:116819] btl:tcp: my listening v6 socket port is 1024
+[container-cpu-haswell:116819] btl:tcp: examining interface eno1
+[container-cpu-haswell:116819] btl:tcp: using ipv6 interface eno1
+[container-cpu-haswell:116819] select: init of component tcp returned success
+[container-cpu-haswell:116819] select: initializing btl component vader
+[container-cpu-haswell:116819] select: init of component vader returned failure
+[container-cpu-haswell:116819] mca: base: close: component vader closed
+[container-cpu-haswell:116819] mca: base: close: unloading component vader
+[container-cpu-haswell-ib-02:80302] mca: base: components_register: registering framework pml components
+[container-cpu-haswell-ib-02:80302] mca: base: components_register: found loaded component ucx
+[container-cpu-haswell-ib-02:80302] mca: base: components_register: component ucx register function successful
+[container-cpu-haswell-ib-02:80302] mca: base: components_open: opening pml components
+[container-cpu-haswell-ib-02:80302] mca: base: components_open: found loaded component ucx
+[container-cpu-haswell:116819] mca: base: components_register: registering framework pml components
+[container-cpu-haswell:116819] mca: base: components_register: found loaded component ucx
+[container-cpu-haswell:116819] mca: base: components_register: component ucx register function successful
+[container-cpu-haswell:116819] mca: base: components_open: opening pml components
+[container-cpu-haswell:116819] mca: base: components_open: found loaded component ucx
+[container-cpu-haswell-ib-02:80302] mca: base: components_open: component ucx open function successful
+[container-cpu-haswell:116819] mca: base: components_open: component ucx open function successful
+[container-cpu-haswell-ib-02:80302] select: initializing pml component ucx
+[container-cpu-haswell:116819] select: initializing pml component ucx
+[container-cpu-haswell-ib-02:80302] select: init returned priority 51
+[container-cpu-haswell-ib-02:80302] selected ucx best priority 51
+[container-cpu-haswell-ib-02:80302] select: component ucx selected
+[container-cpu-haswell:116819] select: init returned priority 51
+[container-cpu-haswell:116819] selected ucx best priority 51
+[container-cpu-haswell:116819] select: component ucx selected
+
+# OSU MPI Latency Test v7.4
+# Datatype: MPI_CHAR.
+# Size       Avg Latency(us)
+1                       1.18
+[container-cpu-haswell:116819] mca: base: close: component ucx closed
+[container-cpu-haswell:116819] mca: base: close: unloading component ucx
+[container-cpu-haswell:116819] mca: base: close: component self closed
+[container-cpu-haswell:116819] mca: base: close: unloading component self
+[container-cpu-haswell:116819] mca: base: close: component tcp closed
+[container-cpu-haswell:116819] mca: base: close: unloading component tcp
+[container-cpu-haswell-ib-02:80302] mca: base: close: component ucx closed
+[container-cpu-haswell-ib-02:80302] mca: base: close: unloading component ucx
+[container-cpu-haswell-ib-02:80302] mca: base: close: component self closed
+[container-cpu-haswell-ib-02:80302] mca: base: close: unloading component self
+[container-cpu-haswell-ib-02:80302] mca: base: close: component tcp closed
+[container-cpu-haswell-ib-02:80302] mca: base: close: unloading component tcp
+[exit 0]

@@ -1,0 +1,31 @@
+node1 container-cpu-haswell 10.52.3.25 via eno1; node2 container-cpu-haswell-ib-02 10.52.3.47
+ib device: mlx4_0
+osu_latency: /home/cc/osu/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency
+osu_bw: /home/cc/osu/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw
+OSU present on node2
+TCP to node2 on a high port: CONNECTED
+link speed of eno1: 10000 Mb/s
+	Speed: 10000Mb/s
+		State: Active
+		Rate: 56
+		Base lid: 16
+		SM lid: 5
+		Link layer: InfiniBand
+-- node2 ibstat
+		State: Active
+		Rate: 56
+		Base lid: 9
+		SM lid: 5
+		Link layer: InfiniBand
+-- UCX devices
+#         Device: eno1
+#         Device: lo
+#         Device: memory
+#         Device: mlx4_0:1
+#      Transport: cma
+#      Transport: posix
+#      Transport: rc_verbs
+#      Transport: self
+#      Transport: sysv
+#      Transport: tcp
+#      Transport: ud_verbs

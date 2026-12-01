@@ -1,0 +1,1 @@
+$ git -C /home/cc/xaas-discover status --short

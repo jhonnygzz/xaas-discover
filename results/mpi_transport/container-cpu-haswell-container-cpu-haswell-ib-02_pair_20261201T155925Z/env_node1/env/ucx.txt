@@ -1,0 +1,17 @@
+$ bash -c ucx_info -v; ucx_info -d | grep -E 'Transport|Device' | sort -u
+# Library version: 1.16.0
+# Library path: /lib/x86_64-linux-gnu/libucs.so.0
+# API headers version: 1.16.0
+# Git branch '<unknown>', revision 0000000
+# Configured with: --build=x86_64-linux-gnu --prefix=/usr --includedir=${prefix}/include --mandir=${prefix}/share/man --infodir=${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=${prefix}/lib/x86_64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --enable-mt --with-verbs --with-go=no --with-mad=yes --enable-backtrace-detail --enable-logging --enable-devel-headers --enable-examples --enable-cma --enable-lcov --enable-profiling --enable-rc --enable-dc --enable-ud --with-mlx5-dv --enable-dm
+#         Device: eno1
+#         Device: lo
+#         Device: memory
+#         Device: mlx4_0:1
+#      Transport: cma
+#      Transport: posix
+#      Transport: rc_verbs
+#      Transport: self
+#      Transport: sysv
+#      Transport: tcp
+#      Transport: ud_verbs

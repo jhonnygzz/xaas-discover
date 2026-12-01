@@ -1,0 +1,2 @@
+$ git -C /home/cc/xaas-discover status --short
+?? results/mpi_transport/container-cpu-haswell-container-cpu-haswell-ib-02_pair_20261201T155925Z/

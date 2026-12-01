@@ -1,0 +1,7 @@
+{
+  "compatible": true,
+  "container_abi": "openmpi",
+  "host_abi": "openmpi",
+  "recommendation": "OK: Host MPI (openmpi 4.1.6) is ABI-compatible with container (openmpi). Safe to bind-mount host MPI libraries.",
+  "fabric_note": "NOTE: Host has InfiniBand device(s) (mlx4_0) and UCX, but Open MPI's ucx PML is excluded by /etc/openmpi/openmpi-mca-params.conf (pml = ^ucx). The default selection will use ob1 over TCP. To use the fabric, launch with --mca pml ucx -x UCX_NET_DEVICES=mlx4_0:1"
+}

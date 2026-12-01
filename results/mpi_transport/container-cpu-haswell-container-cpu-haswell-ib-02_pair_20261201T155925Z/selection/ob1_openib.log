@@ -1,0 +1,101 @@
+$ mpirun.openmpi --hostfile /home/cc/xaas-discover/results/mpi_transport/container-cpu-haswell-container-cpu-haswell-ib-02_pair_20261201T155925Z/hostfile -np 2 --map-by node --mca pml ob1 --mca btl openib,vader,self --mca btl_openib_allow_ib 1 --mca pml_base_verbose 10 --mca btl_base_verbose 30 /home/cc/osu/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_latency -m 1:1
+[container-cpu-haswell-ib-02:80395] mca: base: components_register: registering framework btl components
+[container-cpu-haswell-ib-02:80395] mca: base: components_register: found loaded component self
+[container-cpu-haswell-ib-02:80395] mca: base: components_register: component self register function successful
+[container-cpu-haswell-ib-02:80395] mca: base: components_register: found loaded component openib
+[container-cpu-haswell-ib-02:80395] mca: base: components_register: component openib register function successful
+[container-cpu-haswell-ib-02:80395] mca: base: components_register: found loaded component vader
+[container-cpu-haswell-ib-02:80395] mca: base: components_register: component vader register function successful
+[container-cpu-haswell-ib-02:80395] mca: base: components_open: opening btl components
+[container-cpu-haswell-ib-02:80395] mca: base: components_open: found loaded component self
+[container-cpu-haswell-ib-02:80395] mca: base: components_open: component self open function successful
+[container-cpu-haswell-ib-02:80395] mca: base: components_open: found loaded component openib
+[container-cpu-haswell-ib-02:80395] mca: base: components_open: component openib open function successful
+[container-cpu-haswell-ib-02:80395] mca: base: components_open: found loaded component vader
+[container-cpu-haswell-ib-02:80395] mca: base: components_open: component vader open function successful
+[container-cpu-haswell-ib-02:80395] select: initializing btl component self
+[container-cpu-haswell-ib-02:80395] select: init of component self returned success
+[container-cpu-haswell-ib-02:80395] select: initializing btl component openib
+[container-cpu-haswell:116852] mca: base: components_register: registering framework btl components
+[container-cpu-haswell:116852] mca: base: components_register: found loaded component self
+[container-cpu-haswell:116852] mca: base: components_register: component self register function successful
+[container-cpu-haswell:116852] mca: base: components_register: found loaded component openib
+[container-cpu-haswell:116852] mca: base: components_register: component openib register function successful
+[container-cpu-haswell:116852] mca: base: components_register: found loaded component vader
+[container-cpu-haswell:116852] mca: base: components_register: component vader register function successful
+[container-cpu-haswell:116852] mca: base: components_open: opening btl components
+[container-cpu-haswell:116852] mca: base: components_open: found loaded component self
+[container-cpu-haswell:116852] mca: base: components_open: component self open function successful
+[container-cpu-haswell:116852] mca: base: components_open: found loaded component openib
+[container-cpu-haswell:116852] mca: base: components_open: component openib open function successful
+[container-cpu-haswell:116852] mca: base: components_open: found loaded component vader
+[container-cpu-haswell:116852] mca: base: components_open: component vader open function successful
+[container-cpu-haswell:116852] select: initializing btl component self
+[container-cpu-haswell:116852] select: init of component self returned success
+[container-cpu-haswell:116852] select: initializing btl component openib
+[container-cpu-haswell-ib-02:80395] Checking distance from this process to device=mlx4_0
+[container-cpu-haswell:116852] Checking distance from this process to device=mlx4_0
+[container-cpu-haswell-ib-02:80395] hwloc_distances->nbobjs=2
+[container-cpu-haswell-ib-02:80395] hwloc_distances->values[0]=10
+[container-cpu-haswell-ib-02:80395] hwloc_distances->values[1]=21
+[container-cpu-haswell-ib-02:80395] Process is bound: distance to device is 0.000000
+[container-cpu-haswell:116852] hwloc_distances->nbobjs=2
+[container-cpu-haswell:116852] hwloc_distances->values[0]=10
+[container-cpu-haswell:116852] hwloc_distances->values[1]=21
+[container-cpu-haswell:116852] Process is bound: distance to device is 0.000000
+[container-cpu-haswell-ib-02:80395] [rank=1] openib: using port mlx4_0:1
+[container-cpu-haswell-ib-02:80395] select: init of component openib returned success
+[container-cpu-haswell-ib-02:80395] select: initializing btl component vader
+[container-cpu-haswell-ib-02:80395] select: init of component vader returned failure
+[container-cpu-haswell-ib-02:80395] mca: base: close: component vader closed
+[container-cpu-haswell-ib-02:80395] mca: base: close: unloading component vader
+[container-cpu-haswell-ib-02:80395] mca: base: components_register: registering framework pml components
+[container-cpu-haswell-ib-02:80395] mca: base: components_register: found loaded component ob1
+[container-cpu-haswell-ib-02:80395] mca: base: components_register: component ob1 register function successful
+[container-cpu-haswell-ib-02:80395] mca: base: components_open: opening pml components
+[container-cpu-haswell-ib-02:80395] mca: base: components_open: found loaded component ob1
+[container-cpu-haswell-ib-02:80395] mca: base: components_open: component ob1 open function successful
+[container-cpu-haswell:116852] [rank=0] openib: using port mlx4_0:1
+[container-cpu-haswell:116852] select: init of component openib returned success
+[container-cpu-haswell:116852] select: initializing btl component vader
+[container-cpu-haswell:116852] select: init of component vader returned failure
+[container-cpu-haswell:116852] mca: base: close: component vader closed
+[container-cpu-haswell:116852] mca: base: close: unloading component vader
+[container-cpu-haswell:116852] mca: base: components_register: registering framework pml components
+[container-cpu-haswell:116852] mca: base: components_register: found loaded component ob1
+[container-cpu-haswell:116852] mca: base: components_register: component ob1 register function successful
+[container-cpu-haswell:116852] mca: base: components_open: opening pml components
+[container-cpu-haswell:116852] mca: base: components_open: found loaded component ob1
+[container-cpu-haswell:116852] mca: base: components_open: component ob1 open function successful
+[container-cpu-haswell-ib-02:80395] select: initializing pml component ob1
+[container-cpu-haswell-ib-02:80395] select: init returned priority 20
+[container-cpu-haswell-ib-02:80395] selected ob1 best priority 20
+[container-cpu-haswell-ib-02:80395] select: component ob1 selected
+[container-cpu-haswell:116852] select: initializing pml component ob1
+[container-cpu-haswell:116852] select: init returned priority 20
+[container-cpu-haswell:116852] selected ob1 best priority 20
+[container-cpu-haswell:116852] select: component ob1 selected
+[container-cpu-haswell:116852] check:select: PML check not necessary on self
+[container-cpu-haswell:116852] mca: bml: Using self btl for send to [[62554,1],0] on node container-cpu-haswell
+[container-cpu-haswell-ib-02:80395] check:select: checking my pml ob1 against process [[62554,1],0] pml ob1
+[container-cpu-haswell-ib-02:80395] mca: bml: Using self btl for send to [[62554,1],1] on node container-cpu-haswell-ib-02
+
+# OSU MPI Latency Test v7.4
+# Datatype: MPI_CHAR.
+# Size       Avg Latency(us)
+[container-cpu-haswell:116852] mca: bml: Using openib btl for send to [[62554,1],1] on node (null)
+[container-cpu-haswell-ib-02:80395] mca: bml: Using openib btl for send to [[62554,1],0] on node (null)
+1                       1.27
+[container-cpu-haswell:116852] mca: base: close: component ob1 closed
+[container-cpu-haswell:116852] mca: base: close: unloading component ob1
+[container-cpu-haswell-ib-02:80395] mca: base: close: component ob1 closed
+[container-cpu-haswell-ib-02:80395] mca: base: close: unloading component ob1
+[container-cpu-haswell:116852] mca: base: close: component self closed
+[container-cpu-haswell:116852] mca: base: close: unloading component self
+[container-cpu-haswell:116852] mca: base: close: component openib closed
+[container-cpu-haswell:116852] mca: base: close: unloading component openib
+[container-cpu-haswell-ib-02:80395] mca: base: close: component self closed
+[container-cpu-haswell-ib-02:80395] mca: base: close: unloading component self
+[container-cpu-haswell-ib-02:80395] mca: base: close: component openib closed
+[container-cpu-haswell-ib-02:80395] mca: base: close: unloading component openib
+[exit 0]

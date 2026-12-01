@@ -1,0 +1,29 @@
+$ mpirun.openmpi --hostfile /home/cc/xaas-discover/results/mpi_transport/container-cpu-haswell-container-cpu-haswell-ib-02_pair_20261201T155925Z/hostfile -np 2 --map-by node  /home/cc/osu/libexec/osu-micro-benchmarks/mpi/pt2pt/osu_bw
+
+# OSU MPI Bandwidth Test v7.4
+# Datatype: MPI_CHAR.
+# Size      Bandwidth (MB/s)
+1                       0.32
+2                       0.63
+4                       1.26
+8                       2.54
+16                      5.03
+32                      9.75
+64                     19.07
+128                    35.66
+256                    68.22
+512                   130.66
+1024                  245.15
+2048                  419.20
+4096                  621.72
+8192                  752.06
+16384                 825.49
+32768                 838.78
+65536                 855.02
+131072                974.02
+262144               1092.76
+524288               1114.57
+1048576              1157.39
+2097152              1157.54
+4194304              1165.47
+[exit 0] 16:17:11

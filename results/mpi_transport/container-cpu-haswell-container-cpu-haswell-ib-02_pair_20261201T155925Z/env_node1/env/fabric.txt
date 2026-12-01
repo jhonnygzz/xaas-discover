@@ -1,0 +1,39 @@
+$ bash -c ibstat; ibv_devinfo; fi_info --list
+CA 'mlx4_0'
+	CA type: MT4099
+	Number of ports: 1
+	Firmware version: 2.42.5000
+	Hardware version: 1
+	Node GUID: 0xf45214030095c9d0
+	System image GUID: 0xf45214030095c9d3
+	Port 1:
+		State: Active
+		Physical state: LinkUp
+		Rate: 56
+		Base lid: 16
+		LMC: 0
+		SM lid: 5
+		Capability mask: 0x02514868
+		Port GUID: 0xf45214030095c9d1
+		Link layer: InfiniBand
+hca_id:	mlx4_0
+	transport:			InfiniBand (0)
+	fw_ver:				2.42.5000
+	node_guid:			f452:1403:0095:c9d0
+	sys_image_guid:			f452:1403:0095:c9d3
+	vendor_id:			0x02c9
+	vendor_part_id:			4099
+	hw_ver:				0x1
+	board_id:			MT_1100120019
+	phys_port_cnt:			1
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			sm_lid:			5
+			port_lid:		16
+			port_lmc:		0x00
+			link_layer:		InfiniBand
+
+bash: line 1: fi_info: command not found
+[exit 127]
