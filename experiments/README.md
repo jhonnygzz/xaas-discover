@@ -83,8 +83,8 @@ first Chapter 5 measurement used.  Same five configurations and the same
 3. Start only when the first MI100 has finished its three steps above (nothing
    else running on either MI100).  Check whether the MI100s share an
    InfiniBand subnet with the Haswell pair: run `sudo sminfo` on one node of
-   each pair.  Different `smguid` values mean separate fabrics, so the pairs may
-   run at the same time; the same `smguid` means wait until the Haswell
+   each pair.  Different `sm guid` values mean separate fabrics, so the pairs may
+   run at the same time; the same `sm guid` means wait until the Haswell
    two-node step has finished.
 4. On the first MI100, in `tmux`:
    `REPS=10 ./experiments/mpi_transport/run_mpi_two_node.sh <new-mi100-ip>`.  Push.
