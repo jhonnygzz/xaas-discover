@@ -1,0 +1,21 @@
+
+== container-cpu-mi100-01  threads=1  size=8192  (figure of merit, higher is better)
+var    n    median               IQR      mean      sd    x/A          95% CI   p(MWU)  cliff    gap
+A     25      14.0 [   14.0,   14.0]      14.0     0.0
+A2    25      14.0 [   14.0,   14.1]      14.0     0.0  1.002 [ 1.000, 1.004]   0.1538   0.24   0.00
+B1    25      19.8 [   19.8,   19.8]      19.8     0.0  1.411 [ 1.407, 1.413]   0.0000   1.00   0.37
+B2    25      29.4 [   29.4,   29.4]      29.4     0.0  2.097 [ 2.092, 2.101]   0.0000   1.00   1.00
+C     25      29.4 [   29.4,   29.4]      28.7     2.0  2.097 [ 2.092, 2.101]   0.0000   1.00   1.00
+
+== container-cpu-mi100-01  threads=64  size=65536  (figure of merit, higher is better)
+var    n    median               IQR      mean      sd    x/A          95% CI   p(MWU)  cliff    gap
+A     25     813.1 [  811.6,  814.1]     810.6    11.9
+A2    25     813.0 [  809.9,  814.4]     811.7     4.5  1.000 [ 0.997, 1.001]   0.6208  -0.08  -0.00
+B1    25    1133.2 [ 1128.4, 1136.0]    1100.6    90.3  1.394 [ 1.389, 1.397]   0.0000   0.92   0.75
+B2    25    1237.0 [ 1236.3, 1240.7]    1235.2    12.4  1.521 [ 1.519, 1.526]   0.0000   1.00   0.99
+C     25    1239.9 [ 1236.9, 1240.8]    1238.8     2.7  1.525 [ 1.521, 1.526]   0.0000   1.00   1.00
+
+wrote /home/cc/xaas-discover/results/cpu_retarget/container-cpu-mi100-01_minibude_20261201T155922Z/SUMMARY_TABLE.csv
+
+Read 'gap' as the share of the generic-to-native gap that a variant recovers (1.0 = all of it).  It is undefined when C equals A.
+invalid runs: 0

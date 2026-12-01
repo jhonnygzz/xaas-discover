@@ -1,0 +1,23 @@
+$ bash -c ibstat; ibv_devinfo; fi_info --list
+bash: line 1: ibstat: command not found
+hca_id:	mlx5_0
+	transport:			InfiniBand (0)
+	fw_ver:				20.28.4512
+	node_guid:			1c34:da03:006e:91a2
+	sys_image_guid:			1c34:da03:006e:91a2
+	vendor_id:			0x02c9
+	vendor_part_id:			4123
+	hw_ver:				0x0
+	board_id:			DEL0000000010
+	phys_port_cnt:			1
+		port:	1
+			state:			PORT_ACTIVE (4)
+			max_mtu:		4096 (5)
+			active_mtu:		4096 (5)
+			sm_lid:			1
+			port_lid:		7
+			port_lmc:		0x00
+			link_layer:		InfiniBand
+
+bash: line 1: fi_info: command not found
+[exit 127]
