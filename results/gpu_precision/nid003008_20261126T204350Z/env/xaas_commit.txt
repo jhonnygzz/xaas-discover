@@ -1,0 +1,2 @@
+$ git -C /pscratch/sd/j/jhonglz/xaas-discover rev-parse HEAD
+d1114b047aecf2f3b317364f0eadf7fd3db0457d

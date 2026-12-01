@@ -1,0 +1,14 @@
+$ git -C /pscratch/sd/j/jhonglz/xaas-discover status --short
+ M benchmarks/rodinia_lavamd/Makefile
+ M benchmarks/rodinia_lavamd/util/timer/timer.c
+ M experiments/gpu_precision/README.md
+ M experiments/gpu_precision/perlmutter_a100.sbatch
+?? results/gpu_precision/nid001460_20261126T201337Z/
+?? results/gpu_precision/nid003008_20261126T204350Z/
+?? results/gpu_precision/nid008244_20261126T202132Z/
+?? results/gpu_precision/perlmutter_probe_62050879.json
+?? results/gpu_precision/perlmutter_probe_62051261.json
+?? results/gpu_precision/perlmutter_probe_62051430.json
+?? results/gpu_precision/slurm-62050879.out
+?? results/gpu_precision/slurm-62051261.out
+?? results/gpu_precision/slurm-62051430.out

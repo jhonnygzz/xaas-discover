@@ -1,0 +1,41 @@
+
+Currently Loaded Modules:
+  1) craype-x86-milan                10) craype/2.7.36
+  2) libfabric/2.3.1                 11) perftools-base/26.03.0
+  3) craype-network-ofi              12) cpe/26.03
+  4) xpmem/2.11.5-1.3_g73ade43320bc  13) craype-accel-nvidia80
+  5) gcc-native/14                   14) gpu/1.0
+  6) cray-dsmml/0.3.1                15) sqs/2.0
+  7) PrgEnv-gnu/8.7.0                16) darshan/default
+  8) cray-libsci/26.03.0             17) cudatoolkit/13.2       (g)
+  9) cray-mpich/9.1.0                18) cray-python/3.12.12
+
+  Where:
+   g:  built for GPU
+
+ 
+
+
+== NVIDIA_A100-SXM4-40GB  boxes1d=10  kernel time (ms), median over rounds x reps 2..
+   kernel R = t64/t32 = 2.94
+   fp64    n= 40      2.4276 [2.4181, 2.4281]  k=  2.94  vs fp64   1.00x
+   fp32    n= 40      0.8251 [0.8238, 0.8254]  k=  1.00  vs fp64   2.94x
+   ds      n= 40      3.4684 [3.4469, 3.4892]  k=  4.20  vs fp64   0.70x
+   dsfull  n= 40     10.1669 [10.1664, 10.1674]  k= 12.32  vs fp64   0.24x
+
+== NVIDIA_A100-SXM4-40GB  boxes1d=20  kernel time (ms), median over rounds x reps 2..
+   kernel R = t64/t32 = 2.91
+   fp64    n= 40     18.1586 [18.1568, 18.1629]  k=  2.91  vs fp64   1.00x
+   fp32    n= 40      6.2451 [6.2432, 6.2461]  k=  1.00  vs fp64   2.91x
+   ds      n= 40     26.5145 [26.5083, 26.5383]  k=  4.25  vs fp64   0.68x
+   dsfull  n= 40     77.0716 [77.0643, 77.0823]  k= 12.34  vs fp64   0.24x
+
+== cuBLAS GEMM: fp32 19.040 TFLOPS, fp64 19.281 TFLOPS, measured ratio 1:1.0
+
+== accuracy against fp64 on identical inputs (boxes1d=10)
+   variant  normwise     mean rel     median rel   max rel*     max abs
+   fp32      7.970e-07    5.583e-07    4.604e-07    4.464e-05    6.831e-03
+   ds        2.827e-08    2.541e-08    2.242e-08    1.635e-05    1.505e-04
+   dsfull    3.135e-14    2.316e-14    1.917e-14    9.171e-13    2.829e-10
+   *max rel over values with |ref| > 1e-6 * max|ref|; near-zero forces excluded
+results in /pscratch/sd/j/jhonglz/xaas-discover/results/gpu_precision/nid003008_20261126T204350Z

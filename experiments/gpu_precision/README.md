@@ -75,6 +75,8 @@ squeue --me                                          # wait for it to finish (~2
 ```
 
 The job writes `results/gpu_precision/nid*_<timestamp>/` plus the Slurm log
-and a probe report.  Then commit and push as above.  Note: cuBLAS DGEMM on
+and a probe report. It loads `cray-python/3.12.12` for the system probe and
+adds the CUDA module's HPC SDK math-library directory to the link search path.
+Then commit and push as above.  Note: cuBLAS DGEMM on
 the A100 uses FP64 tensor cores, so the GEMM ratio there will look close to
 1:1; the lava-md kernel ratio is the one the thesis uses.

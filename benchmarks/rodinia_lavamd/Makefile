@@ -14,7 +14,7 @@ CC     ?= gcc
 ARCH   ?= sm_52
 CUFLAGS = -O3 -arch=$(ARCH)
 CFLAGS  = -O3
-LIBS    = -lm -lcudart -lgomp
+LIBS    = -lm -lcudart -lgomp -lstdc++
 CUDA_LIB ?= $(dir $(shell which $(NVCC)))../lib64
 B = build
 

@@ -13,9 +13,15 @@
 #SBATCH -o results/gpu_precision/slurm-%j.out
 set -euo pipefail
 module load cudatoolkit
+module load cray-python/3.12.12
+MATH_LIB_DIR="${CUDA_HOME}/../../math_libs/$(basename "$CUDA_HOME")/lib64"
+if [[ ! -f "$MATH_LIB_DIR/libcublas.so" ]]; then
+    echo "cuBLAS library not found in $MATH_LIB_DIR" >&2
+    exit 1
+fi
+export LIBRARY_PATH="$MATH_LIB_DIR${LIBRARY_PATH:+:$LIBRARY_PATH}"
 module list 2>&1
 cd "${SLURM_SUBMIT_DIR}"
-# The probe, first with llvmlite absent (flag table) and again if a venv exists
-python3 -m xaas_discover --pretty > "results/gpu_precision/perlmutter_probe_${SLURM_JOB_ID}.json" || true
+python3 -m xaas_discover --pretty > "results/gpu_precision/perlmutter_probe_${SLURM_JOB_ID}.json"
 ARCH=sm_80 LIBMDS_DIR="$HOME/double-single-libm-main" BOXES="10 20" ROUNDS=10 REPS=5 \
   srun -n 1 --gpus-per-task=1 ./experiments/gpu_precision/run_gpu_precision.sh

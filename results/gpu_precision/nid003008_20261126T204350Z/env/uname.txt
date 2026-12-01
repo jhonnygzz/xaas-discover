@@ -1,0 +1,2 @@
+$ uname -a
+Linux nid003008 6.4.0-150600.23.143_15.0.50-cray_shasta_c #1 SMP Thu 05 Nov 2026 15:08:01 PST (2271b60) x86_64 x86_64 x86_64 GNU/Linux
