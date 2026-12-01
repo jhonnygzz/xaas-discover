@@ -1,0 +1,7 @@
+$ mpirun.openmpi -np 2 --mca pml ucx -x UCX_TLS=rc,ud,dc,sm -x UCX_NET_DEVICES=mlx4_0:1 /home/cc/xaas-discover/results/mpi_transport/container-cpu-haswell_single_20261201T163254Z/build/mpi_hello_openmpi
+
+[1796142781.336066] [container-cpu-haswell:118890:0]     ucp_context.c:1192 UCX  WARN  transport 'dc' is not available, please use one or more of: cma, ib, mm, posix, rc, rc_v, rc_verbs, self, shm, sm, sysv, tcp, ud, ud_v, ud_verbs
+[1796142781.336135] [container-cpu-haswell:118891:0]     ucp_context.c:1192 UCX  WARN  transport 'dc' is not available, please use one or more of: cma, ib, mm, posix, rc, rc_v, rc_verbs, self, shm, sm, sysv, tcp, ud, ud_v, ud_verbs
+rank 1/2: allreduce sum = 1
+rank 0/2: allreduce sum = 1
+[exit 0]

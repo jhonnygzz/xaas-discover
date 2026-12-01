@@ -1,0 +1,7 @@
+$ env UCX_TLS=rc,ud,dc,sm UCX_NET_DEVICES=mlx4_0:1 LD_PRELOAD=/lib/x86_64-linux-gnu/libmpich.so.12 /home/cc/xaas-discover/results/mpi_transport/container-cpu-haswell_single_20261201T163254Z/build/mpi_hello_openmpi
+
+Abort(940141317) on node 0: Fatal error in internal_Comm_rank: Invalid communicator, error stack:
+internal_Comm_rank(30212): MPI_Comm_rank(comm=0xcec2e220, rank=0x7ffd39dd9488) failed
+internal_Comm_rank(30166): Invalid communicator
+[1796142781.712578] [container-cpu-haswell:118909:0]     ucp_context.c:1192 UCX  WARN  transport 'dc' is not available, please use one or more of: cma, ib, mm, posix, rc, rc_v, rc_verbs, self, shm, sm, sysv, tcp, ud, ud_v, ud_verbs
+[exit 5]

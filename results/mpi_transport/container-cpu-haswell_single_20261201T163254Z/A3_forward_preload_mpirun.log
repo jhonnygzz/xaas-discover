@@ -1,0 +1,36 @@
+$ mpirun.openmpi -np 2 --mca pml ucx -x UCX_TLS=rc,ud,dc,sm -x UCX_NET_DEVICES=mlx4_0:1 -x LD_PRELOAD=/lib/x86_64-linux-gnu/libmpi.so.40 /home/cc/xaas-discover/results/mpi_transport/container-cpu-haswell_single_20261201T163254Z/build/mpi_hello_mpich
+
+[1796142778.725099] [container-cpu-haswell:118859:0]     ucp_context.c:1192 UCX  WARN  transport 'dc' is not available, please use one or more of: cma, ib, mm, posix, rc, rc_v, rc_verbs, self, shm, sm, sysv, tcp, ud, ud_v, ud_verbs
+[1796142778.725214] [container-cpu-haswell:118858:0]     ucp_context.c:1192 UCX  WARN  transport 'dc' is not available, please use one or more of: cma, ib, mm, posix, rc, rc_v, rc_verbs, self, shm, sm, sysv, tcp, ud, ud_v, ud_verbs
+[container-cpu-haswell:118858:0:118858] Caught signal 11 (Segmentation fault: address not mapped to object at address 0x440000e8)
+[container-cpu-haswell:118859:0:118859] Caught signal 11 (Segmentation fault: address not mapped to object at address 0x440000e8)
+==== backtrace (tid: 118858) ====
+ 0  /lib/x86_64-linux-gnu/libucs.so.0(ucs_handle_error+0x2ec) [0x7eae370dc64c]
+ 1  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d34d) [0x7eae370de34d]
+==== backtrace (tid: 118859) ====
+ 0  /lib/x86_64-linux-gnu/libucs.so.0(ucs_handle_error+0x2ec) [0x719a0da6264c]
+ 1  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d34d) [0x719a0da6434d]
+ 2  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d51d) [0x719a0da6451d]
+ 3  /lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x719a0dc45330]
+ 4  /lib/x86_64-linux-gnu/libmpi.so.40(MPI_Comm_rank+0x3c) [0x719a1092373c]
+ 5  /home/cc/xaas-discover/results/mpi_transport/container-cpu-haswell_single_20261201T163254Z/build/mpi_hello_mpich(+0x124f) [0x5f879763b24f]
+ 6  /lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x719a0dc2a1ca]
+ 2  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d51d) [0x7eae370de51d]
+ 3  /lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x7eae37245330]
+ 4  /lib/x86_64-linux-gnu/libmpi.so.40(MPI_Comm_rank+0x3c) [0x7eae39e0e73c]
+ 5  /home/cc/xaas-discover/results/mpi_transport/container-cpu-haswell_single_20261201T163254Z/build/mpi_hello_mpich(+0x124f) [0x645e698e224f]
+ 7  /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x719a0dc2a28b]
+ 8  /home/cc/xaas-discover/results/mpi_transport/container-cpu-haswell_single_20261201T163254Z/build/mpi_hello_mpich(+0x1145) [0x5f879763b145]
+=================================
+ 6  /lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7eae3722a1ca]
+ 7  /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7eae3722a28b]
+ 8  /home/cc/xaas-discover/results/mpi_transport/container-cpu-haswell_single_20261201T163254Z/build/mpi_hello_mpich(+0x1145) [0x645e698e2145]
+=================================
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun.openmpi noticed that process rank 0 with PID 0 on node container-cpu-haswell exited on signal 11 (Segmentation fault).
+--------------------------------------------------------------------------
+[exit 139]

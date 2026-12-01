@@ -1,0 +1,7 @@
+$ env UCX_TLS=rc,ud,dc,sm UCX_NET_DEVICES=mlx4_0:1 mpirun.mpich -np 2 /home/cc/xaas-discover/results/mpi_transport/container-cpu-haswell_single_20261201T163254Z/build/mpi_hello_mpich
+
+[1796142776.599630] [container-cpu-haswell:118813:0]     ucp_context.c:1192 UCX  WARN  transport 'dc' is not available, please use one or more of: cma, ib, mm, posix, rc, rc_v, rc_verbs, self, shm, sm, sysv, tcp, ud, ud_v, ud_verbs
+rank 0/1: allreduce sum = 0
+[1796142776.602399] [container-cpu-haswell:118812:0]     ucp_context.c:1192 UCX  WARN  transport 'dc' is not available, please use one or more of: cma, ib, mm, posix, rc, rc_v, rc_verbs, self, shm, sm, sysv, tcp, ud, ud_v, ud_verbs
+rank 0/1: allreduce sum = 0
+[exit 0]
