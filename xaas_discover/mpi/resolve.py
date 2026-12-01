@@ -33,9 +33,11 @@ _SONAME_FAMILY = (
     (re.compile(r"^libmpich\.so\.12$"), "mpich-abi"),
     (re.compile(r"^libmpi\.so\.12$"), "mpich-abi"),      # Intel MPI, Cray MPICH
     (re.compile(r"^libmpi\.so\.40$"), "openmpi"),
+    # MPI-5.0 standard ABI: the library must be named mpi_abi (Section 21.2.1).
+    (re.compile(r"^libmpi_abi\.so(\.\d+)*$"), "mpi-abi"),
 )
 # A file name that looks like an MPI library, before its SONAME is read.
-_MPI_NAME = re.compile(r"lib(mpi|mpich)\.so")
+_MPI_NAME = re.compile(r"lib(mpi|mpich|mpi_abi)\.so")
 
 # "libfoo.so.1 => /path/libfoo.so.1 (0x...)", "libfoo.so.1 => not found",
 # "/path/preloaded.so (0x...)"
