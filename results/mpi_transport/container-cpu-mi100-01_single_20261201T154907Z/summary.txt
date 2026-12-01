@@ -1,0 +1,10 @@
+case                        description                                                exit_status                   outcome        check_compatible  
+A1_matched_mpich            "MPICH binary with its own library (control)"              0                             ran_correctly  True              
+A2_forward_preload          "MPICH binary                                               Open MPI library preloaded"  139            segfault          False
+A3_forward_preload_mpirun   "same under mpirun.openmpi"                                139                           segfault       False             
+B1_matched_openmpi          "Open MPI binary with its own library (control)"           0                             ran_correctly  True              
+B2_reverse_preload          "Open MPI binary                                            MPICH library preloaded"     5              mpi_error         False
+B3_reverse_preload_mpirun   "same under mpirun.mpich"                                  5                             mpi_error      False             
+C1_container_baseline       "MPICH image                                                nothing bound"               0              ran_correctly     True
+C2_container_bind_one_so    "host libmpi.so.40 bound over the image's libmpich.so.12"  127                           loader_error   False             
+C3_container_bind_host_mpi  "host Open MPI library set bound                            LD_LIBRARY_PATH set"         139            segfault          False

@@ -1,0 +1,8 @@
+$ bash -c clang --version; opt --version | head -3; llc --version | head -3; gcc --version | head -1; nvcc --version; hipcc --version
+bash: line 1: clang: command not found
+bash: line 1: opt: command not found
+bash: line 1: llc: command not found
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+bash: line 1: nvcc: command not found
+bash: line 1: hipcc: command not found
+[exit 127]

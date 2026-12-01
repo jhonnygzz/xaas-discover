@@ -1,0 +1,16 @@
+$ apptainer exec --bind /home/cc/xaas-discover/results/mpi_transport/container-cpu-mi100-01_single_20261201T154907Z/build/hostmpi:/opt/hostmpi --bind /usr/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu --bind /etc/openmpi:/etc/openmpi --env LD_LIBRARY_PATH=/opt/hostmpi /home/cc/xaas-discover/results/mpi_transport/container-cpu-mi100-01_single_20261201T154907Z/build/mpich_container.sif /opt/mpi_hello
+
+[container-cpu-mi100-01:84463] mca_base_component_repository_open: unable to open mca_mtl_psm: libpsm_infinipath.so.1: cannot open shared object file: No such file or directory (ignored)
+[container-cpu-mi100-01:84463] *** Process received signal ***
+[container-cpu-mi100-01:84463] Signal: Segmentation fault (11)
+[container-cpu-mi100-01:84463] Signal code: Address not mapped (1)
+[container-cpu-mi100-01:84463] Failing at address: 0x440000e8
+[container-cpu-mi100-01:84463] [ 0] /lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x714055c45330]
+[container-cpu-mi100-01:84463] [ 1] /opt/hostmpi/libmpich.so.12(MPI_Comm_rank+0x3c)[0x71405606c73c]
+[container-cpu-mi100-01:84463] [ 2] /opt/mpi_hello(+0x124f)[0x5add2cb9924f]
+[container-cpu-mi100-01:84463] [ 3] /lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca)[0x714055c2a1ca]
+[container-cpu-mi100-01:84463] [ 4] /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x714055c2a28b]
+[container-cpu-mi100-01:84463] [ 5] /opt/mpi_hello(+0x1145)[0x5add2cb99145]
+[container-cpu-mi100-01:84463] *** End of error message ***
+timeout: the monitored command dumped core
+[exit 139]

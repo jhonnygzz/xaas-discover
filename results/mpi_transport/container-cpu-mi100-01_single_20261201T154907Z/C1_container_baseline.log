@@ -1,0 +1,4 @@
+$ apptainer run /home/cc/xaas-discover/results/mpi_transport/container-cpu-mi100-01_single_20261201T154907Z/build/mpich_container.sif
+
+rank 0/1: allreduce sum = 0
+[exit 0]
