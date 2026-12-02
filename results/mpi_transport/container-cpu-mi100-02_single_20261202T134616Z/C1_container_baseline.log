@@ -1,0 +1,4 @@
+$ env UCX_TLS=rc,ud,dc,sm UCX_NET_DEVICES=mlx5_0:1 apptainer run /home/cc/xaas-discover/results/mpi_transport/container-cpu-mi100-02_single_20261202T134616Z/build/mpich_container.sif
+
+rank 0/1: allreduce sum = 0
+[exit 0]

@@ -1,0 +1,3 @@
+libmpi.so.40 = /lib/x86_64-linux-gnu/libmpi.so.40
+libmpich.so.12 = /lib/x86_64-linux-gnu/libmpich.so.12
+container libmpich.so.12 = /lib/x86_64-linux-gnu/libmpich.so.12

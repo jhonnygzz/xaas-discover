@@ -1,0 +1,16 @@
+$ env UCX_TLS=rc,ud,dc,sm UCX_NET_DEVICES=mlx5_0:1 LD_PRELOAD=/lib/x86_64-linux-gnu/libmpi.so.40 /home/cc/xaas-discover/results/mpi_transport/container-cpu-mi100-02_single_20261202T134616Z/build/mpi_hello_mpich
+
+[container-cpu-mi100-02:86985:0:86985] Caught signal 11 (Segmentation fault: address not mapped to object at address 0x440000e8)
+==== backtrace (tid:  86985) ====
+ 0  /lib/x86_64-linux-gnu/libucs.so.0(ucs_handle_error+0x2ec) [0x7dae1a45564c]
+ 1  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d34d) [0x7dae1a45734d]
+ 2  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d51d) [0x7dae1a45751d]
+ 3  /lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x7dae1a245330]
+ 4  /lib/x86_64-linux-gnu/libmpi.so.40(MPI_Comm_rank+0x3c) [0x7dae1ce5b73c]
+ 5  /home/cc/xaas-discover/results/mpi_transport/container-cpu-mi100-02_single_20261202T134616Z/build/mpi_hello_mpich(+0x124f) [0x64631664024f]
+ 6  /lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7dae1a22a1ca]
+ 7  /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7dae1a22a28b]
+ 8  /home/cc/xaas-discover/results/mpi_transport/container-cpu-mi100-02_single_20261202T134616Z/build/mpi_hello_mpich(+0x1145) [0x646316640145]
+=================================
+timeout: the monitored command dumped core
+[exit 139]

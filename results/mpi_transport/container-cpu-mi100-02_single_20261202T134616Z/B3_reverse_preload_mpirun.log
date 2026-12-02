@@ -1,0 +1,9 @@
+$ env UCX_TLS=rc,ud,dc,sm UCX_NET_DEVICES=mlx5_0:1 mpirun.mpich -np 2 -genv LD_PRELOAD /lib/x86_64-linux-gnu/libmpich.so.12 /home/cc/xaas-discover/results/mpi_transport/container-cpu-mi100-02_single_20261202T134616Z/build/mpi_hello_openmpi
+
+Abort(1007250181) on node 0: Fatal error in internal_Comm_rank: Invalid communicator, error stack:
+internal_Comm_rank(30212): MPI_Comm_rank(comm=0xeba92220, rank=0x7ffd82bd5228) failed
+internal_Comm_rank(30166): Invalid communicator
+Abort(269052677) on node 0: Fatal error in internal_Comm_rank: Invalid communicator, error stack:
+internal_Comm_rank(30212): MPI_Comm_rank(comm=0x8812e220, rank=0x7ffef6550208) failed
+internal_Comm_rank(30166): Invalid communicator
+[exit 5]
