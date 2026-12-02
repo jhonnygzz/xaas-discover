@@ -18,6 +18,13 @@ MPI families) is the most informative; a Haswell node and, if available, an
 NVIDIA node add the other cases.  If `~/venv` with llvmlite exists, activate
 it first (`. ~/venv/bin/activate`) so xaas-discover uses its LLVM path.
 
+On Perlmutter (the module environment XaaS was written for), from the
+repository root on a login node after `git pull`:
+
+```bash
+sbatch -A <NERSC project> experiments/xaas_compare/perlmutter_compare.sbatch
+```
+
 Results: `results/xaas_compare/<host>_<UTC time>/` with
 `xaas_system_info.json`, `xaas_stdout.txt`, `xaas_version.txt`,
 `xaas_discover.json`, `env/`, and `summary.txt` (the table).

@@ -310,6 +310,46 @@ finally:
     rs.subprocess.run = _orig_run
 
 # ---------------------------------------------------------------------------
+# 6. No mpirun: identify MPI from the compiler wrapper (Cray, srun systems)
+# ---------------------------------------------------------------------------
+
+section("6. MPI behind a compiler wrapper, no mpirun (Cray MPICH, Slurm)")
+import os, tempfile, shutil as _sh  # noqa: E402
+import xaas_discover.mpi.detect as md  # noqa: E402
+
+_tmp = tempfile.mkdtemp()
+try:
+    cray_bin = os.path.join(_tmp, "opt/cray/pe/mpich/9.1.0/ofi/gnu/12.3/bin")
+    os.makedirs(cray_bin); os.makedirs(os.path.join(cray_bin, "../lib"))
+    open(os.path.join(cray_bin, "mpicc"), "w").close()
+    impl, abi, ver, how = md._classify_from_wrapper(os.path.join(cray_bin, "mpicc"))
+    check("Cray MPICH recognised by its path", impl == "cray-mpich" and abi == "mpich-abi", str((impl, abi)))
+    check("version from the path, not the compiler", ver == "9.1.0", str(ver))
+
+    _orig = md._run
+    md._run = lambda cmd, **kw: "gcc (GCC) 14.3.0"
+    gen_bin = os.path.join(_tmp, "usr/local/mpi/bin"); os.makedirs(gen_bin)
+    os.makedirs(os.path.join(_tmp, "usr/local/mpi/lib"))
+    open(os.path.join(gen_bin, "mpicc"), "w").close()
+    real12 = next((p for p in ("/usr/lib/x86_64-linux-gnu/libmpich.so.12",) if os.path.exists(p)), None)
+    if real12:
+        _sh.copy(os.path.realpath(real12), os.path.join(_tmp, "usr/local/mpi/lib/libmpich.so.12"))
+        impl, abi, ver, how = md._classify_from_wrapper(os.path.join(gen_bin, "mpicc"))
+        check("generic MPICH from its library SONAME", (impl, abi) == ("mpich", "mpich-abi"), str((impl, abi, how)))
+        check("compiler version not taken as MPI version", ver is None, str(ver))
+    else:
+        skip("generic MPICH from its library SONAME", "no libmpich.so.12 on this host")
+
+    md._run = lambda cmd, **kw: "cxi:\n    version: 0.1\nofi_rxm:\n    version: 203.10\ntcp:\n"
+    check("fi_info --list parsed to provider names", md._detect_fabric_providers() == ["cxi", "ofi_rxm", "tcp"],
+          str(md._detect_fabric_providers()))
+    md._run = _orig
+    from xaas_discover.mpi.resolve import family_of_soname as _f
+    check("Cray library SONAME is MPICH ABI", _f("libmpi_gnu_123.so.12") == "mpich-abi")
+finally:
+    _sh.rmtree(_tmp, ignore_errors=True)
+
+# ---------------------------------------------------------------------------
 # Summary
 # ---------------------------------------------------------------------------
 

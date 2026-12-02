@@ -164,6 +164,51 @@ def _classify_implementation(vendor_str: str) -> tuple[str | None, str | None]:
     return None, None
 
 
+def _classify_from_wrapper(mpicc: str) -> tuple[str | None, str | None, str | None, str]:
+    """
+    Identify the MPI behind a compiler wrapper when there is no mpirun to ask
+    (Cray systems launch with srun).  The wrapper's --version prints the
+    underlying compiler's version, not MPI's, so it is not used for the
+    version.  The family comes from the SONAME of the MPI library in the
+    wrapper's installation prefix; Cray MPICH is recognised by its path or by
+    the CRAY_MPICH_VERSION variable that its module sets.
+    Returns (implementation, abi_family, version, how).
+    """
+    from .resolve import family_of_soname, _soname   # local: avoid import cycle
+    real = os.path.realpath(mpicc)
+    prefix = os.path.dirname(os.path.dirname(real))
+    cray = "/cray/" in real or bool(os.environ.get("CRAY_MPICH_VERSION"))
+    m = re.search(r"/mpich/(\d+(?:\.\d+)+)/", real)
+    version = os.environ.get("CRAY_MPICH_VERSION") or (m.group(1) if m else None)
+
+    family = None
+    for libdir in ("lib", "lib64"):
+        d = os.path.join(prefix, libdir)
+        try:
+            names = sorted(os.listdir(d))
+        except OSError:
+            continue
+        for n in names:
+            if re.match(r"lib(mpi|mpich)(_[A-Za-z0-9]+)*\.so(\.\d+)*$", n):
+                family = family_of_soname(_soname(os.path.join(d, n), []))
+                if family:
+                    break
+        if family:
+            break
+
+    if cray:
+        return "cray-mpich", family or "mpich-abi", version, "by its path"
+    vendor = _run([mpicc, "--version"])
+    impl, abi = _classify_implementation(vendor)
+    if family == "openmpi":
+        return "openmpi", family, None, "by its library SONAME"
+    if family == "mpich-abi":
+        return impl if impl in ("mpich", "mvapich2", "intel-mpi") else "mpich", family, None, "by its library SONAME"
+    if impl:
+        return impl, abi, None, "by the wrapper's version string"
+    return None, None, None, ""
+
+
 def _extract_version(vendor_str: str) -> str | None:
     """
     Extract the first dotted version number from *vendor_str*.
@@ -185,8 +230,10 @@ def _detect_fabric_providers() -> list[str]:
     for line in output.splitlines():
         line = line.strip()
         # fi_info --list outputs one provider name per line; skip blank/comment.
-        if line and not line.startswith("#") and not line.startswith("provider"):
-            providers.append(line)
+        # Provider names end with ':' ("cxi:"); the indented "version: x"
+        # lines under them are not providers.
+        if line.endswith(":") and not line.startswith("#"):
+            providers.append(line[:-1])
     # Deduplicate while preserving order.
     seen: set[str] = set()
     result: list[str] = []
@@ -349,15 +396,19 @@ def detect_mpi() -> MpiInfo:
         # (can happen in some container setups where only the library is bind-mounted).
         mpicc = _find_binary("mpicc", "mpicxx")
         if mpicc:
-            info.warning = (
-                "No mpirun/mpiexec found, but mpicc was found at "
-                f"{mpicc}. MPI library may be present without a launcher."
-            )
-            vendor_str = _run([mpicc, "--version"])
-            impl, abi = _classify_implementation(vendor_str)
-            info.implementation = impl
-            info.abi_family     = abi
-            info.version        = _extract_version(vendor_str)
+            impl, abi, ver, how = _classify_from_wrapper(mpicc)
+            info.implementation, info.abi_family, info.version = impl, abi, ver
+            srun = _find_binary("srun")
+            if impl and srun:
+                # Cray and other Slurm systems launch MPI with srun.
+                info.mpirun_path = srun
+                info.warning = (f"No mpirun/mpiexec; {impl} identified {how} "
+                                f"from {mpicc}; launcher srun at {srun}.")
+            else:
+                info.warning = (
+                    "No mpirun/mpiexec found, but mpicc was found at "
+                    f"{mpicc}. MPI library may be present without a launcher."
+                    + (f" Identified {how} as {impl}." if impl else ""))
 
     # ---- Step 3: mpicc include paths (useful for cross-targeting) -------
     mpicc_path = _find_binary("mpicc")

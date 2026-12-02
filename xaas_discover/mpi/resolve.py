@@ -30,11 +30,13 @@ import subprocess
 from typing import Any
 
 _SONAME_FAMILY = (
-    (re.compile(r"^libmpich\.so\.12$"), "mpich-abi"),
-    (re.compile(r"^libmpi\.so\.12$"), "mpich-abi"),      # Intel MPI, Cray MPICH
-    (re.compile(r"^libmpi\.so\.40$"), "openmpi"),
     # MPI-5.0 standard ABI: the library must be named mpi_abi (Section 21.2.1).
     (re.compile(r"^libmpi_abi\.so(\.\d+)*$"), "mpi-abi"),
+    (re.compile(r"^libmpich\.so\.12$"), "mpich-abi"),
+    # Intel MPI (libmpi.so.12) and Cray MPICH (libmpi_gnu_123.so.12 and the
+    # like: one library per compiler, same MPICH ABI version 12).
+    (re.compile(r"^libmpi(_[A-Za-z0-9]+)*\.so\.12$"), "mpich-abi"),
+    (re.compile(r"^libmpi\.so\.40$"), "openmpi"),
 )
 # A file name that looks like an MPI library, before its SONAME is read.
 _MPI_NAME = re.compile(r"lib(mpi|mpich|mpi_abi)\.so")
