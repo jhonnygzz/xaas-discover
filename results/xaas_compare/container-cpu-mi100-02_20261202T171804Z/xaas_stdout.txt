@@ -1,0 +1,10 @@
+/bin/sh: 1: nvidia-smi: not found
+strings: '/lib64/libOpenCL.so.1': No such file
+/bin/sh: 1: clang: not found
+/bin/sh: 1: icc: not found
+/bin/sh: 1: icx: not found
+/bin/sh: 1: clang++: not found
+/bin/sh: 1: icpc: not found
+/bin/sh: 1: icpx: not found
+/bin/sh: 1: ifort: not found
+exit=0

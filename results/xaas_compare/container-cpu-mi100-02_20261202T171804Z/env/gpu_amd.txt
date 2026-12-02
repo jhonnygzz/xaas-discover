@@ -1,0 +1,19 @@
+$ bash -c rocm-smi --showproductname --showdriverversion; rocminfo | grep -E 'Name:|gfx' | head -20
+
+
+========================= ROCm System Management Interface =========================
+=========================== Version of System Component ============================
+Driver version: 6.8.0-151-generic
+====================================================================================
+=================================== Product Info ===================================
+GPU[0]		: Card series: 		Arcturus GL-XL [Instinct MI100]
+GPU[0]		: Card model: 		0x0c34
+GPU[0]		: Card vendor: 		Advanced Micro Devices, Inc. [AMD/ATI]
+GPU[0]		: Card SKU: 		D3431601
+GPU[1]		: Card series: 		Arcturus GL-XL [Instinct MI100]
+GPU[1]		: Card model: 		0x0c34
+GPU[1]		: Card vendor: 		Advanced Micro Devices, Inc. [AMD/ATI]
+GPU[1]		: Card SKU: 		D3431601
+====================================================================================
+=============================== End of ROCm SMI Log ================================
+bash: line 1: rocminfo: command not found

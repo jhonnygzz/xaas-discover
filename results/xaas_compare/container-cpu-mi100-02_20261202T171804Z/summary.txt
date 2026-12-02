@@ -1,0 +1,12 @@
+fact                         | XaaS system_discovery | xaas-discover
+CPU model                    | AMD EPYC 7763 64-Core Processor | AMD EPYC 7763 64-Core Processor
+CPU target for the compiler  | not reported | znver3 (flag_table)
+Vector extensions            | avx2, avx, sse4_2, sse4_1, ssse3, sse2, sse | 44 LLVM features
+NVIDIA GPUs (nvidia-smi)     | none | none
+AMD GPUs                     | none | Arcturus GL-XL [Instinct MI100] gfx908 via kfd_sysfs; Arcturus GL-XL [Instinct MI100] gfx908 via kfd_sysfs
+GPU listed by lspci          | 159 | --
+fp64:fp32 ratio              | not reported | 1:2
+MPI found                    | {"No MPI Found": {"None": "No MPI shared libraries detected in LD_LIBRARY_PATH"}} | openmpi 4.1.6 at /usr/bin/mpirun
+MPI ABI family               | not reported | openmpi
+InfiniBand devices           | not reported | rocep65s0f0, rocep65s0f1, mlx5_0
+Open MPI PML setting         | not reported | ^ucx (/etc/openmpi/openmpi-mca-params.conf)
