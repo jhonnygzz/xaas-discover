@@ -12,7 +12,7 @@
 #   IBDEV=mlx5_0 ./experiments/mpi_transport/run_mpi_single_node.sh
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/../.." && pwd)"
-IBDEV="${IBDEV:-mlx5_0}"
+IBDEV="${IBDEV:-$("$(dirname "$0")/../../tools/ib_active_dev.sh" 2>/dev/null || echo mlx5_0)}"
 HOST="$(hostname -s)"; STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 OUT="${OUT:-$REPO/results/mpi_transport/${HOST}_single_${STAMP}}"
 mkdir -p "$OUT/build"
@@ -77,6 +77,10 @@ runcase B3_reverse_preload_mpirun "same under mpirun.mpich" "$B/mpi_hello_openmp
   env "${TRANSPORT[@]}" mpirun.mpich -np 2 -genv LD_PRELOAD "$LIBMPICH12" "$B/mpi_hello_openmpi"
 
 # ---- C: Apptainer ----------------------------------------------------------
+# The same transports are forced inside the container (Apptainer passes the
+# host environment through), so that the baseline cannot fail in UCX's
+# automatic device selection: on the MI100 nodes, whose RoCE adapters are also
+# visible, the unforced baseline failed creating an RC queue pair (Dec 1).
 if command -v apptainer >/dev/null; then
   SIF="$B/mpich_container.sif"
   apptainer build --force "$SIF" "$HERE/mpich_container.def" > "$OUT/apptainer_build.log" 2>&1
@@ -84,9 +88,9 @@ if command -v apptainer >/dev/null; then
   echo "container libmpich.so.12 = $CPATH12" >> "$OUT/libraries.txt"
   apptainer exec "$SIF" cat "$CPATH12" > "$B/c_libmpich.so.12"   # the image's own library, for the check
   runcase C1_container_baseline "MPICH image, nothing bound" /opt/mpi_hello "$B/c_libmpich.so.12" "apptainer exec $SIF" "" -- \
-    apptainer run "$SIF"
+    env "${TRANSPORT[@]}" apptainer run "$SIF"
   runcase C2_container_bind_one_so "host libmpi.so.40 bound over the image's libmpich.so.12" /opt/mpi_hello "$LIBMPI40" "apptainer exec --bind $LIBMPI40:$CPATH12 $SIF" "" -- \
-    apptainer exec --bind "$LIBMPI40:$CPATH12" "$SIF" /opt/mpi_hello
+    env "${TRANSPORT[@]}" apptainer exec --bind "$LIBMPI40:$CPATH12" "$SIF" /opt/mpi_hello
   # C3: the whole host Open MPI library set, as a hybrid-model site would bind it
   HM="$B/hostmpi"; mkdir -p "$HM"
   cp -L "$LIBMPI40" "$HM/libmpich.so.12"          # the name the binary asks for
@@ -95,7 +99,7 @@ if command -v apptainer >/dev/null; then
   ls "$HM" > "$OUT/hostmpi_contents.txt"
   OMPIDIR="$(dirname "$(readlink -f "$LIBMPI40")")"
   runcase C3_container_bind_host_mpi "host Open MPI library set bound, LD_LIBRARY_PATH set" /opt/mpi_hello "$LIBMPI40" "apptainer exec --bind $HM:/opt/hostmpi --bind $OMPIDIR:$OMPIDIR --bind /etc/openmpi:/etc/openmpi --env LD_LIBRARY_PATH=/opt/hostmpi $SIF" "" -- \
-    apptainer exec --bind "$HM:/opt/hostmpi" --bind "$OMPIDIR:$OMPIDIR" --bind /etc/openmpi:/etc/openmpi \
+    env "${TRANSPORT[@]}" apptainer exec --bind "$HM:/opt/hostmpi" --bind "$OMPIDIR:$OMPIDIR" --bind /etc/openmpi:/etc/openmpi \
       --env LD_LIBRARY_PATH=/opt/hostmpi "$SIF" /opt/mpi_hello
 else
   echo "apptainer not installed: step C skipped" > "$OUT/apptainer_skipped.txt"

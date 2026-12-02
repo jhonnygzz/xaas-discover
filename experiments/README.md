@@ -93,6 +93,15 @@ first Chapter 5 measurement used.  Same five configurations and the same
    single-node script now lets the check find the loaded library itself
    (column `check_compatible`) and keeps the told verdict as `check_told`; the
    AMD probe now reads the GPU's gfx target from the driver's sysfs files.
+3c. Before step 4, on **each** MI100: `./tools/ib_active_dev.sh`.  It must print a
+   device name (it lists every RDMA device's link layer and port state).  If a
+   node prints nothing and shows its InfiniBand port as `INIT`, the subnet
+   manager has not activated it: wait 5 minutes and check again; if it is still
+   `INIT`, reboot that node (`sudo reboot`, about 10 minutes on bare metal) and
+   check again; if it is still `INIT` after the reboot, open a Chameleon help
+   desk ticket with the `ibstat` output.  The two-node script now finds each
+   node's device by itself, so different names (`mlx5_0`, `ibp161s0`) are fine,
+   and its pre-flight stops with a clear message if either port is not ACTIVE.
 4. On the first MI100, in `tmux`:
    `REPS=10 ./experiments/mpi_transport/run_mpi_two_node.sh <new-mi100-ip>`.  Push.
 

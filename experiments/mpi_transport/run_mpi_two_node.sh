@@ -19,7 +19,9 @@ HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(cd "$HERE/../.." && pwd)"
 REPS="${REPS:-10}"
 SELF_IP="$(ip route get "$PEER" | awk '{for(i=1;i<=NF;i++) if($i=="src") print $(i+1); exit}')"
 IFACE="$(ip route get "$PEER" | awk '{for(i=1;i<=NF;i++) if($i=="dev") print $(i+1); exit}')"
-IBDEV="${IBDEV:-$(ibv_devices | awk 'NR>2{print $1; exit}')}"
+# The active InfiniBand device on each node; names can differ between nodes.
+IBDEV="${IBDEV:-$("$REPO/tools/ib_active_dev.sh" 2>/dev/null)}"
+PEERDEV="${PEERDEV:-$(ssh -o BatchMode=yes "$1" "$REPO/tools/ib_active_dev.sh" 2>/dev/null)}"
 PEERHOST="$(ssh -o BatchMode=yes "$PEER" hostname -s 2>/dev/null || echo unreachable)"
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 OUT="${OUT:-$REPO/results/mpi_transport/$(hostname -s)-${PEERHOST}_pair_${STAMP}}"
@@ -30,7 +32,11 @@ BW="$(find "$HOME/osu" -name osu_bw | head -1)"
 # ---- 1. pre-flight ---------------------------------------------------------
 {
   echo "node1 $(hostname -s) $SELF_IP via $IFACE; node2 $PEERHOST $PEER"
-  echo "ib device: $IBDEV"
+  echo "ib device: node1 ${IBDEV:-NONE}, node2 ${PEERDEV:-NONE}"
+  "$REPO/tools/ib_active_dev.sh" >/dev/null 2>/tmp/ibdev1.$$ ; sed 's/^/  node1 /' /tmp/ibdev1.$$; rm -f /tmp/ibdev1.$$
+  ssh "$PEER" "$REPO/tools/ib_active_dev.sh 2>&1 >/dev/null" | sed 's/^/  node2 /'
+  [ -z "$IBDEV" ] && echo "FAIL: node1 has no ACTIVE InfiniBand port (see states above; INIT means the subnet manager has not activated it)"
+  [ -z "$PEERDEV" ] && echo "FAIL: node2 has no ACTIVE InfiniBand port (see states above)"
   echo "osu_latency: $LAT"; echo "osu_bw: $BW"
   [ "$PEERHOST" = unreachable ] && echo "FAIL: no passwordless SSH to $PEER"
   ssh "$PEER" test -x "$LAT" && echo "OSU present on node2" || echo "FAIL: OSU missing on node2 at $LAT"
@@ -40,8 +46,11 @@ BW="$(find "$HOME/osu" -name osu_bw | head -1)"
     || echo "FAIL: TCP blocked; open the firewall as in Appendix A (firewall-cmd rich rule)"
   wait
   echo "link speed of $IFACE: $(cat /sys/class/net/$IFACE/speed 2>/dev/null) Mb/s"
+  echo "-- all network interfaces on node1 (TCP may use any of them)"
+  for i in /sys/class/net/*; do n=$(basename $i); [ "$n" = lo ] && continue
+    echo "  $n $(cat $i/operstate 2>/dev/null) $(cat $i/speed 2>/dev/null || echo ?) Mb/s $(ip -4 -br addr show $n | awk '{print $3}')"; done
   ethtool "$IFACE" 2>/dev/null | grep -i speed
-  ibstat "$IBDEV" | grep -E "State|Rate|SM lid|Base lid|Link layer"
+  [ -n "$IBDEV" ] && ibstat "$IBDEV" | grep -E "State|Rate|SM lid|Base lid|Link layer"
   echo "-- node2 ibstat"; ssh "$PEER" "ibstat | grep -E 'State|Rate|SM lid|Base lid|Link layer'"
   echo "-- UCX devices"; ucx_info -d | grep -E "Transport|Device" | sort -u
 } 2>&1 | tee "$OUT/preflight.txt"
@@ -64,7 +73,10 @@ PY
 UCXTLS="rc,ud,sm,self"                 # ConnectX-3 (mlx4) has no dc transport
 declare -A CFG
 CFG[default]=""
-CFG[ucx_ib]="--mca pml ucx -x UCX_NET_DEVICES=$IBDEV:1 -x UCX_TLS=$UCXTLS"
+# One device list for both ranks: UCX warns about, and skips, a listed device
+# that is absent on its node, so differing names on the two nodes still work.
+NETDEVS="$IBDEV:1"; [ "$PEERDEV" != "$IBDEV" ] && NETDEVS="$IBDEV:1,$PEERDEV:1"
+CFG[ucx_ib]="--mca pml ucx -x UCX_NET_DEVICES=$NETDEVS -x UCX_TLS=$UCXTLS"
 CFG[ucx_auto]="--mca pml ucx"
 CFG[ucx_tcp]="--mca pml ucx --mca pml_ucx_tls any -x UCX_TLS=tcp,self"
 CFG[ob1_openib]="--mca pml ob1 --mca btl openib,vader,self --mca btl_openib_allow_ib 1"
