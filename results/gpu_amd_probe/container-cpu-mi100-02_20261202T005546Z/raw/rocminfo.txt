@@ -1,0 +1,3 @@
+$ rocminfo
+./experiments/gpu_amd_probe/run_amd_probe.sh: line 19: rocminfo: command not found
+exit=127

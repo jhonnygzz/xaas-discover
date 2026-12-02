@@ -1,0 +1,34 @@
+$ mpirun.openmpi -np 2 --mca pml ucx -x UCX_TLS=rc,ud,dc,sm -x UCX_NET_DEVICES=mlx5_0:1 -x LD_PRELOAD=/lib/x86_64-linux-gnu/libmpi.so.40 /home/cc/xaas-discover/results/mpi_transport/container-cpu-mi100-02_single_20261202T003959Z/build/mpi_hello_mpich
+
+[container-cpu-mi100-02:46210:0:46210] Caught signal 11 (Segmentation fault: address not mapped to object at address 0x440000e8)
+[container-cpu-mi100-02:46206:0:46206] Caught signal 11 (Segmentation fault: address not mapped to object at address 0x440000e8)
+==== backtrace (tid:  46210) ====
+ 0  /lib/x86_64-linux-gnu/libucs.so.0(ucs_handle_error+0x2ec) [0x7d3bcb3c564c]
+ 1  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d34d) [0x7d3bcb3c734d]
+ 2  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d51d) [0x7d3bcb3c751d]
+ 3  /lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x7d3bcb845330]
+ 4  /lib/x86_64-linux-gnu/libmpi.so.40(MPI_Comm_rank+0x3c) [0x7d3bce4bf73c]
+==== backtrace (tid:  46206) ====
+ 0  /lib/x86_64-linux-gnu/libucs.so.0(ucs_handle_error+0x2ec) [0x72ab7da6264c]
+ 1  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d34d) [0x72ab7da6434d]
+ 2  /lib/x86_64-linux-gnu/libucs.so.0(+0x2d51d) [0x72ab7da6451d]
+ 5  /home/cc/xaas-discover/results/mpi_transport/container-cpu-mi100-02_single_20261202T003959Z/build/mpi_hello_mpich(+0x124f) [0x58b93027f24f]
+ 6  /lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7d3bcb82a1ca]
+ 7  /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7d3bcb82a28b]
+ 8  /home/cc/xaas-discover/results/mpi_transport/container-cpu-mi100-02_single_20261202T003959Z/build/mpi_hello_mpich(+0x1145) [0x58b93027f145]
+=================================
+ 3  /lib/x86_64-linux-gnu/libc.so.6(+0x45330) [0x72ab7dc45330]
+ 4  /lib/x86_64-linux-gnu/libmpi.so.40(MPI_Comm_rank+0x3c) [0x72ab808ee73c]
+ 5  /home/cc/xaas-discover/results/mpi_transport/container-cpu-mi100-02_single_20261202T003959Z/build/mpi_hello_mpich(+0x124f) [0x63fdf8ff124f]
+ 6  /lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x72ab7dc2a1ca]
+ 7  /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x72ab7dc2a28b]
+ 8  /home/cc/xaas-discover/results/mpi_transport/container-cpu-mi100-02_single_20261202T003959Z/build/mpi_hello_mpich(+0x1145) [0x63fdf8ff1145]
+=================================
+--------------------------------------------------------------------------
+Primary job  terminated normally, but 1 process returned
+a non-zero exit code. Per user-direction, the job has been aborted.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+mpirun.openmpi noticed that process rank 1 with PID 0 on node container-cpu-mi100-02 exited on signal 11 (Segmentation fault).
+--------------------------------------------------------------------------
+[exit 139]

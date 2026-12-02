@@ -1,0 +1,78 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  hsa-rocr librocm-smi64-1 rocm-core rocprofiler-register
+Recommended packages:
+  libdrm-amdgpu-amdgpu1
+The following NEW packages will be installed:
+  hsa-rocr librocm-smi64-1 rocm-core rocm-smi rocminfo rocprofiler-register
+0 upgraded, 6 newly installed, 0 to remove and 47 not upgraded.
+1 not fully installed or removed.
+Need to get 2327 kB of archives.
+After this operation, 18.3 MB of additional disk space will be used.
+Get:1 http://nova.clouds.archive.ubuntu.com/ubuntu noble/universe amd64 librocm-smi64-1 amd64 5.7.0-1 [309 kB]
+Get:2 https://repo.radeon.com/rocm/apt/7.2.4 noble/main amd64 rocm-core amd64 7.2.4.70204-93~24.04 [32.7 kB]
+Get:3 https://repo.radeon.com/rocm/apt/7.2.4 noble/main amd64 rocprofiler-register amd64 0.6.0.70204-93~24.04 [243 kB]
+Get:4 https://repo.radeon.com/rocm/apt/7.2.4 noble/main amd64 hsa-rocr amd64 1.18.0.70204-93~24.04 [1661 kB]
+Get:5 https://repo.radeon.com/rocm/apt/7.2.4 noble/main amd64 rocminfo amd64 1.0.0.70204-93~24.04 [28.5 kB]
+Get:6 http://nova.clouds.archive.ubuntu.com/ubuntu noble/universe amd64 rocm-smi amd64 5.7.0-1 [52.9 kB]
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+dpkg-preconfigure: unable to re-open stdin: 
+Fetched 2327 kB in 1s (3973 kB/s)
+Selecting previously unselected package rocm-core.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 103148 files and directories currently installed.)
+Preparing to unpack .../0-rocm-core_7.2.4.70204-93~24.04_amd64.deb ...
+Unpacking rocm-core (7.2.4.70204-93~24.04) ...
+Selecting previously unselected package rocprofiler-register.
+Preparing to unpack .../1-rocprofiler-register_0.6.0.70204-93~24.04_amd64.deb ...
+Unpacking rocprofiler-register (0.6.0.70204-93~24.04) ...
+Selecting previously unselected package hsa-rocr.
+Preparing to unpack .../2-hsa-rocr_1.18.0.70204-93~24.04_amd64.deb ...
+Pre-install check for ROCr.
+Unpacking hsa-rocr (1.18.0.70204-93~24.04) ...
+Selecting previously unselected package librocm-smi64-1.
+Preparing to unpack .../3-librocm-smi64-1_5.7.0-1_amd64.deb ...
+Unpacking librocm-smi64-1 (5.7.0-1) ...
+Selecting previously unselected package rocm-smi.
+Preparing to unpack .../4-rocm-smi_5.7.0-1_amd64.deb ...
+Unpacking rocm-smi (5.7.0-1) ...
+Selecting previously unselected package rocminfo.
+Preparing to unpack .../5-rocminfo_1.0.0.70204-93~24.04_amd64.deb ...
+Unpacking rocminfo (1.0.0.70204-93~24.04) ...
+Setting up amdgpu-dkms (1:6.16.13.30300400-2341068.24.04) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+Removing old amdgpu-6.16.13-2341068.24.04 DKMS files...
+Deleting module amdgpu-6.16.13-2341068.24.04 completely from the DKMS tree.
+Loading new amdgpu-6.16.13-2341068.24.04 DKMS files...
+Building for 6.8.0-151-generic
+Building for architecture x86_64
+Building initial module for 6.8.0-151-generic
+ERROR: Cannot create report: [Errno 17] File exists: '/var/crash/amdgpu-dkms.0.crash'
+Error! Bad return status for module build on kernel: 6.8.0-151-generic (x86_64)
+Consult /var/lib/dkms/amdgpu/6.16.13-2341068.24.04/build/make.log for more information.
+dpkg: error processing package amdgpu-dkms (--configure):
+ installed amdgpu-dkms package post-installation script subprocess returned error exit status 10
+Setting up rocm-core (7.2.4.70204-93~24.04) ...
+update-alternatives: using /opt/rocm-7.2.4 to provide /opt/rocm (rocm) in auto mode
+Setting up rocprofiler-register (0.6.0.70204-93~24.04) ...
+Setting up librocm-smi64-1 (5.7.0-1) ...
+Setting up hsa-rocr (1.18.0.70204-93~24.04) ...
+Setting up rocm-smi (5.7.0-1) ...
+Setting up rocminfo (1.0.0.70204-93~24.04) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+Errors were encountered while processing:
+ amdgpu-dkms
+needrestart is being skipped since dpkg has failed
+E: Sub-process /usr/bin/dpkg returned an error code (1)

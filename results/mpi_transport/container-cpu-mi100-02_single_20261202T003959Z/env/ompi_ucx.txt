@@ -1,0 +1,14 @@
+$ bash -c ompi_info | grep -i -E 'ucx|pml|btl'
+  Configure command line: '--build=x86_64-linux-gnu' '--prefix=/usr' '--includedir=${prefix}/include' '--mandir=${prefix}/share/man' '--infodir=${prefix}/share/info' '--sysconfdir=/etc' '--localstatedir=/var' '--disable-option-checking' '--disable-silent-rules' '--libdir=${prefix}/lib/x86_64-linux-gnu' '--runstatedir=/run' '--disable-maintainer-mode' '--disable-dependency-tracking' '--disable-silent-rules' '--disable-wrapper-runpath' '--with-package-string=Debian OpenMPI' '--with-verbs' '--with-libfabric' '--with-psm' '--with-psm2' '--with-ucx' '--with-pmix=/usr/lib/x86_64-linux-gnu/pmix2' '--with-jdk-dir=/usr/lib/jvm/default-java' '--enable-mpi-java' '--enable-opal-btl-usnic-unit-tests' '--with-libevent=external' '--with-hwloc=external' '--disable-silent-rules' '--enable-mpi-cxx' '--enable-ipv6' '--with-devel-headers' '--with-slurm' '--with-sge' '--without-tm' '--sysconfdir=/etc/openmpi' '--libdir=${prefix}/lib/x86_64-linux-gnu/openmpi/lib' '--includedir=${prefix}/lib/x86_64-linux-gnu/openmpi/include' 'FC=gfortran'
+                 MCA btl: openib (MCA v2.1.0, API v3.1.0, Component v4.1.6)
+                 MCA btl: ofi (MCA v2.1.0, API v3.1.0, Component v4.1.6)
+                 MCA btl: tcp (MCA v2.1.0, API v3.1.0, Component v4.1.6)
+                 MCA btl: self (MCA v2.1.0, API v3.1.0, Component v4.1.6)
+                 MCA btl: vader (MCA v2.1.0, API v3.1.0, Component v4.1.6)
+                MCA fbtl: posix (MCA v2.1.0, API v2.0.0, Component v4.1.6)
+                 MCA osc: ucx (MCA v2.1.0, API v3.0.0, Component v4.1.6)
+                 MCA pml: v (MCA v2.1.0, API v2.0.0, Component v4.1.6)
+                 MCA pml: cm (MCA v2.1.0, API v2.0.0, Component v4.1.6)
+                 MCA pml: ob1 (MCA v2.1.0, API v2.0.0, Component v4.1.6)
+                 MCA pml: ucx (MCA v2.1.0, API v2.0.0, Component v4.1.6)
+                 MCA pml: monitoring (MCA v2.1.0, API v2.0.0, Component v4.1.6)

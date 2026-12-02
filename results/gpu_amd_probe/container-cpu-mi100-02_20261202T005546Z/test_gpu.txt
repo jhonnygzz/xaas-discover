@@ -1,0 +1,39 @@
+
+1. New driver: compute_cap from nvidia-smi
+  PASS  one GPU
+  PASS  compute cap 5.2
+  PASS  source nvidia-smi
+  PASS  ratio 1:32 (weak)
+
+2. Old driver (K80, 470): compute_cap rejected, CUDA driver answers
+  PASS  two GPUs
+  PASS  compute cap 3.7 on both
+  PASS  source cuda_driver
+  PASS  ratio 1:3 (strong)
+
+3. Old driver, no libcuda: product-name fallback
+  PASS  compute cap 3.7 from name
+  PASS  source name_table
+
+4. Name table does not confuse A100 with A10
+  PASS  A100 -> 8.0
+  PASS  A10 -> 8.6
+  PASS  unknown -> None
+
+5. AMD: gfx name from rocm-smi decides the architecture
+  PASS  one AMD GPU (warning line skipped)
+  PASS  cdna1 from gfx908
+  PASS  arch_source gfx_version
+  PASS  ratio 1:2
+
+6a. AMD: no gfx in rocm-smi, KFD sysfs answers (no render group needed)
+  PASS  cdna1 via kfd_sysfs for both cards
+
+6. AMD: no gfx in rocm-smi, rocminfo answers
+  PASS  cdna1 via rocminfo
+
+7. AMD: neither gfx source, product name fallback; unknown gfx stays unknown
+  PASS  cdna1 from name
+  PASS  gfx942 not guessed
+
+All tests passed.

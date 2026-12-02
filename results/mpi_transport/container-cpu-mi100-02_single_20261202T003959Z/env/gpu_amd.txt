@@ -1,0 +1,3 @@
+$ bash -c rocm-smi --showproductname --showdriverversion; rocminfo | grep -E 'Name:|gfx' | head -20
+bash: line 1: rocm-smi: command not found
+bash: line 1: rocminfo: command not found

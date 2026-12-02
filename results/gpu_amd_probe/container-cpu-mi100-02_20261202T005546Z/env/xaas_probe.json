@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.1",
+  "hostname": "container-cpu-mi100-02",
+  "os": "Linux 6.8.0-151-generic",
+  "python": "3.12.3",
+  "cpu": {
+    "status": "ok",
+    "vendor": "AuthenticAMD",
+    "model_name": "AMD EPYC 7763 64-Core Processor",
+    "architecture": "x86_64",
+    "llvm_cpu": "znver3",
+    "llvm_features": "+adx,+aes,+avx,+avx2,+bmi,+bmi2,+clflushopt,+clwb,+clzero,+cmov,+cx8,+cx16,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+mwaitx,+pclmul,+pku,+popcnt,+prfchw,+rdpid,+rdpru,+rdrnd,+rdseed,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+vaes,+vpclmulqdq,+wbnoinvd,+x87,+xsave,+xsavec,+xsaveopt,+xsaves",
+    "detection_source": "flag_table",
+    "table_cpu_crosscheck": "znver3",
+    "paths_agree": true,
+    "fallback_reason": "ModuleNotFoundError: No module named 'llvmlite'"
+  },
+  "gpu": {
+    "status": "ok",
+    "vendor": "AMD",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "Arcturus GL-XL [Instinct MI100]",
+        "vendor": "AMD",
+        "compute_cap": "cdna1",
+        "gfx": "gfx908",
+        "arch_source": "kfd_sysfs",
+        "memory": "34342961152",
+        "architecture": "AMD CDNA1",
+        "fp64_fp32_ratio": "1:2",
+        "fp64_fp32_ratio_f": 0.5,
+        "has_tensor_cores": false,
+        "tensor_core_formats": [],
+        "fp_recommendation": "OK [AMD CDNA1]: fp64/fp32 ratio is 1:2. fp64 workloads are well-supported on this hardware."
+      },
+      {
+        "index": 1,
+        "name": "Arcturus GL-XL [Instinct MI100]",
+        "vendor": "AMD",
+        "compute_cap": "cdna1",
+        "gfx": "gfx908",
+        "arch_source": "kfd_sysfs",
+        "memory": "34342961152",
+        "architecture": "AMD CDNA1",
+        "fp64_fp32_ratio": "1:2",
+        "fp64_fp32_ratio_f": 0.5,
+        "has_tensor_cores": false,
+        "tensor_core_formats": [],
+        "fp_recommendation": "OK [AMD CDNA1]: fp64/fp32 ratio is 1:2. fp64 workloads are well-supported on this hardware."
+      }
+    ]
+  },
+  "mpi": {
+    "status": "ok",
+    "implementation": "openmpi",
+    "version": "4.1.6",
+    "abi_family": "openmpi",
+    "mpirun_path": "/usr/bin/mpirun",
+    "fabric_providers": [],
+    "ib_devices": [
+      "rocep65s0f0",
+      "rocep65s0f1",
+      "mlx5_0"
+    ],
+    "has_ucx": true,
+    "network_interfaces": [
+      "enp65s0f0",
+      "eno12429",
+      "eno12419",
+      "eno12409",
+      "eno8403",
+      "eno12399",
+      "enp65s0f1",
+      "ibp161s0",
+      "eno8303"
+    ],
+    "ompi_pml_setting": "^ucx",
+    "ompi_pml_source": "/etc/openmpi/openmpi-mca-params.conf"
+  }
+}

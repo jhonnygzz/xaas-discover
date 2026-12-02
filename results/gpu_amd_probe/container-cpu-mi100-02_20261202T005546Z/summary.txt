@@ -1,0 +1,4 @@
+gpu status: ok | vendor: AMD | 
+  card0: Arcturus GL-XL [Instinct MI100] | gfx=gfx908 | arch=cdna1 (kfd_sysfs) | ratio=1:2 | OK [AMD CDNA1]: fp64/fp32 ratio is 1:2. fp64 workloads are well-supported on this hardware.
+  card1: Arcturus GL-XL [Instinct MI100] | gfx=gfx908 | arch=cdna1 (kfd_sysfs) | ratio=1:2 | OK [AMD CDNA1]: fp64/fp32 ratio is 1:2. fp64 workloads are well-supported on this hardware.
+test_gpu exit=0

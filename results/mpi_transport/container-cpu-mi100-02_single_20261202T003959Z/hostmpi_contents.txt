@@ -1,0 +1,9 @@
+libcap.so.2
+libevent_core-2.1.so.7
+libevent_pthreads-2.1.so.7
+libhwloc.so.15
+libmpich.so.12
+libopen-pal.so.40
+libopen-rte.so.40
+libudev.so.1
+libz.so.1

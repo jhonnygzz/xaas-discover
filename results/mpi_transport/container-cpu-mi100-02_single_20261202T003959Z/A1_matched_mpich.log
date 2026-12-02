@@ -1,0 +1,5 @@
+$ env UCX_TLS=rc,ud,dc,sm UCX_NET_DEVICES=mlx5_0:1 mpirun.mpich -np 2 /home/cc/xaas-discover/results/mpi_transport/container-cpu-mi100-02_single_20261202T003959Z/build/mpi_hello_mpich
+
+rank 0/1: allreduce sum = 0
+rank 0/1: allreduce sum = 0
+[exit 0]
