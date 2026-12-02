@@ -30,6 +30,7 @@ wiped); do not edit `runs.csv`; warm-up runs stay in the file, flagged
 | E2 | 4.2 GPU precision break-even | `gpu_precision/run_gpu_precision.sh` | K80, M40, A100 (Perlmutter) |
 | E3 | 5.3-5.6 MPI mismatch, Apptainer, transport | `mpi_transport/run_mpi_single_node.sh`, `run_mpi_two_node.sh` | one InfiniBand node; two Haswell ConnectX-3 nodes for OSU repeats |
 | E4 | 4.4 GPU detection (AMD path) | `gpu_amd_probe/run_amd_probe.sh` | MI100 node |
+| E5 | 2 / 6 XaaS discovery vs. xaas-discover | `xaas_compare/run_compare.sh` | every node still leased |
 
 ## Node runbooks (from Nov 30)
 
