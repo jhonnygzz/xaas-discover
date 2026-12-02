@@ -1,0 +1,4 @@
+$ bash -c cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor; cat /sys/devices/system/cpu/intel_pstate/no_turbo 2>/dev/null; cat /sys/devices/system/cpu/cpufreq/boost 2>/dev/null
+schedutil
+0
+[exit 1]

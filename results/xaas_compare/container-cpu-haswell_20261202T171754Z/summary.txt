@@ -1,0 +1,12 @@
+fact                         | XaaS system_discovery | xaas-discover
+CPU model                    | Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz | Intel(R) Xeon(R) CPU E5-2670 v3 @ 2.30GHz
+CPU target for the compiler  | not reported | haswell (llvm)
+Vector extensions            | avx2, avx, sse4_2, sse4_1, ssse3, sse2, sse | 30 LLVM features
+NVIDIA GPUs (nvidia-smi)     | none | none
+AMD GPUs                     | none | none
+GPU listed by lspci          | 0 | --
+fp64:fp32 ratio              | not reported | n/a
+MPI found                    | {"No MPI Found": {"None": "No MPI shared libraries detected in LD_LIBRARY_PATH"}} | openmpi 4.1.6 at /usr/bin/mpirun
+MPI ABI family               | not reported | openmpi
+InfiniBand devices           | not reported | mlx4_0
+Open MPI PML setting         | not reported | ^ucx (/etc/openmpi/openmpi-mca-params.conf)
