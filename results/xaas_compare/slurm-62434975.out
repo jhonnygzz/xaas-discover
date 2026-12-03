@@ -1,0 +1,33 @@
+
+Currently Loaded Modules:
+  1) craype-x86-milan                10) craype/2.7.36
+  2) libfabric/2.3.1                 11) perftools-base/26.03.0
+  3) craype-network-ofi              12) cpe/26.03
+  4) xpmem/2.11.5-1.3_g73ade43320bc  13) craype-accel-nvidia80
+  5) gcc-native/14                   14) gpu/1.0
+  6) cray-dsmml/0.3.1                15) sqs/2.0
+  7) PrgEnv-gnu/8.7.0                16) darshan/default
+  8) cray-libsci/26.03.0             17) cray-python/3.12.12
+  9) cray-mpich/9.1.0                18) cudatoolkit/13.2       (g)
+
+  Where:
+   g:  built for GPU
+
+ 
+
+CRAY_LD_LIBRARY_PATH=/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/math_libs/13.2/lib64:/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/13.2/lib64:/opt/cray/pe/perftools/26.03.0/lib64:/opt/cray/pe/mpich/9.1.0/ofi/gnu/12.3/lib:/opt/cray/pe/mpich/9.1.0/gtl/lib:/opt/cray/pe/libsci/26.03.0/GNU/12/x86_64/lib:/opt/cray/pe/dsmml/0.3.1/dsmml/lib:/opt/cray/pe/lib64:/opt/cray/lib64
+LD_LIBRARY_PATH=/usr/local/cuda-13.2/compat:/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/math_libs/13.2/lib64:/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/13.2/extras/CUPTI/lib64:/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/13.2/extras/Debugger/lib64:/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/13.2/nvvm/lib64:/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/13.2/lib64:/opt/cray/pe/python/3.12.12/lib:/global/common/software/nersc9/darshan/default/lib:/opt/cray/pe/papi/7.3.0.1/lib64:/opt/cray/libfabric/2.3.1/lib64:/opt/cray/libfabric/default/lib64
+PE_ENV=GNU
+fact                         | XaaS system_discovery | xaas-discover
+CPU model                    | AMD EPYC 7763 64-Core Processor | AMD EPYC 7763 64-Core Processor
+CPU target for the compiler  | not reported | znver3 (flag_table)
+Vector extensions            | avx2, avx, sse4_2, sse4_1, ssse3, sse2, sse | 44 LLVM features
+NVIDIA GPUs (nvidia-smi)     | [{"gpu": "NVIDIA A100-SXM4-40GB", "compute_cap": "8.0", "driver": "580.196.07"}] | NVIDIA A100-SXM4-40GB cc 8.0 via nvidia-smi
+AMD GPUs                     | none | none
+GPU listed by lspci          | 86 | --
+fp64:fp32 ratio              | not reported | 1:2
+MPI found                    | {"No MPI Found": {"None": "No MPI shared libraries detected in LD_LIBRARY_PATH"}} | cray-mpich 9.1.0 at /usr/bin/srun
+MPI ABI family               | not reported | mpich-abi
+InfiniBand devices           | not reported | none
+Open MPI PML setting         | not reported | None (None)
+results in /pscratch/sd/j/jhonglz/xaas-discover/results/xaas_compare/nid001488_20261202T190441Z

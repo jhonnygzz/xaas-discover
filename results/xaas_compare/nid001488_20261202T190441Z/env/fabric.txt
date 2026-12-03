@@ -1,0 +1,29 @@
+$ bash -c ibstat; ibv_devinfo; fi_info --list
+bash: ibstat: command not found
+bash: ibv_devinfo: command not found
+cxi:
+    version: 0.1
+ofi_rxm:
+    version: 203.10
+ofi_rxd:
+    version: 203.10
+shm:
+    version: 203.10
+udp:
+    version: 203.10
+tcp:
+    version: 203.10
+ofi_hook_debug:
+    version: 203.10
+ofi_hook_noop:
+    version: 203.10
+ofi_hook_hmem:
+    version: 203.10
+ofi_hook_dmabuf_peer_mem:
+    version: 203.10
+off_coll:
+    version: 203.10
+sm2:
+    version: 203.10
+lnx:
+    version: 203.10

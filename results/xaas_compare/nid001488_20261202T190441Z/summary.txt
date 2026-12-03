@@ -1,0 +1,12 @@
+fact                         | XaaS system_discovery | xaas-discover
+CPU model                    | AMD EPYC 7763 64-Core Processor | AMD EPYC 7763 64-Core Processor
+CPU target for the compiler  | not reported | znver3 (flag_table)
+Vector extensions            | avx2, avx, sse4_2, sse4_1, ssse3, sse2, sse | 44 LLVM features
+NVIDIA GPUs (nvidia-smi)     | [{"gpu": "NVIDIA A100-SXM4-40GB", "compute_cap": "8.0", "driver": "580.196.07"}] | NVIDIA A100-SXM4-40GB cc 8.0 via nvidia-smi
+AMD GPUs                     | none | none
+GPU listed by lspci          | 86 | --
+fp64:fp32 ratio              | not reported | 1:2
+MPI found                    | {"No MPI Found": {"None": "No MPI shared libraries detected in LD_LIBRARY_PATH"}} | cray-mpich 9.1.0 at /usr/bin/srun
+MPI ABI family               | not reported | mpich-abi
+InfiniBand devices           | not reported | none
+Open MPI PML setting         | not reported | None (None)

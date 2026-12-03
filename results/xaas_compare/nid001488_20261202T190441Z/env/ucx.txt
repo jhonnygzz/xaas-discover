@@ -1,0 +1,3 @@
+$ bash -c ucx_info -v; ucx_info -d | grep -E 'Transport|Device' | sort -u
+bash: ucx_info: command not found
+bash: ucx_info: command not found

@@ -1,0 +1,10 @@
+strings: '/lib64/libOpenCL.so.1': No such file
+/bin/sh: clang: command not found
+/bin/sh: icc: command not found
+/bin/sh: icx: command not found
+/bin/sh: clang++: command not found
+/bin/sh: icpc: command not found
+/bin/sh: icpx: command not found
+/bin/sh: ifort: command not found
+No ROCm directories found in /opt.
+exit=0

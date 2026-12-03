@@ -1,0 +1,10 @@
+$ git -C /pscratch/sd/j/jhonglz/xaas-discover status --short
+?? results/gpu_precision/nid001460_20261126T201337Z/
+?? results/gpu_precision/nid008244_20261126T202132Z/
+?? results/gpu_precision/perlmutter_probe_62050879.json
+?? results/gpu_precision/perlmutter_probe_62051261.json
+?? results/gpu_precision/slurm-62050879.out
+?? results/gpu_precision/slurm-62051261.out
+?? results/xaas_compare/nid001488_20261202T190441Z/
+?? results/xaas_compare/slurm-62434975.out
+?? "tatus --short"

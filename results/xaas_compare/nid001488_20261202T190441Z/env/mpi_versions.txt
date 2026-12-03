@@ -1,0 +1,7 @@
+$ bash -c mpirun --version; mpichversion; ompi_info --version
+bash: mpirun: command not found
+MPI VERSION    : CRAY MPICH version 9.1.0.794 (ANL base 4.3.0a1)
+MPI BUILD INFO : Fri Jan 16 12:22 2026 (git hash ef29dc0)
+
+bash: ompi_info: command not found
+[exit 127]

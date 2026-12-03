@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.1",
+  "hostname": "nid001488",
+  "os": "Linux 6.4.0-150600.23.143_15.0.50-cray_shasta_c",
+  "python": "3.12.12",
+  "cpu": {
+    "status": "ok",
+    "vendor": "AuthenticAMD",
+    "model_name": "AMD EPYC 7763 64-Core Processor",
+    "architecture": "x86_64",
+    "llvm_cpu": "znver3",
+    "llvm_features": "+adx,+aes,+avx,+avx2,+bmi,+bmi2,+clflushopt,+clwb,+clzero,+cmov,+cx8,+cx16,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+mwaitx,+pclmul,+pku,+popcnt,+prfchw,+rdpid,+rdpru,+rdrnd,+rdseed,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+vaes,+vpclmulqdq,+wbnoinvd,+x87,+xsave,+xsavec,+xsaveopt,+xsaves",
+    "detection_source": "flag_table",
+    "table_cpu_crosscheck": "znver3",
+    "paths_agree": true,
+    "fallback_reason": "ModuleNotFoundError: No module named 'llvmlite'"
+  },
+  "gpu": {
+    "status": "ok",
+    "vendor": "NVIDIA",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA A100-SXM4-40GB",
+        "vendor": "NVIDIA",
+        "compute_cap": "8.0",
+        "compute_cap_source": "nvidia-smi",
+        "memory": "40960 MiB",
+        "driver_version": "580.196.07",
+        "architecture": "Ampere (datacenter)",
+        "fp64_fp32_ratio": "1:2",
+        "fp64_fp32_ratio_f": 0.5,
+        "has_tensor_cores": true,
+        "tensor_core_formats": [
+          "fp16",
+          "bf16",
+          "tf32",
+          "fp64",
+          "int8"
+        ],
+        "fp_recommendation": "OK [Ampere (datacenter)]: fp64/fp32 ratio is 1:2. fp64 workloads are well-supported on this hardware."
+      }
+    ]
+  },
+  "mpi": {
+    "status": "partial",
+    "implementation": "cray-mpich",
+    "version": "9.1.0",
+    "abi_family": "mpich-abi",
+    "mpirun_path": "/usr/bin/srun",
+    "fabric_providers": [
+      "cxi",
+      "ofi_rxm",
+      "ofi_rxd",
+      "shm",
+      "udp",
+      "tcp",
+      "ofi_hook_debug",
+      "ofi_hook_noop",
+      "ofi_hook_hmem",
+      "ofi_hook_dmabuf_peer_mem",
+      "off_coll",
+      "sm2",
+      "lnx"
+    ],
+    "ib_devices": [],
+    "has_ucx": false,
+    "network_interfaces": [
+      "hsn3",
+      "hsn1",
+      "hsn2",
+      "nmn0",
+      "hsn0"
+    ],
+    "warning": "No mpirun/mpiexec; cray-mpich identified by its path from /opt/cray/pe/mpich/9.1.0/ofi/gnu/12.3/bin/mpicc; launcher srun at /usr/bin/srun."
+  }
+}
