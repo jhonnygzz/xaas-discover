@@ -1,8 +1,8 @@
 #!/bin/bash
-# E2 on one Perlmutter A100 (40 GB, fp64:fp32 = 1:2).  Submit from the repo root:
+# GPU precision experiment on one Perlmutter A100 (40 GB, fp64:fp32 = 1:2).  Submit from the repo root:
 #   sbatch -A <your NERSC project, e.g. m1234> experiments/gpu_precision/perlmutter_a100.sbatch
 # Needs ~/double-single-libm-main on Perlmutter (scp it there first).
-#SBATCH -J xaas-e2-a100
+#SBATCH -J xaas-gpu-precision
 #SBATCH -C gpu
 #SBATCH -q shared
 #SBATCH -N 1

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """analyze_gpu_precision.py RESULT_DIR
 
-Reads runs.csv, gemm.csv and outputs/*_b10.txt(.xz) from one E2 run and
+Reads runs.csv, gemm.csv and outputs/*_b10.txt(.xz) from one GPU precision run and
 prints the timing and accuracy summary; writes SUMMARY_TABLE.csv.
 Timing: the first repetition of every launch is dropped (warm-up); the
 statistic is the median kernel time with a 95% bootstrap CI.

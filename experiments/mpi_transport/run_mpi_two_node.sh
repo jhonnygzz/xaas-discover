@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run_mpi_two_node.sh PEER_IP — thesis experiment E3, two-node part (Chapter 5)
+# run_mpi_two_node.sh PEER_IP — MPI experiments, two-node part (thesis Chapter 5)
 #
 # Run on node 1 from the repo root after setup_node.sh on both nodes and
 # passwordless SSH from node 1 to node 2.  PEER_IP is node 2's address on the

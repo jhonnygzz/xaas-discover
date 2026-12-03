@@ -1,6 +1,6 @@
 # MPI ABI Demo — Next-Steps Follow-up
 
-Follow-up to `results/mpi_e2e_demo_ib_rerun2/FINDINGS.md`, addressing the
+Follow-up to `../mpi_e2e_demo_ib_rerun2/FINDINGS.md`, addressing the
 "Possible next tests / continuations" list. Run on `container-cpu-mi100`
 (`mlx5_0`, ConnectX-6), single-node, no container runtime present.
 

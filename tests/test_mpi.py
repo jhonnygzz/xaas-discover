@@ -9,10 +9,10 @@ What this tests
 2. check_abi_compatibility() treats differing *versions* within the same ABI
    family (e.g. two "mpich-abi" releases) as compatible — this is a design
    confirmation (MPICH ABI Compatibility Initiative), not a bug: see item #4
-   in results/mpi_e2e_demo_ib_rerun2/.
+   in results/early/mpi_e2e_demo_ib_rerun2/.
 3. The fabric_note surfaces when IB hardware is present without UCX.
 4. End-to-end regression of the real-hardware crash repro from the MPI ABI
-   demo (results/mpi_e2e_demo_ib_rerun*/): a binary linked against one MPI
+   demo (results/early/mpi_e2e_demo_ib_rerun*/): a binary linked against one MPI
    ABI, run with LD_PRELOAD substituting the other ABI's shared library,
    must crash — and check_abi_compatibility() must BLOCK it before launch
    using only `ldd` + detect_mpi(), with no fabric/hardware dependency.
@@ -209,7 +209,7 @@ if not (mpicc_openmpi and mpicc_mpich and mpirun and libmpi40 and libmpich12):
     skip(
         "end-to-end ABI substitution regression",
         "requires mpicc.openmpi, mpicc.mpich, mpirun, libmpi.so.40 and "
-        "libmpich.so.12 installed side by side (see results/mpi_e2e_demo_ib_rerun*/)",
+        "libmpich.so.12 installed side by side (see results/early/mpi_e2e_demo_ib_rerun*/)",
     )
 else:
     with tempfile.TemporaryDirectory() as tmp:

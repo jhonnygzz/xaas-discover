@@ -1,7 +1,6 @@
-# E2: GPU precision experiment
+# GPU precision
 
-Self-contained instructions for one NVIDIA GPU node.  Thesis section:
-Chapter 4 (GPU precision).  Variants: fp64, fp32, ds (the thesis's partial
+Thesis Chapter 4.  Runs on one NVIDIA GPU node.  Variants: fp64, fp32, ds (the thesis's partial
 double-single kernel) and dsfull (full double-single with double-single-libm).
 
 ## Setup
@@ -18,10 +17,16 @@ nvcc --version                  # toolkit present?
 | Tesla M40 | `sm_52` | CUDA 11.x or 12.x |
 | V100 / RTX 6000 / T4 / A100 / L4 | `sm_70` / `sm_75` / `sm_75` / `sm_80` / `sm_89` | CUDA 12.x |
 
-double-single-libm must be on the node, e.g. `~/double-single-libm-main`
-(copy it with `scp -r`; it is not in this repository).
+The full double-single variant needs a local checkout of double-single-libm
+(C. Lauter, UTEP), e.g. `~/double-single-libm-main`.  It is not included in
+this repository; `tools/make_libmds_cuda.sh` converts it to a CUDA header at
+build time, and `tools/test_libmds_cuda_host.sh` checks the conversion.
 
 ## Run
+
+The analysis (`analyze_gpu_precision.py`) runs at the end automatically.
+`lavamd_cpu_accuracy.c` is the CPU double-double reference used for the
+accuracy comparison.
 
 ```bash
 ARCH=sm_52 LIBMDS_DIR=$HOME/double-single-libm-main \
@@ -39,7 +44,7 @@ slow part).  If `boxes1d=20` fp64 is very slow on a 1:32 GPU, use
 `sass_counts.csv` and `sass_*.txt`, `gemm.csv`, `runs.csv`,
 `outputs/*_b10.txt.xz`, `summary.txt`, `SUMMARY_TABLE.csv`.
 
-## Check before pushing
+## Checking a run
 
 ```bash
 D=$(ls -d results/gpu_precision/$(hostname -s)_* | tail -1)
@@ -47,36 +52,18 @@ cat $D/sass_counts.csv   # ds and dsfull: DFMA/DADD/DMUL near 0 (a few outside t
 cat $D/summary.txt       # four variants, GEMM ratio, accuracy table
 ```
 
-## Push
-
-Commit as the repository owner.  No `Co-authored-by:` trailer of any kind.
-Install once per clone:
-
-```bash
-git config user.name "jhonnygzz"; git config user.email "jhonnygonzalez@dusty.tamiu.edu"
-cat > .git/hooks/commit-msg <<'HOOK'
-#!/bin/sh
-sed -i '/^Co-authored-by:/Id' "$1"
-HOOK
-chmod +x .git/hooks/commit-msg
-git add "$D" && git commit -m "E2 GPU precision on $(hostname -s)"
-git log -1 --format=%B    # confirm: no Co-authored-by line
-git pull --rebase origin main && git push origin main
-```
-
 ## Perlmutter (A100)
 
 ```bash
 # on a Perlmutter login node
 git clone https://github.com/jhonnygzz/xaas-discover && cd xaas-discover
-scp -r <your machine>:double-single-libm-main ~/      # or copy it some other way
+# put the double-single-libm checkout at ~/double-single-libm-main
 sbatch -A <NERSC project> experiments/gpu_precision/perlmutter_a100.sbatch
-squeue --me                                          # wait for it to finish (~20-40 min)
 ```
 
 The job writes `results/gpu_precision/nid*_<timestamp>/` plus the Slurm log
 and a probe report. It loads `cray-python/3.12.12` for the system probe and
 adds the CUDA module's HPC SDK math-library directory to the link search path.
-Then commit and push as above.  Note: cuBLAS DGEMM on
+Note: cuBLAS DGEMM on
 the A100 uses FP64 tensor cores, so the GEMM ratio there will look close to
 1:1; the lava-md kernel ratio is the one the thesis uses.

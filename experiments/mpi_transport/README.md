@@ -1,19 +1,23 @@
-# E3: MPI experiments (Chapter 5)
+# MPI experiments
 
-## Single-node steps (run now on the MI100 node)
+Thesis Chapter 5.  Two parts: mismatch cases on one InfiniBand node, and
+transport measurements between two nodes.
 
-Closes two open items in Chapter 5: how the *reverse* mismatch fails once
-the UCX transport problem is removed, and what happens when a site binds
-the whole host MPI library set into a container instead of one `.so`.
+## Single-node part: ABI mismatch and Apptainer
+
+What happens when a binary runs against the other MPI family's library, in
+both directions, with the transport problem removed, and what happens when
+a site binds one host library or the whole host MPI library set into a
+container.  For each launch, the pre-flight check's verdict is recorded next
+to the outcome.
 
 ```bash
-# fresh clone (history was rewritten on Nov 26)
-rm -rf ~/xaas-discover && git clone https://github.com/jhonnygzz/xaas-discover && cd ~/xaas-discover
+git clone https://github.com/jhonnygzz/xaas-discover && cd xaas-discover
 sudo apt-get update
 sudo apt-get install -y openmpi-bin libopenmpi-dev mpich libmpich-dev
 sudo add-apt-repository -y ppa:apptainer/ppa && sudo apt-get update && sudo apt-get install -y apptainer
-ibv_devices                                  # note the device name, e.g. mlx5_0
-IBDEV=mlx5_0 ./experiments/mpi_transport/run_mpi_single_node.sh
+./tools/ib_active_dev.sh                     # the active InfiniBand device, e.g. mlx5_0
+./experiments/mpi_transport/run_mpi_single_node.sh    # or IBDEV=<device> to choose one
 ```
 
 About 5 minutes.  Output: `results/mpi_transport/<host>_single_<timestamp>/`
@@ -30,21 +34,24 @@ with one log per case (first line = exact command), `<case>.check.json`
 | C2 | host `libmpi.so.40` bound over the image's `libmpich.so.12` | Open MPI |
 | C3 | host Open MPI library set bound at `/opt/hostmpi`, `LD_LIBRARY_PATH` set | Open MPI |
 
-The check is given the family of the library each launch actually loads,
-which is how a deployment tool should use it (in the job's environment).
-Expected: controls run and are judged compatible; every mismatch is judged
-incompatible before launch, whatever its runtime outcome.
+`check_binary.py` runs the check twice for every launch: once resolving the
+loaded library itself through the dynamic loader, in the launch's environment
+(column `check_compatible`), and once told the family of the library the
+launch loads (column `check_told`).  Expected: the controls run and are judged
+compatible; every mismatch is judged incompatible before launch, whatever its
+runtime outcome.
 
-## Two-node runs (two Haswell InfiniBand nodes, ConnectX-3)
+## Two-node part: transport selection
 
-Repeats the Chapter 5 transport measurements with 10 repetitions per
-configuration, on a second adapter generation, and records which transport
-each configuration really selects.
+OSU latency and bandwidth between two InfiniBand nodes under five Open MPI
+configurations, with 10 repetitions each, recording which transport each
+configuration really selects.  The thesis ran it on two Haswell nodes with
+ConnectX-3 adapters.
 
 **On both nodes** (same path on both):
 
 ```bash
-rm -rf ~/xaas-discover && git clone https://github.com/jhonnygzz/xaas-discover ~/xaas-discover
+git clone https://github.com/jhonnygzz/xaas-discover ~/xaas-discover
 cd ~/xaas-discover && ./experiments/mpi_transport/setup_node.sh
 ip -4 addr | grep 10\.     # note each node's private address
 ```
@@ -58,7 +65,7 @@ cat ~/.ssh/id_ed25519.pub        # append this line to ~/.ssh/authorized_keys on
 ssh <node2-ip> hostname          # must print node 2's name with no password prompt
 ```
 
-**Firewall** (Appendix A; on each node, with the other node's address):
+**Firewall** (thesis Appendix A; on each node, with the other node's address):
 
 ```bash
 sudo firewall-cmd --permanent --zone=public \
@@ -66,7 +73,9 @@ sudo firewall-cmd --permanent --zone=public \
 sudo firewall-cmd --reload       # skip both lines if firewalld is not installed
 ```
 
-**Run on node 1** (pre-flight stops with a FAIL line if SSH, OSU or TCP is not ready):
+**Run on node 1** (the pre-flight stops with a FAIL line if SSH, OSU, TCP, or
+either InfiniBand port is not ready; each node's device is found with
+`tools/ib_active_dev.sh`):
 
 ```bash
 cd ~/xaas-discover
@@ -94,23 +103,14 @@ The `ucx_tcp` selection override permits Open MPI to select its UCX PML when
 `UCX_TLS` excludes the InfiniBand transports in Open MPI's default filter.
 It does not change `UCX_TLS=tcp,self` or the other configurations.
 
-**Then, on one of the two nodes**, the single-node script above
-(`IBDEV=mlx4_0`), which repeats the mismatch and Apptainer cases on
-ConnectX-3.
+The single-node part can then be run on one of the two nodes, which repeats
+the mismatch and Apptainer cases on the second adapter generation.
 
-## Push
+An InfiniBand port in state `INIT` has not been activated by the subnet
+manager, and no InfiniBand traffic can pass; `tools/ib_active_dev.sh` lists
+every device's state.
 
-```bash
-git config user.name "jhonnygzz"; git config user.email "jhonnygonzalez@dusty.tamiu.edu"
-cat > .git/hooks/commit-msg <<'HOOK'
-#!/bin/sh
-sed -i '/^Co-authored-by:/Id' "$1"
-HOOK
-chmod +x .git/hooks/commit-msg
-D=$(ls -d results/mpi_transport/$(hostname -s)_single_* | tail -1)
-git add "$D" && git commit -m "E3 single-node MPI mismatch and Apptainer on $(hostname -s)"
-git log -1 --format='%an <%ae>%n%B'   # author must be jhonnygzz; no Co-authored-by
-git pull --rebase origin main && git push origin main
-```
+## Analysis
 
-Never commit with `-c user.name=Copilot` or any other identity.
+`analyze_osu.py RESULT_DIR` recomputes `summary.txt` and `SUMMARY_TABLE.csv`
+for a two-node run from the raw logs.

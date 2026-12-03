@@ -1,6 +1,6 @@
 # MPI ABI Pre-flight Demo — Second Real InfiniBand Node Rerun
 
-Follow-up to `results/mpi_e2e_demo_ib_rerun/FINDINGS.md`.
+Follow-up to `../mpi_e2e_demo_ib_rerun/FINDINGS.md`.
 Run on host `container-cpu-mi100`.
 
 ## Step 0 — IB hardware confirmed

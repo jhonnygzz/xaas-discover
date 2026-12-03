@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run_cpu_retarget.sh — thesis experiment E1 (Chapter 4, CPU retargeting)
+# run_cpu_retarget.sh — CPU retargeting experiment (thesis Chapter 4)
 #
 # Builds LULESH five ways from the same source and runs them in a
 # randomized, interleaved order with warm-up runs:

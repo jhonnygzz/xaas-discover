@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# E4: exercise the AMD GPU detection path on real hardware (MI100 node).
+# run_amd_probe.sh — exercise the AMD GPU detection path on real hardware (MI100 node).
 # Installs Ubuntu's rocm-smi and rocminfo (no full ROCm needed), saves the raw
 # tool output next to the library's answer, and runs the mocked GPU tests.
 # Usage: ./experiments/gpu_amd_probe/run_amd_probe.sh

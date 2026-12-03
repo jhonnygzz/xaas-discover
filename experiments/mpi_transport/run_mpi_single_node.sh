@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run_mpi_single_node.sh — thesis experiment E3, single-node steps
+# run_mpi_single_node.sh — MPI experiments, single-node part
 # (Chapter 5).  Needs one InfiniBand node with Open MPI and MPICH installed
 # side by side, and Apptainer for step C.
 #
@@ -80,7 +80,7 @@ runcase B3_reverse_preload_mpirun "same under mpirun.mpich" "$B/mpi_hello_openmp
 # The same transports are forced inside the container (Apptainer passes the
 # host environment through), so that the baseline cannot fail in UCX's
 # automatic device selection: on the MI100 nodes, whose RoCE adapters are also
-# visible, the unforced baseline failed creating an RC queue pair (Dec 1).
+# visible, the unforced baseline failed creating an RC queue pair.
 if command -v apptainer >/dev/null; then
   SIF="$B/mpich_container.sif"
   apptainer build --force "$SIF" "$HERE/mpich_container.def" > "$OUT/apptainer_build.log" 2>&1

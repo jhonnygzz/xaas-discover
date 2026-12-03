@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run_minibude.sh — E1b: the same five builds as run_cpu_retarget.sh, on
+# run_minibude.sh — the same five builds as run_cpu_retarget.sh, on
 # miniBUDE (UoB-HPC), a compute-bound, vectorizable molecular-docking
 # kernel.  It is a second application next to LULESH, chosen because it is
 # compute-bound, to show how large the retargeting gain can be when the code

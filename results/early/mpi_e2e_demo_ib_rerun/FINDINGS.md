@@ -1,6 +1,6 @@
 # MPI ABI Pre-flight Demo — Real InfiniBand Node Rerun
 
-Follow-up to `results/mpi_e2e_demo/IB_NODE_HANDOFF.md` (commit `c278545`).
+Follow-up to the first run in `../mpi_e2e_demo/` (commit `c278545`).
 Run on host `container-cpu-haswell-ib`.
 
 ## Step 0 — IB hardware confirmed

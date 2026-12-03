@@ -2,117 +2,118 @@
 
 Deploy-time specialization discovery for XaaS IR containers.
 
-## What it does
+An XaaS IR container carries an application as LLVM IR so that one image can
+run on many systems.  Some decisions still have to be made for the machine the
+container lands on, and the image cannot make them at build time.
+`xaas-discover` probes the host when the container is deployed and reports
+three of them:
 
-XaaS IR containers solve portability but leave two performance gaps frozen at build time:
+1. **Instruction set.**  It detects the host CPU's LLVM target and features and
+   can rewrite the `target-cpu` / `target-features` attributes of the IR, so
+   that the code can be optimized for the host instead of generic `x86-64`.
+2. **Floating-point precision.**  It identifies each GPU's fp64:fp32
+   throughput ratio and recommends whether double precision, single precision,
+   or double-single arithmetic fits that GPU.
+3. **MPI compatibility.**  It identifies the host MPI implementation and ABI
+   family, checks it against the MPI the container was built with, and can
+   resolve which MPI library a binary will actually load.
 
-1. **ISA selection** — bitcode is emitted with generic `x86-64` (SSE2-only) attributes, leaving AVX-512 or AVX2 performance on the table
-2. **Precision selection** — workloads compiled for fp64 run 30–64× slower on consumer/workstation GPUs that throttle fp64
+Every probe is read-only, needs no root access, and returns a status-tagged
+answer instead of failing when a tool is missing.
 
-`xaas-discover` runs at deploy time, probes the hardware, and fills both gaps.
+This repository accompanies the MS thesis *Deterministic Discovery of
+Deploy-Time Specializations for HPC Containers* (Jhonny Gonzalez, The University of Texas at El
+Paso, 2026).  The thesis describes the design and the experiments; the
+scripts and raw data for every result in it are here.
 
-## Empirical results (Chameleon Cloud, 2026)
+## Requirements
 
-These match the thesis.  Earlier single-run figures in this file (+82% on
-Skylake, 47x on the RTX 6000) were superseded by repeated measurements.
+- Python 3.10 or later.  The library uses only the standard library.
+- `llvmlite` (optional) for CPU detection through LLVM and for bitcode
+  retargeting.  Without it, CPU detection uses the built-in flag table.
+- The probes read `/proc/cpuinfo` and `/sys`, and call `nvidia-smi`,
+  `rocm-smi`, `rocminfo`, `mpirun`, `mpicc`, `ldconfig` and `fi_info` when
+  they are present; none of them is required.
 
-| Experiment | Result | Data |
-|---|---|---|
-| CPU detection, 5 systems | 4 of 5 correct; the A100 node's EPYC 7763 fell back to the flag table and got `znver1` (flag-name bug, fixed on branch `thesis-fixes`) | `results/*probe*.json` |
-| LULESH, Xeon Gold 6126, 25 runs each | generic IR 417.4 (median 460.4), retargeted IR 456.1, native Clang 459.1 zones/s; retargeted = native (p = 0.55); no demonstrated gain over generic | `results/skylake_statrig/` |
-| cuBLAS GEMM, Quadro RTX 6000 | 16.41 TFLOPS fp32, 0.55 TFLOPS fp64 (1:30; datasheet 1:32) | (log to be committed) |
-| lava-md, RTX 6000 (1:32), 5 runs | fp32 40.9x and double-single 11.3x faster than fp64 | `results/rtx6000_rerun/` |
-| lava-md, V100 (1:2), 5 runs | fp32 2.32x faster; double-single 0.63x (slower than fp64) | `results/v100_matched_rerun/` |
-
-The double-single lava-md kernel (`benchmarks/lavaMD_ds_kernel.cu`) is a
-reconstruction of the documented algorithm; the original source was not
-preserved.
-
-## Inter-node MPI baseline (Chameleon MI100 pair, October 2026)
-
-Two 100 Gb/s InfiniBand ConnectX-6 nodes on the same fabric (SM LID 1),
-using OSU Micro-Benchmarks 7.4 with OpenMPI 4.1.6 and UCX explicitly
-selected (`--mca pml ucx`, `UCX_NET_DEVICES=mlx5_0:1`):
-
-| Experiment | Result |
-|---|---|
-| OSU latency, 1-byte messages | **1.57 us** average |
-| OSU bandwidth, 2 MiB messages | **11,236.16 MB/s** |
-
-The OpenMPI default PML selected `ob1` in this environment, so the
-unforced run used TCP despite UCX environment variables being set. Those
-fallback measurements are retained separately and are not the InfiniBand
-baseline. Full commands, diagnostics, and output are in
-[`results/mpi_e2e_demo_multinode/`](./results/mpi_e2e_demo_multinode/).
-
-## Package structure
-
-```
-xaas-discover/
-├── xaas_discover/
-│   ├── __init__.py
-│   ├── __main__.py          # python -m xaas_discover
-│   ├── probe.py             # unified system report
-│   ├── cpu/
-│   │   ├── detect.py        # ISA detection via llvmlite + flag table
-│   │   └── retarget.py      # LLVM bitcode attribute rewriting
-│   └── gpu/
-│       ├── detect.py        # nvidia-smi / rocm-smi probe
-│       └── profiles.py      # fp64/fp32 capability lookup table
-├── benchmarks/
-│   └── benchmark_precision.cu   # fp32 vs fp64 cuBLAS GEMM benchmark
-└── tests/
-    ├── test_cpu_retarget.py
-    └── test_mpi.py           # MPI ABI detection + ABI-substitution regression
-```
-
-## Quick start
+## Usage
 
 ```bash
-# Run the full system probe
-python -m xaas_discover --pretty
+python3 -m xaas_discover --pretty        # full report as JSON
+python3 -m xaas_discover --check-gpu     # exit 1 if a GPU is weak in fp64
+```
 
-# CI gate: exit 1 if GPU has weak fp64 support
-python -m xaas_discover --check-gpu
+From Python:
 
-# CPU retargeting (requires llvmlite)
-python3 -c "
+```python
 from xaas_discover.cpu import detect_cpu, retarget_bitcode_file
-cpu = detect_cpu()
-print(cpu)
-retarget_bitcode_file('path/to/module.bc', cpu)
-"
+from xaas_discover.gpu import probe_gpu, get_recommendation
+from xaas_discover.mpi import detect_mpi, check_abi_compatibility
+from xaas_discover.mpi.resolve import resolve_loaded_mpi
 
-# GPU capability lookup
-python3 -c "
-from xaas_discover.gpu import get_recommendation
-print(get_recommendation('NVIDIA', '7.5'))
-"
+cpu = detect_cpu()                               # target CPU, features, provenance
+retarget_bitcode_file("module.bc", cpu, "module.host.bc")
+
+print(get_recommendation("NVIDIA", "7.5"))       # Turing: fp64 is 1:32
+
+host = detect_mpi()
+print(check_abi_compatibility("mpich-abi", host))       # before launch
+print(resolve_loaded_mpi("./app"))                      # what ./app will load
 ```
 
-## Building the fp32/fp64 benchmark
+## Layout
+
+```
+xaas_discover/
+  probe.py            assembles the report from the three probes
+  cpu/detect.py       CPU target and features (llvmlite, or the flag table)
+  cpu/retarget.py     rewrites target attributes in LLVM IR and bitcode
+  gpu/detect.py       NVIDIA and AMD GPU detection, with fallbacks for old drivers
+  gpu/profiles.py     fp64:fp32 ratios by architecture, and recommendations
+  mpi/detect.py       MPI implementation, ABI family, launcher, fabric
+  mpi/resolve.py      the MPI library a binary resolves to through the loader
+tests/                unit and regression tests (fixtures: real /proc/cpuinfo files)
+experiments/          the thesis experiments, one directory each, with a README
+tools/                environment capture and build helpers used by the experiments
+benchmarks/           Rodinia lava-md in four precision variants; cuBLAS GEMM benchmark
+results/              raw data and summaries of every run
+```
+
+## Tests
 
 ```bash
-cd benchmarks/
-nvcc -O3 -o bench_fp64 benchmark_precision.cu -lcublas -DUSE_DOUBLE
-nvcc -O3 -o bench_fp32 benchmark_precision.cu -lcublas
-./bench_fp64
-./bench_fp32
+python3 tests/test_cpu_retarget.py
+python3 tests/test_gpu.py
+python3 tests/test_mpi.py    # three end-to-end cases need Open MPI and MPICH side by side
 ```
 
-## Hardware support
+## Hardware coverage
 
-| NVIDIA compute cap | Architecture | fp64/fp32 ratio |
-|---|---|---|
-| 7.0 | Volta (V100) | 1:2 |
-| 7.5 | Turing (RTX 6000, RTX 2080 Ti) | 1:32 |
-| 8.0 | Ampere datacenter (A100) | 1:2 |
-| 8.6 | Ampere consumer (RTX 3090) | 1:64 |
-| 8.9 | Ada Lovelace (RTX 6000 Ada) | 1:64 |
-| 9.0 | Hopper (H100) | 1:2 |
+GPU precision profiles cover NVIDIA compute capabilities 3.7 to 9.0 and the
+AMD CDNA1, CDNA2 and RDNA3 architectures, for example:
 
-| AMD arch key | Hardware | fp64/fp32 ratio |
+| GPU | fp64:fp32 | Recommendation |
 |---|---|---|
-| cdna1 | MI100 | 1:2 |
-| cdna2 | MI210/MI250/MI250X | 1:1 |
-| rdna3 | RX 7900 series | 1:64 |
+| Tesla K80, V100, A100, H100 | 1:3 to 1:2 | fp64 is well supported |
+| Tesla M40, Quadro RTX 6000, RTX 30/40 series | 1:32 to 1:64 | avoid fp64 in compute-bound kernels |
+| AMD MI100 (CDNA1) | 1:2 | fp64 is well supported |
+| AMD MI210/MI250 (CDNA2) | 1:1 | fp64 is well supported |
+| AMD RX 7900 (RDNA3) | 1:64 | avoid fp64 in compute-bound kernels |
+
+The full table is in `xaas_discover/gpu/profiles.py`.
+
+## Reproducing the thesis results
+
+See [`experiments/README.md`](experiments/README.md).  Each experiment writes
+its data to `results/<experiment>/<host>_<UTC time>/` together with a record
+of the node it ran on.  Results from the first version of the experiments
+(July to October 2026) are kept in [`results/early/`](results/early/).
+
+## Third-party code
+
+- `benchmarks/rodinia_lavamd/` is derived from Rodinia 3.1 lavaMD (University
+  of Virginia); its license is in `benchmarks/rodinia_lavamd/LICENSE.rodinia`.
+- The full double-single lava-md variant uses double-single-libm by
+  C. Lauter (UTEP).  That library is not included; it is read from a local
+  checkout at build time (`tools/make_libmds_cuda.sh`).
+- The comparison with XaaS downloads the XaaS authors' `system_discovery.py`
+  (BSD-3-Clause) at a pinned commit at run time; it is not included.

@@ -1,9 +1,9 @@
 #!/bin/bash
-# E5 on a Perlmutter GPU node: XaaS's system discovery next to xaas-discover,
+# Discovery comparison on a Perlmutter GPU node: XaaS's system discovery next to xaas-discover,
 # in the HPC module environment XaaS was designed for (Cray MPICH, Slingshot,
 # A100).  Takes about 2 minutes.  Submit from the repository root:
-#   sbatch -A <NERSC project> experiments/xaas_compare/perlmutter_compare.sbatch
-#SBATCH -J xaas-e5-compare
+#   sbatch -A <your NERSC project> experiments/xaas_compare/perlmutter_compare.sbatch
+#SBATCH -J xaas-compare
 #SBATCH -C gpu
 #SBATCH -q shared
 #SBATCH -N 1

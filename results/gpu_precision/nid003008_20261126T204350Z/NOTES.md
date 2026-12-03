@@ -1,10 +1,8 @@
-# Perlmutter A100 GPU Precision Handoff
+# Perlmutter A100 GPU precision run: notes
 
 ## Status
 
-Job `62051430` completed on 2026-11-26 with Slurm state `COMPLETED`, exit `0:0`, and elapsed time 2 minutes 7 seconds. This is the successful GPU precision experiment, distinct from the earlier FSDP/NCCL experiment.
-
-The preregistered prediction was that both partial double-single (`ds`) and full double-single (`dsfull`) would be slower than FP64 on the A100. The user confirmed that the prediction had been added before the job was released. The measured kernel medians support the prediction at both tested sizes.
+Job `62051430` completed on 2026-11-26 with Slurm state `COMPLETED`, exit `0:0`, and elapsed time 2 minutes 7 seconds. The preregistered prediction was that both partial double-single (`ds`) and full double-single (`dsfull`) would be slower than FP64 on the A100. The prediction was recorded before the job was released. The measured kernel medians support the prediction at both tested sizes.
 
 ## Results
 
@@ -36,21 +34,17 @@ Hardware and software: one NVIDIA A100-SXM4-40GB, compute capability 8.0, driver
 
 ## Reproduction and provenance
 
-The checkout is based on commit `d1114b047aecf2f3b317364f0eadf7fd3db0457d`, **with uncommitted changes** that were present during the successful run:
+The run used commit `d1114b047aecf2f3b317364f0eadf7fd3db0457d` plus four changes that were committed together with these results (commit `45c8d30`):
 
 - `benchmarks/rodinia_lavamd/util/timer/timer.c`: include `<sys/time.h>` for `gettimeofday`.
 - `benchmarks/rodinia_lavamd/Makefile`: link the C++ runtime.
 - `experiments/gpu_precision/perlmutter_a100.sbatch`: load Python 3.12 and add the HPC SDK math-library path for cuBLAS linking.
 - `experiments/gpu_precision/README.md`: document the module and link setup.
 
-The external double-single library is installed at `~/double-single-libm-main` and is not included in the repository. Preserve the uncommitted changes and library separately when reproducing. From the repository root, submit with:
+The double-single-libm library (C. Lauter) was installed at `~/double-single-libm-main`; it is not included in this repository. From the repository root, submit with:
 
 ```bash
 sbatch -A <NERSC project> experiments/gpu_precision/perlmutter_a100.sbatch
 ```
 
 Previous attempts `62050879` and `62051261` failed during building and yielded no timing results. The first lacked the timer header; the second could not locate cuBLAS during linking.
-
-## Remaining work
-
-Use the successful outputs for the thesis after reviewing the methodology and reporting limitations above. No results were committed or pushed during this session.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# E5: run XaaS's own system discovery and xaas-discover on the same node and
-# record both answers side by side (thesis T12, related-work comparison).
+# run_compare.sh — run XaaS's own system discovery and xaas-discover on the same node and
+# record both answers side by side (thesis Chapter 6, comparison with XaaS).
 #
 # XaaS's discovery is downloaded at a pinned commit of the authors' public
 # repository (BSD-3-Clause) into a temporary directory and run there with

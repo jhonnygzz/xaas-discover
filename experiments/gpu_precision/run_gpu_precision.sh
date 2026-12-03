@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run_gpu_precision.sh — thesis experiment E2 (Chapter 4, GPU precision)
+# run_gpu_precision.sh — GPU precision experiment (thesis Chapter 4)
 #
 # On one NVIDIA GPU node: records the environment, builds Rodinia lava-md in
 # four precision variants (fp64, fp32, ds = the thesis's partial
