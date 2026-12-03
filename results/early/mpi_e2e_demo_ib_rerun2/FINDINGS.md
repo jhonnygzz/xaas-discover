@@ -1,6 +1,6 @@
 # MPI ABI Pre-flight Demo — Second Real InfiniBand Node Rerun
 
-Follow-up to `../mpi_e2e_demo_ib_rerun/FINDINGS.md`.
+Repeats `../mpi_e2e_demo_ib_rerun/` on a second node.
 Run on host `container-cpu-mi100`.
 
 ## Step 0 — IB hardware confirmed
@@ -31,7 +31,7 @@ This matches the original CPU-only container's crash signature, and
 hit a QP-creation failure that forcing explicit transports avoided — see
 below.
 
-### Follow-up investigation
+### Investigation
 
 **Forcing the real IB/verbs transport** (`crash_forced_ib.log`, via
 `UCX_TLS=rc,ud,dc UCX_NET_DEVICES=mlx5_0:1`) ran cleanly, both ranks

@@ -50,7 +50,7 @@ The cuBLAS GEMM measurement on the RTX 6000 (16.41 TFLOPS fp32 and
 | `mpi_e2e_demo/` | CPU-only machine without InfiniBand | the first ABI mismatch demonstration: crash without the check, blocked with it, matched run |
 | `mpi_e2e_demo_ib_rerun/` | Haswell node, InfiniBand | the same cases on InfiniBand hardware, plus `LD_PRELOAD` substitution |
 | `mpi_e2e_demo_ib_rerun2/` | MI100 node, ConnectX-6 | the same cases on a second node |
-| `mpi_e2e_demo_next_steps/` | MI100 node | reverse substitution and an Apptainer bind mount |
+| `mpi_e2e_demo_reverse_apptainer/` | MI100 node | reverse substitution and an Apptainer bind mount |
 | `mpi_e2e_demo_multinode/` | two MI100 nodes, ConnectX-6 | the first two-node run: one OSU latency and bandwidth measurement each, the firewall and `pml ucx` findings |
 
 Each directory has a `FINDINGS.md` with the commands and what they showed.

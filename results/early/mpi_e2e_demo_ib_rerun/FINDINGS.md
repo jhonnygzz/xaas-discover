@@ -1,6 +1,6 @@
 # MPI ABI Pre-flight Demo — Real InfiniBand Node Rerun
 
-Follow-up to the first run in `../mpi_e2e_demo/` (commit `c278545`).
+Repeats the first run in `../mpi_e2e_demo/` (commit `c278545`) on InfiniBand hardware.
 Run on host `container-cpu-haswell-ib`.
 
 ## Step 0 — IB hardware confirmed
@@ -25,7 +25,7 @@ both ranks printed the correct `allreduce sum = 1`. See `crash_without_check.log
 This differs from the original CPU-only container run, which crashed with a
 UCX/`ibv_cmd_create_qp` failure. Root cause investigation below.
 
-### Follow-up investigation
+### Investigation
 
 **Forcing the real IB/verbs transport** (`crash_forced_ib.log`, via
 `UCX_TLS=rc,ud,dc UCX_NET_DEVICES=mlx4_0:1`, excluding shared memory) still
