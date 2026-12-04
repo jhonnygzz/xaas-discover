@@ -113,7 +113,7 @@ of the node it ran on.  Results from the first version of the experiments
 - `benchmarks/rodinia_lavamd/` is derived from Rodinia 3.1 lavaMD (University
   of Virginia); its license is in `benchmarks/rodinia_lavamd/LICENSE.rodinia`.
 - The full double-single lava-md variant uses double-single-libm by
-  C. Lauter (UTEP).  That library is not included; it is read from a local
+  Dr. C. Lauter (UTEP).  That library is not included; it is read from a local
   checkout at build time (`tools/make_libmds_cuda.sh`).
 - The comparison with XaaS downloads the XaaS authors' `system_discovery.py`
   (BSD-3-Clause) at a pinned commit at run time; it is not included.
