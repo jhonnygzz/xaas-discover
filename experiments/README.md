@@ -9,7 +9,7 @@ fresh node, an analysis script, and a README with the exact commands.
 | [`gpu_precision/`](gpu_precision/) | Chapter 4 | Rodinia lava-md in fp64, fp32, partial and full double-single; cuBLAS GEMM ratio; accuracy | Tesla K80, Tesla M40, A100 (Perlmutter) |
 | [`gpu_amd_probe/`](gpu_amd_probe/) | Chapter 3 | the AMD GPU detection path against the tools' raw output | AMD MI100 |
 | [`mpi_transport/`](mpi_transport/) | Chapter 5 | MPI ABI mismatch cases, Apptainer bind mounts, and the transport Open MPI selects between two nodes | ConnectX-6 (MI100 nodes), ConnectX-3 (Haswell pair) |
-| [`xaas_compare/`](xaas_compare/) | Chapter 6 | XaaS's own system discovery and xaas-discover on the same node | Haswell, MI100 node, Perlmutter GPU node |
+| [`xaas_compare/`](xaas_compare/) | Chapter 3 (Section 3.7) | XaaS's own system discovery and xaas-discover on the same node | Haswell, MI100 node, Perlmutter GPU node |
 
 All nodes except Perlmutter were Chameleon Cloud bare-metal nodes.
 

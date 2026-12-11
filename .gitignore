@@ -11,3 +11,7 @@ bench_fp64
 
 # Experiment build directories (binaries, IR) are ignored by build/ above;
 # the build command log is written beside them, not inside, so it is kept.
+
+# Generated from double-single-libm (C. Lauter, UTEP; all rights reserved).
+# tools/make_libmds_cuda.sh writes it at build time; never commit it.
+libmds_cuda.cuh

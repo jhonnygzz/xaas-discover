@@ -1,6 +1,6 @@
 # XaaS system discovery and xaas-discover on the same node
 
-Thesis Chapter 6 (comparison with XaaS).
+Thesis Chapter 3, Section 3.7 (comparison with XaaS).
 
 Runs the XaaS authors' own `system_discovery.py` (public repository
 `spcl/xaas-containers`, pinned commit, BSD-3-Clause, downloaded into a
